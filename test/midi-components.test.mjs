@@ -1,25 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
-import {
-  buildPianoKeys,
-  pitchToNoteName,
-  resolveKeyElementFromPoint,
-  ShadowClawDawMidiKeyboard,
-} from "../.agents/scripts/components/shadow-claw-daw-midi-keyboard.js";
-import { scdaw } from "../.agents/scripts/shadow-claw-daw-engine.js";
-import { setupWorkbenchMidiKeyboard } from "../.agents/scripts/components/shadow-claw-daw-workbench.js";
-import { formatTelemetryStatus } from "../.agents/scripts/components/shadow-claw-daw-status-bar.js";
-import {
-  formatMidiStatusBadge,
-  formatCaptureButtonState,
-} from "../.agents/scripts/components/shadow-claw-daw-transport.js";
-import {
-  pitchToPianoRollRow,
-  pianoRollRowToPitch,
-  resolvePianoRollKeyFromPoint,
-  setupPianoRollKeyAudition,
-} from "../.agents/scripts/components/shadow-claw-daw-editor.js";
+import { buildPianoKeys } from "../.agents/scripts/components/shadow-claw-daw-midi-keyboard/build-piano-keys.js";
+import { pitchToNoteName } from "../.agents/scripts/components/shadow-claw-daw-midi-keyboard/pitch-to-note-name.js";
+import { resolveKeyElementFromPoint } from "../.agents/scripts/components/shadow-claw-daw-midi-keyboard/resolve-key-element-from-point.js";
+import { ShadowClawDawMidiKeyboard } from "../.agents/scripts/components/shadow-claw-daw-midi-keyboard/shadow-claw-daw-midi-keyboard.js";
+import { scdaw } from "../.agents/scripts/shadow-claw-daw-engine/scdaw.js";
+import { setupWorkbenchMidiKeyboard } from "../.agents/scripts/components/shadow-claw-daw-workbench/setup-workbench-midi-keyboard.js";
+import { formatTelemetryStatus } from "../.agents/scripts/components/shadow-claw-daw-status-bar/format-telemetry-status.js";
+import { formatMidiStatusBadge } from "../.agents/scripts/components/shadow-claw-daw-transport/format-midi-status-badge.js";
+import { formatCaptureButtonState } from "../.agents/scripts/components/shadow-claw-daw-transport/format-capture-button-state.js";
+import { pitchToPianoRollRow } from "../.agents/scripts/components/shadow-claw-daw-editor/pitch-to-piano-roll-row.js";
+import { pianoRollRowToPitch } from "../.agents/scripts/components/shadow-claw-daw-editor/piano-roll-row-to-pitch.js";
+import { resolvePianoRollKeyFromPoint } from "../.agents/scripts/components/shadow-claw-daw-editor/resolve-piano-roll-key-from-point.js";
+import { setupPianoRollKeyAudition } from "../.agents/scripts/components/shadow-claw-daw-editor/setup-piano-roll-key-audition.js";
 
 test("shadow-claw-daw-midi-keyboard: buildPianoKeys and pitchToNoteName generate accessible key descriptors", () => {
   assert.equal(pitchToNoteName(60), "C4");
@@ -38,7 +32,7 @@ test("shadow-claw-daw-midi-keyboard: buildPianoKeys and pitchToNoteName generate
 
 test("shadow-claw-daw-midi-keyboard: source uses @container queries, coarse pointer hit targets, and ARIA", async () => {
   const src = await fs.readFile(
-    ".agents/scripts/components/shadow-claw-daw-midi-keyboard.js",
+    ".agents/scripts/components/shadow-claw-daw-midi-keyboard/shadow-claw-daw-midi-keyboard.js",
     "utf8",
   );
   assert.match(src, /@container/);
@@ -78,7 +72,7 @@ test("shadow-claw-daw-transport: formatMidiStatusBadge and native <dialog> compl
   );
 
   const src = await fs.readFile(
-    ".agents/scripts/components/shadow-claw-daw-transport.js",
+    ".agents/scripts/components/shadow-claw-daw-transport/shadow-claw-daw-transport.js",
     "utf8",
   );
   const midiDialogMatch = src.match(
@@ -111,7 +105,7 @@ test("shadow-claw-daw-transport: formatMidiStatusBadge and native <dialog> compl
 
 test("shadow-claw-daw-timeline: renders record-arm-btn for synth/drums tracks too", async () => {
   const src = await fs.readFile(
-    ".agents/scripts/components/shadow-claw-daw-timeline.js",
+    ".agents/scripts/components/shadow-claw-daw-timeline/shadow-claw-daw-timeline.js",
     "utf8",
   );
   // Ensure record-arm-btn is no longer restricted solely to t.kind === "audio"
@@ -123,7 +117,7 @@ test("shadow-claw-daw-timeline: renders record-arm-btn for synth/drums tracks to
 
 test("shadow-claw-daw-workbench: mounts shadow-claw-daw-midi-keyboard", async () => {
   const src = await fs.readFile(
-    ".agents/scripts/components/shadow-claw-daw-workbench.js",
+    ".agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js",
     "utf8",
   );
   assert.match(src, /<shadow-claw-daw-midi-keyboard/);
@@ -131,7 +125,7 @@ test("shadow-claw-daw-workbench: mounts shadow-claw-daw-midi-keyboard", async ()
 
 test("shadow-claw-daw-browser: search input updates item-list in-place without full re-render", async () => {
   const src = await fs.readFile(
-    ".agents/scripts/components/shadow-claw-daw-browser.js",
+    ".agents/scripts/components/shadow-claw-daw-browser/shadow-claw-daw-browser.js",
     "utf8",
   );
   const inputHandler = src.match(
@@ -151,7 +145,7 @@ test("shadow-claw-daw-editor: supports all MIDI octaves (0..127) without clampin
   assert.equal(pianoRollRowToPitch(rowG9), 127);
 
   const src = await fs.readFile(
-    ".agents/scripts/components/shadow-claw-daw-editor.js",
+    ".agents/scripts/components/shadow-claw-daw-editor/shadow-claw-daw-editor.js",
     "utf8",
   );
   assert.match(
@@ -488,7 +482,7 @@ test("shadow-claw-daw-midi-keyboard: pointer drag glissando transitions notes cl
 
 test("shadow-claw-daw-midi-keyboard: CSS includes Safari user-select fallback, preserves touch-action rules, and avoids :active stickiness", async () => {
   const src = await fs.readFile(
-    ".agents/scripts/components/shadow-claw-daw-midi-keyboard.js",
+    ".agents/scripts/components/shadow-claw-daw-midi-keyboard/shadow-claw-daw-midi-keyboard.js",
     "utf8",
   );
   assert.match(src, /-webkit-user-select:\s*none;\s*\n\s*user-select:\s*none;/);
@@ -698,7 +692,7 @@ test("shadow-claw-daw-editor: Piano Roll .pr-key audition supports drag glissand
 
   // 6. CSS checks
   const editorSrc = await fs.readFile(
-    ".agents/scripts/components/shadow-claw-daw-editor.js",
+    ".agents/scripts/components/shadow-claw-daw-editor/shadow-claw-daw-editor.js",
     "utf8",
   );
   assert.match(

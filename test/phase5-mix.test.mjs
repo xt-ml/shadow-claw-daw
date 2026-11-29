@@ -1,15 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  createGuitarOverdriveCurve,
-  analyzeAudioBuffer,
-} from "../.agents/scripts/shadow-claw-daw-dsp.js";
-import {
-  applyCommand,
-  createProject,
-} from "../.agents/scripts/shadow-claw-daw.js";
-import { compileSong } from "../.agents/scripts/shadow-claw-daw-compose.js";
-import { handleToolDispatch } from "../.agents/scripts/shadow-claw-daw-adapter.js";
+import { createGuitarOverdriveCurve } from "../.agents/scripts/shadow-claw-daw-dsp/create-guitar-overdrive-curve.js";
+import { analyzeAudioBuffer } from "../.agents/scripts/shadow-claw-daw-dsp/analyze-audio-buffer.js";
+import { applyCommand } from "../.agents/scripts/shadow-claw-daw/apply-command.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
+import { compileSong } from "../.agents/scripts/shadow-claw-daw-compose/compile-song.js";
+import { handleToolDispatch } from "../.agents/scripts/shadow-claw-daw-adapter/handle-tool-dispatch.js";
 
 test("WP5.1: createGuitarOverdriveCurve generates warm analog saturation transfer curve", () => {
   const curve = createGuitarOverdriveCurve(12, 0.4);

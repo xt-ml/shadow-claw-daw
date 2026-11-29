@@ -1,11 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { FakeAudioContext } from "./helpers/fake-audio-context.mjs";
-import {
-  triggerDrums,
-  triggerInstrumentVoice,
-} from "../.agents/scripts/shadow-claw-daw-instruments.js";
-import { triggerDrumSoundfont } from "../.agents/scripts/shadow-claw-daw-soundfont.js";
+import { triggerDrums } from "../.agents/scripts/shadow-claw-daw-instruments/trigger-drums.js";
+import { triggerInstrumentVoice } from "../.agents/scripts/shadow-claw-daw-instruments/trigger-instrument-voice.js";
+import { triggerDrumSoundfont } from "../.agents/scripts/shadow-claw-daw-soundfont/trigger-drum-soundfont.js";
 
 test("Playfield: default drum triggering preserves procedural 808/909 synth", () => {
   const ctx = new FakeAudioContext();

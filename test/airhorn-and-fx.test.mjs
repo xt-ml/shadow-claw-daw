@@ -1,29 +1,21 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  INSTRUMENT_SCHEMAS,
-  FX_SCHEMAS,
-  validateAndFilterParams,
-  normalizeFxParams,
-} from "../.agents/scripts/shadow-claw-daw-schema.js";
-import {
-  createWaveshaperCurve,
-  buildTrackFxChain,
-  processTrackOfflineFx,
-  analyzeAudioBuffer,
-} from "../.agents/scripts/shadow-claw-daw-dsp.js";
-import {
-  triggerSynth,
-  triggerNano,
-  synthesizeSfxBuffer,
-} from "../.agents/scripts/shadow-claw-daw-instruments.js";
-import { INSTRUMENT_PRESETS } from "../.agents/scripts/shadow-claw-daw-presets.js";
-import {
-  createProject,
-  applyCommand,
-} from "../.agents/scripts/shadow-claw-daw.js";
-import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine.js";
-import { handleToolDispatch } from "../.agents/scripts/shadow-claw-daw-adapter.js";
+import { INSTRUMENT_SCHEMAS } from "../.agents/scripts/shadow-claw-daw-schema/instrument-schemas.js";
+import { FX_SCHEMAS } from "../.agents/scripts/shadow-claw-daw-schema/fx-schemas.js";
+import { validateAndFilterParams } from "../.agents/scripts/shadow-claw-daw-schema/validate-and-filter-params.js";
+import { normalizeFxParams } from "../.agents/scripts/shadow-claw-daw-schema/normalize-fx-params.js";
+import { createWaveshaperCurve } from "../.agents/scripts/shadow-claw-daw-dsp/create-waveshaper-curve.js";
+import { buildTrackFxChain } from "../.agents/scripts/shadow-claw-daw-dsp/build-track-fx-chain.js";
+import { processTrackOfflineFx } from "../.agents/scripts/shadow-claw-daw-dsp/process-track-offline-fx.js";
+import { analyzeAudioBuffer } from "../.agents/scripts/shadow-claw-daw-dsp/analyze-audio-buffer.js";
+import { triggerSynth } from "../.agents/scripts/shadow-claw-daw-instruments/trigger-synth.js";
+import { triggerNano } from "../.agents/scripts/shadow-claw-daw-instruments/trigger-nano.js";
+import { synthesizeSfxBuffer } from "../.agents/scripts/shadow-claw-daw-instruments/synthesize-sfx-buffer.js";
+import { INSTRUMENT_PRESETS } from "../.agents/scripts/shadow-claw-daw-presets/instrument-presets.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
+import { applyCommand } from "../.agents/scripts/shadow-claw-daw/apply-command.js";
+import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine/shadow-claw-daw-engine.js";
+import { handleToolDispatch } from "../.agents/scripts/shadow-claw-daw-adapter/handle-tool-dispatch.js";
 import {
   FakeAudioContext,
   FakeOfflineAudioContext,

@@ -1,28 +1,26 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  registerDspBackend,
-  unregisterDspBackend,
-  getDspBackend,
-  listDspBackends,
-  findNearestZeroCrossing,
-  removeDcOffset,
-  invertAudio,
-  reverseAudio,
-  amplifyAudio,
-  normalizePeakAudio,
-  measureLufs,
-  normalizeLoudnessAudio,
-  bakeClipGainAndFades,
-  removeClicksAudio,
-  generateToneAudio,
-  generateNoiseAudio,
-  generateDtmfAudio,
-  generateSilenceAudio,
-  processAudioChannels,
-} from "../.agents/scripts/shadow-claw-daw-audio-dsp.js";
-import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine.js";
-import { handleToolDispatch } from "../.agents/scripts/shadow-claw-daw-adapter.js";
+import { registerDspBackend } from "../.agents/scripts/shadow-claw-daw-audio-dsp/register-dsp-backend.js";
+import { unregisterDspBackend } from "../.agents/scripts/shadow-claw-daw-audio-dsp/unregister-dsp-backend.js";
+import { getDspBackend } from "../.agents/scripts/shadow-claw-daw-audio-dsp/get-dsp-backend.js";
+import { listDspBackends } from "../.agents/scripts/shadow-claw-daw-audio-dsp/list-dsp-backends.js";
+import { findNearestZeroCrossing } from "../.agents/scripts/shadow-claw-daw-audio-dsp/find-nearest-zero-crossing.js";
+import { removeDcOffset } from "../.agents/scripts/shadow-claw-daw-audio-dsp/remove-dc-offset.js";
+import { invertAudio } from "../.agents/scripts/shadow-claw-daw-audio-dsp/invert-audio.js";
+import { reverseAudio } from "../.agents/scripts/shadow-claw-daw-audio-dsp/reverse-audio.js";
+import { amplifyAudio } from "../.agents/scripts/shadow-claw-daw-audio-dsp/amplify-audio.js";
+import { normalizePeakAudio } from "../.agents/scripts/shadow-claw-daw-audio-dsp/normalize-peak-audio.js";
+import { measureLufs } from "../.agents/scripts/shadow-claw-daw-audio-dsp/measure-lufs.js";
+import { normalizeLoudnessAudio } from "../.agents/scripts/shadow-claw-daw-audio-dsp/normalize-loudness-audio.js";
+import { bakeClipGainAndFades } from "../.agents/scripts/shadow-claw-daw-audio-dsp/bake-clip-gain-and-fades.js";
+import { removeClicksAudio } from "../.agents/scripts/shadow-claw-daw-audio-dsp/remove-clicks-audio.js";
+import { generateToneAudio } from "../.agents/scripts/shadow-claw-daw-audio-dsp/generate-tone-audio.js";
+import { generateNoiseAudio } from "../.agents/scripts/shadow-claw-daw-audio-dsp/generate-noise-audio.js";
+import { generateDtmfAudio } from "../.agents/scripts/shadow-claw-daw-audio-dsp/generate-dtmf-audio.js";
+import { generateSilenceAudio } from "../.agents/scripts/shadow-claw-daw-audio-dsp/generate-silence-audio.js";
+import { processAudioChannels } from "../.agents/scripts/shadow-claw-daw-audio-dsp/process-audio-channels.js";
+import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine/shadow-claw-daw-engine.js";
+import { handleToolDispatch } from "../.agents/scripts/shadow-claw-daw-adapter/handle-tool-dispatch.js";
 import { FakeAudioContext } from "./helpers/fake-audio-context.mjs";
 
 function makeSine(freq, sampleRate, durationSec, amp = 0.5, dcOffset = 0) {

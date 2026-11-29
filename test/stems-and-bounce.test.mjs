@@ -1,14 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  audibleLength,
-  createProject,
-  PPQN,
-  encodeWav,
-  decodeWavHeader,
-} from "../.agents/scripts/shadow-claw-daw.js";
-import { decodeZip } from "../.agents/scripts/shadow-claw-daw-zip.js";
-import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine.js";
+import { audibleLength } from "../.agents/scripts/shadow-claw-daw/audible-length.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
+import { PPQN } from "../.agents/scripts/shadow-claw-daw/ppqn.js";
+import { encodeWav } from "../.agents/scripts/shadow-claw-daw/encode-wav.js";
+import { decodeWavHeader } from "../.agents/scripts/shadow-claw-daw/decode-wav-header.js";
+import { decodeZip } from "../.agents/scripts/shadow-claw-daw-zip/decode-zip.js";
+import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine/shadow-claw-daw-engine.js";
 import {
   FakeAudioContext,
   FakeOfflineAudioContext,

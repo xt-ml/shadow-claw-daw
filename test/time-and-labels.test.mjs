@@ -1,28 +1,22 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
-import {
-  resampleAudio,
-  timeStretchWsola,
-  pitchShiftAudio,
-  changeSpeedAudio,
-  truncateSilenceAudio,
-} from "../.agents/scripts/shadow-claw-daw-time-dsp.js";
-import {
-  processAudioChannels,
-  registerDspBackend,
-  unregisterDspBackend,
-} from "../.agents/scripts/shadow-claw-daw-audio-dsp.js";
-import { computePowerSpectrum } from "../.agents/scripts/shadow-claw-daw-spectral-dsp.js";
-import {
-  createProject,
-  validateProject,
-  applyCommand,
-  computeClipPlaybackParams,
-} from "../.agents/scripts/shadow-claw-daw.js";
-import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine.js";
-import { handleToolDispatch } from "../.agents/scripts/shadow-claw-daw-adapter.js";
-import { computeLabelLayout } from "../.agents/scripts/components/shadow-claw-daw-timeline.js";
+import { resampleAudio } from "../.agents/scripts/shadow-claw-daw-time-dsp/resample-audio.js";
+import { timeStretchWsola } from "../.agents/scripts/shadow-claw-daw-time-dsp/time-stretch-wsola.js";
+import { pitchShiftAudio } from "../.agents/scripts/shadow-claw-daw-time-dsp/pitch-shift-audio.js";
+import { changeSpeedAudio } from "../.agents/scripts/shadow-claw-daw-time-dsp/change-speed-audio.js";
+import { truncateSilenceAudio } from "../.agents/scripts/shadow-claw-daw-time-dsp/truncate-silence-audio.js";
+import { processAudioChannels } from "../.agents/scripts/shadow-claw-daw-audio-dsp/process-audio-channels.js";
+import { registerDspBackend } from "../.agents/scripts/shadow-claw-daw-audio-dsp/register-dsp-backend.js";
+import { unregisterDspBackend } from "../.agents/scripts/shadow-claw-daw-audio-dsp/unregister-dsp-backend.js";
+import { computePowerSpectrum } from "../.agents/scripts/shadow-claw-daw-spectral-dsp/compute-power-spectrum.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
+import { validateProject } from "../.agents/scripts/shadow-claw-daw/validate-project.js";
+import { applyCommand } from "../.agents/scripts/shadow-claw-daw/apply-command.js";
+import { computeClipPlaybackParams } from "../.agents/scripts/shadow-claw-daw/compute-clip-playback-params.js";
+import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine/shadow-claw-daw-engine.js";
+import { handleToolDispatch } from "../.agents/scripts/shadow-claw-daw-adapter/handle-tool-dispatch.js";
+import { computeLabelLayout } from "../.agents/scripts/components/shadow-claw-daw-timeline/compute-label-layout.js";
 import {
   FakeAudioContext,
   FakeOfflineAudioContext,
@@ -446,7 +440,7 @@ test("Phase 5.4: Mobile-first ARIA Timeline label lane and Wave Editor Phase 5 c
 
   const timelineSrc = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-timeline.js",
+      "../.agents/scripts/components/shadow-claw-daw-timeline/shadow-claw-daw-timeline.js",
       import.meta.url,
     ),
     "utf8",
@@ -459,7 +453,7 @@ test("Phase 5.4: Mobile-first ARIA Timeline label lane and Wave Editor Phase 5 c
 
   const waveSrc = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-wave-editor.js",
+      "../.agents/scripts/components/shadow-claw-daw-wave-editor/shadow-claw-daw-wave-editor.js",
       import.meta.url,
     ),
     "utf8",

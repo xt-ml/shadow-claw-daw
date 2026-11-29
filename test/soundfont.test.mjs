@@ -3,18 +3,16 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import {
-  parseSf2,
-  simplifySoundfont,
-  SoundfontVoice,
-  Adsr,
-  Smooth,
-  GM_INSTRUMENTS,
-  GM_DRUM_MAP,
-  resolveGmProgram,
-  findRegionForNote,
-  renderSoundfontVoice,
-} from "../.agents/scripts/shadow-claw-daw-soundfont.js";
+import { parseSf2 } from "../.agents/scripts/shadow-claw-daw-soundfont/parse-sf2.js";
+import { simplifySoundfont } from "../.agents/scripts/shadow-claw-daw-soundfont/simplify-soundfont.js";
+import { SoundfontVoice } from "../.agents/scripts/shadow-claw-daw-soundfont/soundfont-voice.js";
+import { Adsr } from "../.agents/scripts/shadow-claw-daw-soundfont/adsr.js";
+import { Smooth } from "../.agents/scripts/shadow-claw-daw-soundfont/smooth.js";
+import { GM_INSTRUMENTS } from "../.agents/scripts/shadow-claw-daw-soundfont/gm-instruments.js";
+import { GM_DRUM_MAP } from "../.agents/scripts/shadow-claw-daw-soundfont/gm-drum-map.js";
+import { resolveGmProgram } from "../.agents/scripts/shadow-claw-daw-soundfont/resolve-gm-program.js";
+import { findRegionForNote } from "../.agents/scripts/shadow-claw-daw-soundfont/find-region-for-note.js";
+import { renderSoundfontVoice } from "../.agents/scripts/shadow-claw-daw-soundfont/render-soundfont-voice.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -232,7 +230,7 @@ test("WP3.1: GM program mapping maps instrument names to MIDI programs", () => {
 test("WP3.2: triggerDrumSoundfont triggers real drum sample in Web Audio graph", async () => {
   const { FakeAudioContext } = await import("./helpers/fake-audio-context.mjs");
   const { triggerDrumSoundfont } =
-    await import("../.agents/scripts/shadow-claw-daw-soundfont.js");
+    await import("../.agents/scripts/shadow-claw-daw-soundfont/trigger-drum-soundfont.js");
 
   const ctx = new FakeAudioContext();
   const dest = ctx.destination;
@@ -247,7 +245,7 @@ test("WP3.2: triggerDrumSoundfont triggers real drum sample in Web Audio graph",
 test("WP3.2: triggerSoundfontNote triggers GM instrument note with ADSR and pan", async () => {
   const { FakeAudioContext } = await import("./helpers/fake-audio-context.mjs");
   const { triggerSoundfontNote } =
-    await import("../.agents/scripts/shadow-claw-daw-soundfont.js");
+    await import("../.agents/scripts/shadow-claw-daw-soundfont/trigger-soundfont-note.js");
 
   const ctx = new FakeAudioContext();
   const dest = ctx.destination;
@@ -262,8 +260,10 @@ test("WP3.2: triggerSoundfontNote triggers GM instrument note with ADSR and pan"
 
 test("WP3.3: triggerSoundfontNote resolves GM preset by MIDI program (not array index) in gm-lofi.sf2", async () => {
   const { FakeAudioContext } = await import("./helpers/fake-audio-context.mjs");
-  const { registerSoundfont, triggerSoundfontNote } =
-    await import("../.agents/scripts/shadow-claw-daw-soundfont.js");
+  const { registerSoundfont } =
+    await import("../.agents/scripts/shadow-claw-daw-soundfont/register-soundfont.js");
+  const { triggerSoundfontNote } =
+    await import("../.agents/scripts/shadow-claw-daw-soundfont/trigger-soundfont-note.js");
 
   const gmPath = resolve(ROOT, "pages/resources/assets/soundfonts/gm-lofi.sf2");
   assert.ok(existsSync(gmPath), "gm-lofi.sf2 must exist");
@@ -343,7 +343,7 @@ test("WP3.3: triggerSoundfontNote resolves GM preset by MIDI program (not array 
 test("WP3.3: triggerDrumSoundfont plays at 1.0 playbackRate even when ctx.sampleRate is 48000", async () => {
   const { FakeAudioContext } = await import("./helpers/fake-audio-context.mjs");
   const { triggerDrumSoundfont } =
-    await import("../.agents/scripts/shadow-claw-daw-soundfont.js");
+    await import("../.agents/scripts/shadow-claw-daw-soundfont/trigger-drum-soundfont.js");
 
   const ctx = new FakeAudioContext();
   ctx.sampleRate = 48000;

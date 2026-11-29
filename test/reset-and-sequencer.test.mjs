@@ -1,18 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  createProject,
-  applyCommand,
-  computeEventsInRange,
-  ppqnToStep,
-} from "../.agents/scripts/shadow-claw-daw.js";
-import {
-  SYNTH_PARAM_SCHEMA,
-  TRACK_MIX_SCHEMA,
-  MASTER_SCHEMA,
-  getDefaultParams,
-} from "../.agents/scripts/shadow-claw-daw-schema.js";
-import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
+import { applyCommand } from "../.agents/scripts/shadow-claw-daw/apply-command.js";
+import { computeEventsInRange } from "../.agents/scripts/shadow-claw-daw/compute-events-in-range.js";
+import { ppqnToStep } from "../.agents/scripts/shadow-claw-daw/ppqn-to-step.js";
+import { SYNTH_PARAM_SCHEMA } from "../.agents/scripts/shadow-claw-daw-schema/synth-param-schema.js";
+import { TRACK_MIX_SCHEMA } from "../.agents/scripts/shadow-claw-daw-schema/track-mix-schema.js";
+import { MASTER_SCHEMA } from "../.agents/scripts/shadow-claw-daw-schema/master-schema.js";
+import { getDefaultParams } from "../.agents/scripts/shadow-claw-daw-schema/get-default-params.js";
+import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine/shadow-claw-daw-engine.js";
 import {
   FakeAudioContext,
   FakeOfflineAudioContext,

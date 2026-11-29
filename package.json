@@ -12,12 +12,15 @@
     "url": "https://github.com/xt-ml/shadow-claw-daw/issues"
   },
   "scripts": {
-    "build": "npx shadow-claw build --prod",
+    "build": "npm run -s tsc && npx shadow-claw build --prod",
     "format": "npx prettier -w .",
     "start": "npx shadow-claw dev --open -y",
     "dev": "npx shadow-claw dev --open -y",
-    "test": "node --test test/*.test.mjs",
-    "check": "npm run check:compat && npm run check:tools",
+    "test": "npm run -s tsc && node --import ./test/setup.mjs --test test/*.test.mjs",
+    "test:coverage": "mkdir -p coverage && node --import ./test/setup.mjs --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info test/*.test.mjs",
+    "tsc": "tsc --noEmit",
+    "check": "npm run -s tsc && npm run check:compat && npm run check:tools",
+    "check:types": "npm run -s tsc",
     "check:compat": "node bin/check-namespace.mjs",
     "check:namespace": "node bin/check-namespace.mjs",
     "check:tools": "node bin/generate-tools.mjs --check",
@@ -36,7 +39,9 @@
   ],
   "license": "AGPL-3.0",
   "devDependencies": {
+    "@types/node": "^26.6.11",
     "prettier": "^3.9.10",
-    "shadow-claw": "^1.67.1"
+    "shadow-claw": "^1.67.1",
+    "typescript": "^7.0.2"
   }
 }

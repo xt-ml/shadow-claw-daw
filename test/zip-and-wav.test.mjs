@@ -1,26 +1,20 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import {
-  encodeWav,
-  decodeWavHeader,
-  serializeProject,
-  deserializeProject,
-  createProject,
-} from "../.agents/scripts/shadow-claw-daw.js";
-import {
-  DAWPROJECT_UNITS,
-  DEVICE_ROLES,
-  CHANNEL_ROLES,
-  ParameterEncoder,
-  ParameterDecoder,
-  migrateProject,
-} from "../.agents/scripts/shadow-claw-daw-schema.js";
-import {
-  encodeZip,
-  decodeZip,
-  createResourcePacker,
-  createResourceProvider,
-} from "../.agents/scripts/shadow-claw-daw-zip.js";
+import { encodeWav } from "../.agents/scripts/shadow-claw-daw/encode-wav.js";
+import { decodeWavHeader } from "../.agents/scripts/shadow-claw-daw/decode-wav-header.js";
+import { serializeProject } from "../.agents/scripts/shadow-claw-daw/serialize-project.js";
+import { deserializeProject } from "../.agents/scripts/shadow-claw-daw/deserialize-project.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
+import { DAWPROJECT_UNITS } from "../.agents/scripts/shadow-claw-daw-schema/dawproject-units.js";
+import { DEVICE_ROLES } from "../.agents/scripts/shadow-claw-daw-schema/device-roles.js";
+import { CHANNEL_ROLES } from "../.agents/scripts/shadow-claw-daw-schema/channel-roles.js";
+import { ParameterEncoder } from "../.agents/scripts/shadow-claw-daw-schema/parameter-encoder.js";
+import { ParameterDecoder } from "../.agents/scripts/shadow-claw-daw-schema/parameter-decoder.js";
+import { migrateProject } from "../.agents/scripts/shadow-claw-daw-schema/migrate-project.js";
+import { encodeZip } from "../.agents/scripts/shadow-claw-daw-zip/encode-zip.js";
+import { decodeZip } from "../.agents/scripts/shadow-claw-daw-zip/decode-zip.js";
+import { createResourcePacker } from "../.agents/scripts/shadow-claw-daw-zip/create-resource-packer.js";
+import { createResourceProvider } from "../.agents/scripts/shadow-claw-daw-zip/create-resource-provider.js";
 
 test("encodeWav and decodeWavHeader: supports 16-bit, 24-bit PCM and 32-bit Float", () => {
   const sampleRate = 44100;

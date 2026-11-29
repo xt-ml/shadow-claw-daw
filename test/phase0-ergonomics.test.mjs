@@ -1,14 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  createProject,
-  applyCommand,
-  validateProject,
-  normalizeNotes,
-  projectToScoreView,
-  beatsPerBar,
-  PPQN,
-} from "../.agents/scripts/shadow-claw-daw.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
+import { applyCommand } from "../.agents/scripts/shadow-claw-daw/apply-command.js";
+import { validateProject } from "../.agents/scripts/shadow-claw-daw/validate-project.js";
+import { normalizeNotes } from "../.agents/scripts/shadow-claw-daw/normalize-notes.js";
+import { projectToScoreView } from "../.agents/scripts/shadow-claw-daw/project-to-score-view.js";
+import { beatsPerBar } from "../.agents/scripts/shadow-claw-daw/beats-per-bar.js";
+import { PPQN } from "../.agents/scripts/shadow-claw-daw/ppqn.js";
 
 test("WP0.1: new_project defaults to empty template and reports seeded notes", () => {
   const base = createProject("empty");
@@ -230,7 +228,7 @@ test("WP0.5: canonical velocity 0-1 and master limiter", () => {
 
 test("WP0.6: default synth and init-saw avoid aggressive filter sweeps", async () => {
   const { INSTRUMENT_PRESETS } =
-    await import("../.agents/scripts/shadow-claw-daw-presets.js");
+    await import("../.agents/scripts/shadow-claw-daw-presets/instrument-presets.js");
   assert.equal(
     INSTRUMENT_PRESETS["init-saw"].filterEnvAmount,
     0,

@@ -11,18 +11,18 @@ import {
   getDeploymentNamespace,
   getOpfsRootName,
   getDbName,
-  classifyFile,
   formatFileSize,
-  getFileIcon,
   listConversations,
-  listConversationFiles,
-  readConversationFile,
-  writeConversationFile,
-  deleteConversationFile,
-  setMockFsStorage,
-  resetMockFsStorage,
-} from "../.agents/scripts/shadow-claw-daw-fs.js";
-import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine.js";
+  setMockWorkspaceFsStorage as setMockFsStorage,
+  resetMockWorkspaceFsStorage as resetMockFsStorage,
+} from "shadow-claw/utils/workspace-fs";
+import { classifyFile } from "../.agents/scripts/shadow-claw-daw-fs/classify-file.js";
+import { getFileIcon } from "../.agents/scripts/shadow-claw-daw-fs/get-file-icon.js";
+import { listConversationFiles } from "../.agents/scripts/shadow-claw-daw-fs/list-conversation-files.js";
+import { readConversationFile } from "../.agents/scripts/shadow-claw-daw-fs/read-conversation-file.js";
+import { writeConversationFile } from "../.agents/scripts/shadow-claw-daw-fs/write-conversation-file.js";
+import { deleteConversationFile } from "../.agents/scripts/shadow-claw-daw-fs/delete-conversation-file.js";
+import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine/shadow-claw-daw-engine.js";
 import {
   FakeAudioContext,
   FakeOfflineAudioContext,
@@ -277,7 +277,7 @@ test("shadow-claw-daw-engine: bounce, exportMidi, and bounceStems save to conver
 test("shadow-claw-daw-workbench UI: Save/Export dialog supports destination conversation selection & OPFS saving", async () => {
   const workbenchSrc = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-workbench.js",
+      "../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js",
       import.meta.url,
     ),
     "utf-8",
@@ -313,7 +313,7 @@ test("shadow-claw-daw-workbench UI: Save/Export dialog supports destination conv
 test("shadow-claw-daw-workbench UI: Open/Load dialog allows loading FROM any conversation's files", async () => {
   const workbenchSrc = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-workbench.js",
+      "../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js",
       import.meta.url,
     ),
     "utf-8",
@@ -356,7 +356,7 @@ test("shadow-claw-daw-workbench UI: Open/Load dialog allows loading FROM any con
 test("shadow-claw-daw-browser UI: contains Files tab for browsing conversation files", async () => {
   const browserSrc = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-browser.js",
+      "../.agents/scripts/components/shadow-claw-daw-browser/shadow-claw-daw-browser.js",
       import.meta.url,
     ),
     "utf-8",

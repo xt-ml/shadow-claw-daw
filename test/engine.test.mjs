@@ -4,14 +4,12 @@ import {
   FakeAudioContext,
   FakeOfflineAudioContext,
 } from "./helpers/fake-audio-context.mjs";
-import { triggerInstrumentVoice } from "../.agents/scripts/shadow-claw-daw-instruments.js";
-import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine.js";
-import {
-  computeEventsInRange,
-  createProject,
-  encodeWav,
-  PPQN,
-} from "../.agents/scripts/shadow-claw-daw.js";
+import { triggerInstrumentVoice } from "../.agents/scripts/shadow-claw-daw-instruments/trigger-instrument-voice.js";
+import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine/shadow-claw-daw-engine.js";
+import { computeEventsInRange } from "../.agents/scripts/shadow-claw-daw/compute-events-in-range.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
+import { encodeWav } from "../.agents/scripts/shadow-claw-daw/encode-wav.js";
+import { PPQN } from "../.agents/scripts/shadow-claw-daw/ppqn.js";
 
 test("Instruments: triggers drum synth voices with parameter automation", () => {
   const ctx = new FakeAudioContext();

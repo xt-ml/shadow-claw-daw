@@ -198,6 +198,13 @@
           "url": "../../.agents/tools/scdaw_write_notes.json",
           "digest": "sha256:74d3c59499e68d7cf52e874569ef64706e3882e7ba849f37cb4ec8423c2c7816"
         }
+      ],
+      "scripts": [
+        {
+          "name": "beats-per-bar",
+          "url": "../../.agents/scripts/shadow-claw-daw/beats-per-bar.js",
+          "digest": "sha256:9d3069d9353848c79ed88eb953aa7d92e37cc2df929d71fd23ed2991944a5770"
+        }
       ]
     },
     {
@@ -408,6 +415,13 @@
           "url": "../../.agents/tools/scdaw_set_track_send.json",
           "digest": "sha256:e123b7207d2227580cc54002528acaa89c0aad5d8ff1726226c0420eb1fb7bed"
         }
+      ],
+      "scripts": [
+        {
+          "name": "scdaw",
+          "url": "../../.agents/scripts/shadow-claw-daw-engine/scdaw.js",
+          "digest": "sha256:13e53a6d41aa9fa73d8d8a9ea52ce89c10e4b4b2436eab5ff497fe44eb0fe744"
+        }
       ]
     },
     {
@@ -437,6 +451,13 @@
           "url": "../../.agents/tools/scdaw_set_track.json",
           "digest": "sha256:48c74530c30be21fbfd8620ddd3a69f92dd38c353fe0a5fff274ba7859437f5b"
         }
+      ],
+      "scripts": [
+        {
+          "name": "scdaw",
+          "url": "../../.agents/scripts/shadow-claw-daw-engine/scdaw.js",
+          "digest": "sha256:13e53a6d41aa9fa73d8d8a9ea52ce89c10e4b4b2436eab5ff497fe44eb0fe744"
+        }
       ]
     },
     {
@@ -455,6 +476,13 @@
           "name": "scdaw_get_status",
           "url": "../../.agents/tools/scdaw_get_status.json",
           "digest": "sha256:0d277849593a8ce76ddfb348924f5342dc16c415b498194556ba4a5c96064a51"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "scdaw",
+          "url": "../../.agents/scripts/shadow-claw-daw-engine/scdaw.js",
+          "digest": "sha256:13e53a6d41aa9fa73d8d8a9ea52ce89c10e4b4b2436eab5ff497fe44eb0fe744"
         }
       ]
     },
@@ -495,6 +523,13 @@
           "url": "../../.agents/tools/scdaw_stop.json",
           "digest": "sha256:382a85abab961ab9ce9cc7e5b6b764dce35c429d5f52c604699d539801ef4196"
         }
+      ],
+      "scripts": [
+        {
+          "name": "scdaw",
+          "url": "../../.agents/scripts/shadow-claw-daw-engine/scdaw.js",
+          "digest": "sha256:13e53a6d41aa9fa73d8d8a9ea52ce89c10e4b4b2436eab5ff497fe44eb0fe744"
+        }
       ]
     },
     {
@@ -513,6 +548,13 @@
           "name": "scdaw_get_status",
           "url": "../../.agents/tools/scdaw_get_status.json",
           "digest": "sha256:0d277849593a8ce76ddfb348924f5342dc16c415b498194556ba4a5c96064a51"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "scdaw",
+          "url": "../../.agents/scripts/shadow-claw-daw-engine/scdaw.js",
+          "digest": "sha256:13e53a6d41aa9fa73d8d8a9ea52ce89c10e4b4b2436eab5ff497fe44eb0fe744"
         }
       ]
     },
@@ -1031,202 +1073,1654 @@
   ],
   "scripts": [
     {
+      "name": "filter-browser-items",
+      "description": "Portable ESM engine logic and tool execution handler for filter-browser-items.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-browser/filter-browser-items.js",
+      "digest": "sha256:8bfbfcc7507d8f21511a0b946bf69d99acc5479d1cd8b790006d9280eae0c257"
+    },
+    {
       "name": "shadow-claw-daw-browser",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-browser.",
-      "url": "../../.agents/scripts/components/shadow-claw-daw-browser.js",
-      "digest": "sha256:59148956b1e84902c56f82d47b4e695285b3776f193101341ca859cd1e2b8400"
+      "url": "../../.agents/scripts/components/shadow-claw-daw-browser/shadow-claw-daw-browser.js",
+      "digest": "sha256:8eca8f246c6439f44c083b5a585f673d25d9b0e37fe444dcf0ea8443adee9271"
+    },
+    {
+      "name": "get-device-chain-for-track",
+      "description": "Portable ESM engine logic and tool execution handler for get-device-chain-for-track.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-devices/get-device-chain-for-track.js",
+      "digest": "sha256:c49f92dac7e4f508768fe1cb7c1c14e5850e6ad188eb1e3f8cd037a4a9247c99"
+    },
+    {
+      "name": "render-device-controls",
+      "description": "Portable ESM engine logic and tool execution handler for render-device-controls.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-devices/render-device-controls.js",
+      "digest": "sha256:e9027df16d68cd50024906df06081d70ff93b8f119168dcf336afac124fef1d5"
     },
     {
       "name": "shadow-claw-daw-devices",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-devices.",
-      "url": "../../.agents/scripts/components/shadow-claw-daw-devices.js",
-      "digest": "sha256:d241152a2d6d634b6567bb04924133a4d2f423583f66ae10347a46609105ac0a"
+      "url": "../../.agents/scripts/components/shadow-claw-daw-devices/shadow-claw-daw-devices.js",
+      "digest": "sha256:5b2cec621f1e1ccbe7b1e9b1d865b77e57cabfdc10ca85d7cc2060b39eaf5c04"
+    },
+    {
+      "name": "should-preserve-devices-dom",
+      "description": "Portable ESM engine logic and tool execution handler for should-preserve-devices-dom.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-devices/should-preserve-devices-dom.js",
+      "digest": "sha256:9435974ef71223d0eb16e3586838ee2529cbd5c5604063acc37200f779c31351"
+    },
+    {
+      "name": "build-chord-notes",
+      "description": "Portable ESM engine logic and tool execution handler for build-chord-notes.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-editor/build-chord-notes.js",
+      "digest": "sha256:7a3930f77acd5749206815f5598144c8c1cafe19f1dd9d516d6d8984f4015f4c"
+    },
+    {
+      "name": "calculate-velocity-from-pointer",
+      "description": "Portable ESM engine logic and tool execution handler for calculate-velocity-from-pointer.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-editor/calculate-velocity-from-pointer.js",
+      "digest": "sha256:b1d006aaa8fabb9cc0d8d71fc5b07d1b3615e88ef04e51f522f2344873bcea35"
+    },
+    {
+      "name": "chord-options",
+      "description": "Portable ESM engine logic and tool execution handler for chord-options.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-editor/chord-options.js",
+      "digest": "sha256:7ab1bf2502ec5ca89f5f573eb4b7b0f59f66a8079aef6d52b00fc0728b1370bf"
+    },
+    {
+      "name": "compute-cell-active-map",
+      "description": "Portable ESM engine logic and tool execution handler for compute-cell-active-map.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-editor/compute-cell-active-map.js",
+      "digest": "sha256:7817edec10ac169858cba0169c50500dbecd235128faa29faad48c5cf0ede5f3"
+    },
+    {
+      "name": "compute-step-velocity",
+      "description": "Portable ESM engine logic and tool execution handler for compute-step-velocity.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-editor/compute-step-velocity.js",
+      "digest": "sha256:158b6649d51f9c6c2e17e387ea8068d18f4c8b5d602c34a0881bb8994cc7f154"
+    },
+    {
+      "name": "max-pitch",
+      "description": "Portable ESM engine logic and tool execution handler for max-pitch.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-editor/max-pitch.js",
+      "digest": "sha256:639ae355b1a8152b58d9f3d6de1eb6685bdb474a80c128710e4f2e9d28a0306a"
+    },
+    {
+      "name": "min-pitch",
+      "description": "Portable ESM engine logic and tool execution handler for min-pitch.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-editor/min-pitch.js",
+      "digest": "sha256:fcc8d95b2c4510e5999b6d13494730b46291581e7bb8aeac710d745a67d81dcb"
+    },
+    {
+      "name": "piano-roll-row-to-pitch",
+      "description": "Portable ESM engine logic and tool execution handler for piano-roll-row-to-pitch.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-editor/piano-roll-row-to-pitch.js",
+      "digest": "sha256:90253e4282defd07d28197a9f3820c813ee041cc9cccf3df98c42c4670b257b4"
+    },
+    {
+      "name": "pitch-to-piano-roll-row",
+      "description": "Portable ESM engine logic and tool execution handler for pitch-to-piano-roll-row.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-editor/pitch-to-piano-roll-row.js",
+      "digest": "sha256:f9f573b652142d4b27c5961453ad6d5cecf23ce4825ccbe5ff43fa716374dff3"
+    },
+    {
+      "name": "resolve-editor-scroll-position",
+      "description": "Portable ESM engine logic and tool execution handler for resolve-editor-scroll-position.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-editor/resolve-editor-scroll-position.js",
+      "digest": "sha256:97ef25e2a151c602aeca1b57f988fa18dc59aa8bc73899f88208b589ef4506d8"
+    },
+    {
+      "name": "resolve-piano-roll-key-from-point",
+      "description": "Portable ESM engine logic and tool execution handler for resolve-piano-roll-key-from-point.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-editor/resolve-piano-roll-key-from-point.js",
+      "digest": "sha256:93db1d76ddd78933b97ec47dfaa75934dde72e90330d265b4fb8fecc5a6c5e22"
+    },
+    {
+      "name": "setup-piano-roll-key-audition",
+      "description": "Portable ESM engine logic and tool execution handler for setup-piano-roll-key-audition.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-editor/setup-piano-roll-key-audition.js",
+      "digest": "sha256:b307f1b78562cbb52dd6eeaf84281a94742f91becd4845fa23bba243d41d95ba"
     },
     {
       "name": "shadow-claw-daw-editor",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-editor.",
-      "url": "../../.agents/scripts/components/shadow-claw-daw-editor.js",
-      "digest": "sha256:824ceca1f9579299a6baa2dd97ef7ac442b7f9a41cc0ac23938ceb2319809cb2"
+      "url": "../../.agents/scripts/components/shadow-claw-daw-editor/shadow-claw-daw-editor.js",
+      "digest": "sha256:25b020042b9f666b36ca2ce5db935eac10a08d1e24f75914521c5f6bcc246dff"
+    },
+    {
+      "name": "should-preserve-editor-dom",
+      "description": "Portable ESM engine logic and tool execution handler for should-preserve-editor-dom.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-editor/should-preserve-editor-dom.js",
+      "digest": "sha256:fe81d7cb5bb9067ae860d161f444a6f3e9e5cc84cd7f63aca0a15a85a7c6e5c5"
+    },
+    {
+      "name": "calculate-knob-value-from-pointer",
+      "description": "Portable ESM engine logic and tool execution handler for calculate-knob-value-from-pointer.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-knob/calculate-knob-value-from-pointer.js",
+      "digest": "sha256:81df6420a5e7d747076bfe885bc7740203f8a34826efbbde448e99d709d7156a"
+    },
+    {
+      "name": "calculate-knob-value-from-wheel",
+      "description": "Portable ESM engine logic and tool execution handler for calculate-knob-value-from-wheel.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-knob/calculate-knob-value-from-wheel.js",
+      "digest": "sha256:8939c9128f058be4413646be36260a348cb78ed5a377f629aa68c253b0ac014b"
+    },
+    {
+      "name": "format-value-with-unit",
+      "description": "Portable ESM engine logic and tool execution handler for format-value-with-unit.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-knob/format-value-with-unit.js",
+      "digest": "sha256:f59d2c111ab66a377b97cbce47638079faef0ad1c460c99a157328ccf566b816"
+    },
+    {
+      "name": "map-normalized-to-value",
+      "description": "Portable ESM engine logic and tool execution handler for map-normalized-to-value.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-knob/map-normalized-to-value.js",
+      "digest": "sha256:aa20bbd4b2d498802ade72e21d47f1975e9664429b2fcc6e4a92941cdb5fe3a4"
+    },
+    {
+      "name": "map-value-to-normalized",
+      "description": "Portable ESM engine logic and tool execution handler for map-value-to-normalized.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-knob/map-value-to-normalized.js",
+      "digest": "sha256:1a8715c076fc15dc725b0e0ce9787310388dc1b2e73d216b9818ecf379029b36"
+    },
+    {
+      "name": "setup-knob-interaction",
+      "description": "Portable ESM engine logic and tool execution handler for setup-knob-interaction.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-knob/setup-knob-interaction.js",
+      "digest": "sha256:fd95b9b59a52c8293f2ec9934604f20409f6aba466c0fe5baec12f1275f29830"
     },
     {
       "name": "shadow-claw-daw-knob",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-knob.",
-      "url": "../../.agents/scripts/components/shadow-claw-daw-knob.js",
-      "digest": "sha256:721de4ddfbc61453d979f725aa508a84a8fd6662752d5680a360157c1bce0c31"
+      "url": "../../.agents/scripts/components/shadow-claw-daw-knob/shadow-claw-daw-knob.js",
+      "digest": "sha256:83732dc066b07386f2e1db35669256a1a69597f3e328a11d927abe799f2fc84d"
+    },
+    {
+      "name": "build-piano-keys",
+      "description": "Portable ESM engine logic and tool execution handler for build-piano-keys.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-midi-keyboard/build-piano-keys.js",
+      "digest": "sha256:d28da598d3ad6256c452dc965f12d6732dd8f2554e2b631c16be5fb83ae3a5e3"
+    },
+    {
+      "name": "pitch-to-note-name",
+      "description": "Portable ESM engine logic and tool execution handler for pitch-to-note-name.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-midi-keyboard/pitch-to-note-name.js",
+      "digest": "sha256:45a917fe4b0aa15ee37a177246e4429a3a729bbc913a99e92599291c786b3596"
+    },
+    {
+      "name": "resolve-key-element-from-point",
+      "description": "Portable ESM engine logic and tool execution handler for resolve-key-element-from-point.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-midi-keyboard/resolve-key-element-from-point.js",
+      "digest": "sha256:2f8f4fe464b598a386b6611ec437875c43425fc6c9955ff6b5e58443977d5793"
     },
     {
       "name": "shadow-claw-daw-midi-keyboard",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-midi-keyboard.",
-      "url": "../../.agents/scripts/components/shadow-claw-daw-midi-keyboard.js",
-      "digest": "sha256:3b99353a888754a7312cf20bc9c53d4b083a5c49462b1ac6dda6d78067593d0c"
+      "url": "../../.agents/scripts/components/shadow-claw-daw-midi-keyboard/shadow-claw-daw-midi-keyboard.js",
+      "digest": "sha256:b82cf1a1046f3a3b450c9aa48ca50aba8f5db40061cabd963a340d89b9ae7db6"
+    },
+    {
+      "name": "calculate-slider-value-from-pointer",
+      "description": "Portable ESM engine logic and tool execution handler for calculate-slider-value-from-pointer.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-mixer/calculate-slider-value-from-pointer.js",
+      "digest": "sha256:1db0d666a8751821b90c9c0a4ea62f165d8f216858e033673586e9d56f479cf1"
+    },
+    {
+      "name": "calculate-slider-value-from-wheel",
+      "description": "Portable ESM engine logic and tool execution handler for calculate-slider-value-from-wheel.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-mixer/calculate-slider-value-from-wheel.js",
+      "digest": "sha256:8e57f189c3ac9015bdcc3aa48645ea2d61728e0a5a41648e4965799b0ab90055"
+    },
+    {
+      "name": "compute-meter-segments",
+      "description": "Portable ESM engine logic and tool execution handler for compute-meter-segments.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-mixer/compute-meter-segments.js",
+      "digest": "sha256:e94d5948bb7683320bdc12adbc1d50eb50d6cba0aaf6a6f03a319ee8efc7c59b"
+    },
+    {
+      "name": "format-db",
+      "description": "Portable ESM engine logic and tool execution handler for format-db.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-mixer/format-db.js",
+      "digest": "sha256:04f9f0099b7792f1828a395c22bd6672aa3466e2db3d954dcae89aa62a506cea"
+    },
+    {
+      "name": "setup-volume-slider",
+      "description": "Portable ESM engine logic and tool execution handler for setup-volume-slider.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-mixer/setup-volume-slider.js",
+      "digest": "sha256:3395a344cb4f2f50b17f0637d26b673e09d1513d8394b87c638624484882fb32"
     },
     {
       "name": "shadow-claw-daw-mixer",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-mixer.",
-      "url": "../../.agents/scripts/components/shadow-claw-daw-mixer.js",
-      "digest": "sha256:919de63c020b375d082990737426300d5d2dc74a7c6a47881702e286144c9db7"
+      "url": "../../.agents/scripts/components/shadow-claw-daw-mixer/shadow-claw-daw-mixer.js",
+      "digest": "sha256:b89b0d4a72417499d53c9a0667817a3c2050bbed694e0f11ce7910b7d18c0a2d"
+    },
+    {
+      "name": "should-preserve-mixer-dom",
+      "description": "Portable ESM engine logic and tool execution handler for should-preserve-mixer-dom.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-mixer/should-preserve-mixer-dom.js",
+      "digest": "sha256:fff510b2fb80c2bdb24f6bb878cba57f442f7c1261255aecab6c9f07d62ceb69"
     },
     {
       "name": "shadow-claw-daw-resize-handle",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-resize-handle.",
       "url": "../../.agents/scripts/components/shadow-claw-daw-resize-handle.js",
-      "digest": "sha256:c8d4f25d0692dedf2a49221678594613a4750da396ab12fc4e698b33d54fae8d"
+      "digest": "sha256:6434b980bc04851166eb32b64d52aa17d045ef49cdee39ba1ab6f307258037b3"
     },
     {
       "name": "shadow-claw-daw-sequencer",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-sequencer.",
       "url": "../../.agents/scripts/components/shadow-claw-daw-sequencer.js",
-      "digest": "sha256:e81f3aaf91d8fa879ac568f77432f2b612519d5d97725286368926404930c794"
+      "digest": "sha256:97ec3911da4d57d000535e9167ced2a354e9e302ba27148de34d308688efac2e"
+    },
+    {
+      "name": "find-nearest-spectrum-bin",
+      "description": "Portable ESM engine logic and tool execution handler for find-nearest-spectrum-bin.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-spectrum/find-nearest-spectrum-bin.js",
+      "digest": "sha256:6aba12d5040daa045d7f2ea44be2dee4fdab2f143ce6c548d20986e6e9ee6fef"
+    },
+    {
+      "name": "render-spectrum-svg",
+      "description": "Portable ESM engine logic and tool execution handler for render-spectrum-svg.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-spectrum/render-spectrum-svg.js",
+      "digest": "sha256:898de4e2adc637a35977b11163390ccac29b9b228ec29d458308153b687b2b05"
     },
     {
       "name": "shadow-claw-daw-spectrum",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-spectrum.",
-      "url": "../../.agents/scripts/components/shadow-claw-daw-spectrum.js",
-      "digest": "sha256:a04e70aada75abed3f612ea9e581e57f4ca8204da43a6ac18e0c36bd19b0d790"
+      "url": "../../.agents/scripts/components/shadow-claw-daw-spectrum/shadow-claw-daw-spectrum.js",
+      "digest": "sha256:647737f5ca39663c88424c74876beae373bcd346073c7618390d5880cd074190"
+    },
+    {
+      "name": "format-telemetry-status",
+      "description": "Portable ESM engine logic and tool execution handler for format-telemetry-status.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-status-bar/format-telemetry-status.js",
+      "digest": "sha256:dc87eb5c697b0a4709520b840a6eca5d1d43ca358682a8a21931661a7fbe3de2"
     },
     {
       "name": "shadow-claw-daw-status-bar",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-status-bar.",
-      "url": "../../.agents/scripts/components/shadow-claw-daw-status-bar.js",
-      "digest": "sha256:b152eb72a492db177b86b6546240142776af4da09dcca847e527d8fb0ae0e709"
+      "url": "../../.agents/scripts/components/shadow-claw-daw-status-bar/shadow-claw-daw-status-bar.js",
+      "digest": "sha256:c78dcc75a14f05ffbc33104d5e67d4a151867431a86550881360cf3909c351fe"
     },
     {
-      "name": "shadow-claw-daw-styles",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-styles.",
-      "url": "../../.agents/scripts/components/shadow-claw-daw-styles.js",
-      "digest": "sha256:2dbefa368459c2654b73d3e66805668177cf4b0d0ad79227dd7824d89a408161"
+      "name": "install-page-swipe-guard",
+      "description": "Portable ESM engine logic and tool execution handler for install-page-swipe-guard.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-styles/install-page-swipe-guard.js",
+      "digest": "sha256:0b032206a59a59db06cdcf7db0024159895daeb5605a033c72707dafa90ca3fb"
+    },
+    {
+      "name": "shared-styles",
+      "description": "Portable ESM engine logic and tool execution handler for shared-styles.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-styles/shared-styles.js",
+      "digest": "sha256:cc2671cc719c479f31b41c69273964e858adfc78aa0f614f22921e09e8110cdb"
+    },
+    {
+      "name": "compute-adsr-svg-path",
+      "description": "Portable ESM engine logic and tool execution handler for compute-adsr-svg-path.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-synth/compute-adsr-svg-path.js",
+      "digest": "sha256:f328fae8269d4edf858166eac45391b2d56b114498099a80a079e091bfcba8f1"
+    },
+    {
+      "name": "get-synth-sections-for-instrument",
+      "description": "Portable ESM engine logic and tool execution handler for get-synth-sections-for-instrument.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-synth/get-synth-sections-for-instrument.js",
+      "digest": "sha256:2ac78cbf1933538180b665c934b2fabac2f066cdbea29c5c9119ed353ebf546e"
     },
     {
       "name": "shadow-claw-daw-synth",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-synth.",
-      "url": "../../.agents/scripts/components/shadow-claw-daw-synth.js",
-      "digest": "sha256:4df4a6dd2f2883536ac7a5067c8c446ec66cc710abae46dbda53afb18b4ee345"
+      "url": "../../.agents/scripts/components/shadow-claw-daw-synth/shadow-claw-daw-synth.js",
+      "digest": "sha256:2e7ed115c8d70b2c4828395ee2d5a1a40c7ef4b2bc68f2397a2232ca51905af2"
+    },
+    {
+      "name": "should-preserve-synth-dom",
+      "description": "Portable ESM engine logic and tool execution handler for should-preserve-synth-dom.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-synth/should-preserve-synth-dom.js",
+      "digest": "sha256:2fd299c84192ad1802f4067a07f0dd2c725e83c0cb796dac8bbbb5405d113de7"
+    },
+    {
+      "name": "synth-engines",
+      "description": "Portable ESM engine logic and tool execution handler for synth-engines.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-synth/synth-engines.js",
+      "digest": "sha256:376f9d50eea4a44bd431dad66d9bf8b96a653c3133a89a70f8b2a6b2501799de"
+    },
+    {
+      "name": "calculate-clip-drag-position",
+      "description": "Portable ESM engine logic and tool execution handler for calculate-clip-drag-position.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-timeline/calculate-clip-drag-position.js",
+      "digest": "sha256:723f53820b3b029329d8acba21d573215536a08bb3bdd68287dd475a1c2108ae"
+    },
+    {
+      "name": "calculate-clip-fade-handle-drag",
+      "description": "Portable ESM engine logic and tool execution handler for calculate-clip-fade-handle-drag.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-timeline/calculate-clip-fade-handle-drag.js",
+      "digest": "sha256:21039c56281146cf40634f556fa165abff6af346fdf9c2c274d3ae22a6a24aa0"
+    },
+    {
+      "name": "calculate-clip-keyboard-nudge",
+      "description": "Portable ESM engine logic and tool execution handler for calculate-clip-keyboard-nudge.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-timeline/calculate-clip-keyboard-nudge.js",
+      "digest": "sha256:944f7b6471846d8ae828ee418b83252ad974c9a3cda54bee81a54bf46a34e81d"
+    },
+    {
+      "name": "calculate-clip-resize",
+      "description": "Portable ESM engine logic and tool execution handler for calculate-clip-resize.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-timeline/calculate-clip-resize.js",
+      "digest": "sha256:6f60744a01f2714decd0ac0ba177de6a77e2d8c8b33f9e88caa00f6d61d6a9a7"
+    },
+    {
+      "name": "calculate-project-bars-from-drag",
+      "description": "Portable ESM engine logic and tool execution handler for calculate-project-bars-from-drag.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-timeline/calculate-project-bars-from-drag.js",
+      "digest": "sha256:82da89eddb65a61fbfad689ae6fa15d7760531be55ef7775565c3dfa2421395d"
+    },
+    {
+      "name": "calculate-timeline-seek-ppqn",
+      "description": "Portable ESM engine logic and tool execution handler for calculate-timeline-seek-ppqn.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-timeline/calculate-timeline-seek-ppqn.js",
+      "digest": "sha256:65108e4efcdbe9c452f6f0fec4a994250088d65975cd271bfb572d0153552bc2"
+    },
+    {
+      "name": "calculate-track-reorder-index",
+      "description": "Portable ESM engine logic and tool execution handler for calculate-track-reorder-index.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-timeline/calculate-track-reorder-index.js",
+      "digest": "sha256:6a57ab775fe6757eb1d5fd433c5f04cabfec9d9c6d0a227198093ed93e684baf"
+    },
+    {
+      "name": "compute-clip-overlap-layout",
+      "description": "Portable ESM engine logic and tool execution handler for compute-clip-overlap-layout.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-timeline/compute-clip-overlap-layout.js",
+      "digest": "sha256:f9b03f6225d54c5d71978345c9b5b63827428c76c5d5a757b3b5f4f5773b704d"
+    },
+    {
+      "name": "compute-label-layout",
+      "description": "Portable ESM engine logic and tool execution handler for compute-label-layout.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-timeline/compute-label-layout.js",
+      "digest": "sha256:c769c9f945a31dd4e027d56eb253974b16b9e96351e27026abf01e60ea26719e"
+    },
+    {
+      "name": "compute-timeline-ticks",
+      "description": "Portable ESM engine logic and tool execution handler for compute-timeline-ticks.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-timeline/compute-timeline-ticks.js",
+      "digest": "sha256:a1034699380c20fd8a8f5e8b2c85bb28966b297626d788f7a7de8bde4e68e38b"
+    },
+    {
+      "name": "extract-dropped-audio-files",
+      "description": "Portable ESM engine logic and tool execution handler for extract-dropped-audio-files.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-timeline/extract-dropped-audio-files.js",
+      "digest": "sha256:db3b2d93dd7b6669a8c0a91e4efad60f7de402e2f60765a77cbca48cd4a918c4"
+    },
+    {
+      "name": "render-clip-fade-overlay-svg",
+      "description": "Portable ESM engine logic and tool execution handler for render-clip-fade-overlay-svg.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-timeline/render-clip-fade-overlay-svg.js",
+      "digest": "sha256:a831e57aa495b61c2ed0dcb8cb77b57ca75da9a1b763d85c17a20bf1c0a07e91"
+    },
+    {
+      "name": "setup-clip-interaction",
+      "description": "Portable ESM engine logic and tool execution handler for setup-clip-interaction.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-timeline/setup-clip-interaction.js",
+      "digest": "sha256:d800178a12a22fa8e0e58196053554e51e8b4fc34df152d689dde27569fb8152"
+    },
+    {
+      "name": "setup-track-reorder-interaction",
+      "description": "Portable ESM engine logic and tool execution handler for setup-track-reorder-interaction.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-timeline/setup-track-reorder-interaction.js",
+      "digest": "sha256:fd8b39068f361c3b49fba55f389953adae422d9af5c3b869aa8edc4e863f6545"
     },
     {
       "name": "shadow-claw-daw-timeline",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-timeline.",
-      "url": "../../.agents/scripts/components/shadow-claw-daw-timeline.js",
-      "digest": "sha256:2b1277fef4c9f8212cd0ec7940cd5c124c4e207bc3115b324007f309081a3042"
+      "url": "../../.agents/scripts/components/shadow-claw-daw-timeline/shadow-claw-daw-timeline.js",
+      "digest": "sha256:8a4eb2a3824a696c0652bfdd44c2ad02076234bc97ec8ccd2d7f5404d1fde098"
+    },
+    {
+      "name": "calculate-bars-adjustment",
+      "description": "Portable ESM engine logic and tool execution handler for calculate-bars-adjustment.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-transport/calculate-bars-adjustment.js",
+      "digest": "sha256:7e878692e2664d17d9b19861c761a97d021503053020998ca3e97e4e31090225"
+    },
+    {
+      "name": "calculate-bpm-drag-value",
+      "description": "Portable ESM engine logic and tool execution handler for calculate-bpm-drag-value.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-transport/calculate-bpm-drag-value.js",
+      "digest": "sha256:ed87c02e7a811f9fc9fb4bed7f4b867a785ded56b00732f859e9ba1d3d6453b0"
+    },
+    {
+      "name": "calculate-transport-wheel-value",
+      "description": "Portable ESM engine logic and tool execution handler for calculate-transport-wheel-value.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-transport/calculate-transport-wheel-value.js",
+      "digest": "sha256:586fe5cf9f220adf61875a1913ccd3785f3d0fec19066fdc477af22a42974de2"
+    },
+    {
+      "name": "format-capture-button-state",
+      "description": "Portable ESM engine logic and tool execution handler for format-capture-button-state.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-transport/format-capture-button-state.js",
+      "digest": "sha256:a34d6e7558a92fe1e3ec8ed6892e6fc849f4052584d8f0b3c3662af89d2aced6"
+    },
+    {
+      "name": "format-midi-status-badge",
+      "description": "Portable ESM engine logic and tool execution handler for format-midi-status-badge.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-transport/format-midi-status-badge.js",
+      "digest": "sha256:3a3e0a649bcdf621264afe12b0f0c5d8a3d02bb7de4f3aa7571346eb266fe1ee"
+    },
+    {
+      "name": "format-position",
+      "description": "Portable ESM engine logic and tool execution handler for format-position.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-transport/format-position.js",
+      "digest": "sha256:d9eefae9e813aeed7b245ee864974f8bf8165ff1393330a13c070e94047b237c"
+    },
+    {
+      "name": "format-recording-error-dialog",
+      "description": "Portable ESM engine logic and tool execution handler for format-recording-error-dialog.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-transport/format-recording-error-dialog.js",
+      "digest": "sha256:0b53ae87943e8698268286954929f92c9be7bed20d32c0be93dba4989b02ef41"
+    },
+    {
+      "name": "parse-signature-string",
+      "description": "Portable ESM engine logic and tool execution handler for parse-signature-string.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-transport/parse-signature-string.js",
+      "digest": "sha256:2d15bd44d4184385fbbc7c103c2670284e1c8211d1b1abcac61345c8cdfb163d"
+    },
+    {
+      "name": "setup-bpm-drag-control",
+      "description": "Portable ESM engine logic and tool execution handler for setup-bpm-drag-control.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-transport/setup-bpm-drag-control.js",
+      "digest": "sha256:5bc2bd26b3825e45bc24ff384fbcf650b73a9df1a112c3d1014bb009e7898dd5"
+    },
+    {
+      "name": "setup-transport-wheel-controls",
+      "description": "Portable ESM engine logic and tool execution handler for setup-transport-wheel-controls.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-transport/setup-transport-wheel-controls.js",
+      "digest": "sha256:4945517cc72f2cdb5ae323a36fbfbe4b2d726afdfd83eb41499b6fef21b15388"
     },
     {
       "name": "shadow-claw-daw-transport",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-transport.",
-      "url": "../../.agents/scripts/components/shadow-claw-daw-transport.js",
-      "digest": "sha256:101d15f356b86f4f4a627506981611f1e31aab4236f946b8cfb1d7c5f0cebf09"
+      "url": "../../.agents/scripts/components/shadow-claw-daw-transport/shadow-claw-daw-transport.js",
+      "digest": "sha256:903bff1f3de4285dc5cd5f57491e4867aba781e34c2b9ff04af2c57107e4b57c"
+    },
+    {
+      "name": "should-prompt-record-options",
+      "description": "Portable ESM engine logic and tool execution handler for should-prompt-record-options.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-transport/should-prompt-record-options.js",
+      "digest": "sha256:8d90489b1a29514b8f7f9cbeff50e2c47833ffab56e1338bb3edea8ee119d64e"
+    },
+    {
+      "name": "signature-presets",
+      "description": "Portable ESM engine logic and tool execution handler for signature-presets.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-transport/signature-presets.js",
+      "digest": "sha256:05d9b6f5987ccfbdb5d2ee35b3d505194f1c8d556d851e0ea76cf624a4bae4d1"
+    },
+    {
+      "name": "apply-envelope-point-drag",
+      "description": "Portable ESM engine logic and tool execution handler for apply-envelope-point-drag.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-wave-editor/apply-envelope-point-drag.js",
+      "digest": "sha256:47fee820d1f1d042802eb38d8c3ea6644bc4cb5bcd2ddfe39bbecb0c1e948fb9"
+    },
+    {
+      "name": "clamp-wave-selection",
+      "description": "Portable ESM engine logic and tool execution handler for clamp-wave-selection.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-wave-editor/clamp-wave-selection.js",
+      "digest": "sha256:8a406a2115f1b13429a41075710a62c9a1ecda6bc860f2afc915957667dbc8e0"
+    },
+    {
+      "name": "compute-wave-playhead-state",
+      "description": "Portable ESM engine logic and tool execution handler for compute-wave-playhead-state.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-wave-editor/compute-wave-playhead-state.js",
+      "digest": "sha256:9f70aa5f214bc88d6bde93f4118c988d2656757a195f542827fb8defb440e1ae"
+    },
+    {
+      "name": "compute-wave-viewport",
+      "description": "Portable ESM engine logic and tool execution handler for compute-wave-viewport.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-wave-editor/compute-wave-viewport.js",
+      "digest": "sha256:cb79891c8fef2e47e653613bfddfca16947c3a6fd8ba93a93e41f187301c582a"
+    },
+    {
+      "name": "compute-waveform-envelope",
+      "description": "Portable ESM engine logic and tool execution handler for compute-waveform-envelope.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-wave-editor/compute-waveform-envelope.js",
+      "digest": "sha256:faefe09c454044fbcd3eaf8c5e3af63d8cca41894300aac401c4b7f2bbe28e43"
+    },
+    {
+      "name": "extract-clip-display-window",
+      "description": "Portable ESM engine logic and tool execution handler for extract-clip-display-window.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-wave-editor/extract-clip-display-window.js",
+      "digest": "sha256:266f9f78cce1e51a998549f740dddb46fcff998473d45a4f330fa45458f66711"
+    },
+    {
+      "name": "render-spectrogram-svg",
+      "description": "Portable ESM engine logic and tool execution handler for render-spectrogram-svg.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-wave-editor/render-spectrogram-svg.js",
+      "digest": "sha256:ef6e8df165e6ba4973930153c216137442f6f4d0b82f68619b7a5f4ec8154c12"
+    },
+    {
+      "name": "render-waveform-svg",
+      "description": "Portable ESM engine logic and tool execution handler for render-waveform-svg.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-wave-editor/render-waveform-svg.js",
+      "digest": "sha256:8037d0f175a7a4aff76f0b26d419989b09f6652eed9569ff55945cf2531f9447"
     },
     {
       "name": "shadow-claw-daw-wave-editor",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-wave-editor.",
-      "url": "../../.agents/scripts/components/shadow-claw-daw-wave-editor.js",
-      "digest": "sha256:a5b5b5b3933b2022205b852ffd2be0c05b76970b10245784996082f0438b0ffd"
+      "url": "../../.agents/scripts/components/shadow-claw-daw-wave-editor/shadow-claw-daw-wave-editor.js",
+      "digest": "sha256:f93780d4cf41dc8c5c26dfd540b2cb0c085fdbf9788d9cc6495f595ec4c08a5c"
+    },
+    {
+      "name": "snap-selection-to-zero-crossings",
+      "description": "Portable ESM engine logic and tool execution handler for snap-selection-to-zero-crossings.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-wave-editor/snap-selection-to-zero-crossings.js",
+      "digest": "sha256:95c42e5e357280bf559258ff4582f8dca0823034e57b0742940786344f6c0d93"
+    },
+    {
+      "name": "resolve-drop-action",
+      "description": "Portable ESM engine logic and tool execution handler for resolve-drop-action.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-workbench/resolve-drop-action.js",
+      "digest": "sha256:1b88f051fa2fc59fa5c1d52335810b75c41484c8bf53070415fa7f4af452403e"
+    },
+    {
+      "name": "resolve-workbench-button-states",
+      "description": "Portable ESM engine logic and tool execution handler for resolve-workbench-button-states.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-workbench/resolve-workbench-button-states.js",
+      "digest": "sha256:10c009feed85948882c9353aecdc381bca4e2ee2bd213c6d5f2e16715ca8956d"
+    },
+    {
+      "name": "resolve-workbench-fullscreen-state",
+      "description": "Portable ESM engine logic and tool execution handler for resolve-workbench-fullscreen-state.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-workbench/resolve-workbench-fullscreen-state.js",
+      "digest": "sha256:0b5f9837aa8e1989d90274e99d451695d4a1efe5ab9e5869df9042fcf4273298"
+    },
+    {
+      "name": "resolve-workbench-panels",
+      "description": "Portable ESM engine logic and tool execution handler for resolve-workbench-panels.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-workbench/resolve-workbench-panels.js",
+      "digest": "sha256:332594887f7636cf48491e7c3d16c22e68e056a5a1d67bbce886d8105f0e5474"
+    },
+    {
+      "name": "resolve-workbench-responsive-layout",
+      "description": "Portable ESM engine logic and tool execution handler for resolve-workbench-responsive-layout.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-workbench/resolve-workbench-responsive-layout.js",
+      "digest": "sha256:a76cd403f7ac0786925f14d0fee1a174e01b40648504be477f109698c20c60b5"
+    },
+    {
+      "name": "setup-workbench-fullscreen",
+      "description": "Portable ESM engine logic and tool execution handler for setup-workbench-fullscreen.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-workbench/setup-workbench-fullscreen.js",
+      "digest": "sha256:acc71f70b577c771d3f3835b93ce0bd97d1a2a5bd9708c41acb134f7ae504492"
+    },
+    {
+      "name": "setup-workbench-midi-keyboard",
+      "description": "Portable ESM engine logic and tool execution handler for setup-workbench-midi-keyboard.",
+      "url": "../../.agents/scripts/components/shadow-claw-daw-workbench/setup-workbench-midi-keyboard.js",
+      "digest": "sha256:41c112f1c6127df2cff4b01f5b2e71e4844b332e6b80447f781d73b88e7f51a2"
     },
     {
       "name": "shadow-claw-daw-workbench",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-workbench.",
-      "url": "../../.agents/scripts/components/shadow-claw-daw-workbench.js",
-      "digest": "sha256:5e9aafb583b32b42894aa3f3629b79128d6733cb6b3d1535113dedd9a3f727bb"
+      "url": "../../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js",
+      "digest": "sha256:5ccab2ff2e0786277e900b2fd129eed7ab79b5695145f593d2b94bfc75b45b0d"
+    },
+    {
+      "name": "types",
+      "description": "Portable ESM engine logic and tool execution handler for types.",
+      "url": "../../.agents/scripts/components/types.js",
+      "digest": "sha256:f0425fbbe410ecdfe8d5c3b3a8f1e7ca2cb78785fcfb9780bb04375ac22755af"
+    },
+    {
+      "name": "handle-tool-dispatch",
+      "description": "Portable ESM engine logic and tool execution handler for handle-tool-dispatch.",
+      "url": "../../.agents/scripts/shadow-claw-daw-adapter/handle-tool-dispatch.js",
+      "digest": "sha256:f2aa276d4172480f7c102baaad3c684a12b0ee77696573b08464a40b340094c1"
+    },
+    {
+      "name": "register-native-web-mcp",
+      "description": "Portable ESM engine logic and tool execution handler for register-native-web-mcp.",
+      "url": "../../.agents/scripts/shadow-claw-daw-adapter/register-native-web-mcp.js",
+      "digest": "sha256:7c0e16d7c7bcdeb52f76027ec7207ed37d7220892e44aa3e43f4cfe84b181d43"
     },
     {
       "name": "shadow-claw-daw-adapter",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-adapter.",
-      "url": "../../.agents/scripts/shadow-claw-daw-adapter.js",
-      "digest": "sha256:5d904a0200c4c8c18b49dd68e0f8409bd262244eb9c0eba446807a809ceddeab"
+      "url": "../../.agents/scripts/shadow-claw-daw-adapter/shadow-claw-daw-adapter.js",
+      "digest": "sha256:6b390edc43d080fb3ec55cff4604e8c9a01cd81bbb01e105a879cc000b311243"
     },
     {
-      "name": "shadow-claw-daw-audio-dsp-worker",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-audio-dsp-worker.",
-      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp-worker.js",
-      "digest": "sha256:ef3f3e4ccae2dc88077177ae8677c1c24a2153a3223b6a0071e51bd2e7fb9d9e"
+      "name": "active-worker-runner-state",
+      "description": "Portable ESM engine logic and tool execution handler for active-worker-runner-state.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp-worker/active-worker-runner-state.js",
+      "digest": "sha256:6bf72f4f898805892afeeeafc0aed81d23c05c1b31ad2f8699d7b406389bb25b"
     },
     {
-      "name": "shadow-claw-daw-audio-dsp",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-audio-dsp.",
-      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp.js",
-      "digest": "sha256:fd3a49f4c203864c62066acfd0569f1afae57084a9094f99e05c53ab9a9057d7"
+      "name": "create-dsp-worker-runner",
+      "description": "Portable ESM engine logic and tool execution handler for create-dsp-worker-runner.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp-worker/create-dsp-worker-runner.js",
+      "digest": "sha256:112591e1c70c8a8c7642beffd129a90860198d468c217584adc25af16b37b020"
     },
     {
-      "name": "shadow-claw-daw-compose",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-compose.",
-      "url": "../../.agents/scripts/shadow-claw-daw-compose.js",
-      "digest": "sha256:71f7172cfcd5700b3c082f5bd45604c95f8edba7a1a33cf6f1e3cccbced347ae"
+      "name": "disable-dsp-worker",
+      "description": "Portable ESM engine logic and tool execution handler for disable-dsp-worker.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp-worker/disable-dsp-worker.js",
+      "digest": "sha256:94d0dd57f0004c85c97df8eee7702837fd173bdbfed5e2db8b17d23c2bfc9557"
     },
     {
-      "name": "shadow-claw-daw-compress",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-compress.",
-      "url": "../../.agents/scripts/shadow-claw-daw-compress.js",
-      "digest": "sha256:bde210fd1ad2c9540cd645da3a6f030b3ac7caed5656a31ab72034debcc83f16"
+      "name": "enable-dsp-worker",
+      "description": "Portable ESM engine logic and tool execution handler for enable-dsp-worker.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp-worker/enable-dsp-worker.js",
+      "digest": "sha256:026b6d9cda7411403767f8362211ff8fdf99b94e2e11c70db8b0b40c57dbed5c"
     },
     {
-      "name": "shadow-claw-daw-dawproject",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-dawproject.",
-      "url": "../../.agents/scripts/shadow-claw-daw-dawproject.js",
-      "digest": "sha256:6aced9bf76f0bb69a3a1250cddea64d12d1880adffd5a3a61f536d0a7a8f7720"
+      "name": "get-dsp-worker-runner",
+      "description": "Portable ESM engine logic and tool execution handler for get-dsp-worker-runner.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp-worker/get-dsp-worker-runner.js",
+      "digest": "sha256:720c9bcf7639976f41dbcf8e4222d72130b67252245c8619dfa80ee7a9d6b2f2"
     },
     {
-      "name": "shadow-claw-daw-dsp",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-dsp.",
-      "url": "../../.agents/scripts/shadow-claw-daw-dsp.js",
-      "digest": "sha256:339d64956990ad7d4c1d9d00015cc4d34e68df3021e701fed5e04abfdb9416c3"
+      "name": "load-wasm-dsp-backend",
+      "description": "Portable ESM engine logic and tool execution handler for load-wasm-dsp-backend.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp-worker/load-wasm-dsp-backend.js",
+      "digest": "sha256:250ee71112342fd2c3e44a95780d4e540007df67c0a80b76119344043e0c9581"
+    },
+    {
+      "name": "process-audio-channels-async",
+      "description": "Portable ESM engine logic and tool execution handler for process-audio-channels-async.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp-worker/process-audio-channels-async.js",
+      "digest": "sha256:effa9c60bba243979153c7c47a6fce8d1be43bc51a6d4f9e56c1c3c99f92c0c4"
+    },
+    {
+      "name": "amplify-audio",
+      "description": "Portable ESM engine logic and tool execution handler for amplify-audio.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/amplify-audio.js",
+      "digest": "sha256:2ce24684815de4f7bd9fa15d4a157e1f5a549f61de3055ce08cd2e0213190df9"
+    },
+    {
+      "name": "bake-clip-gain-and-fades",
+      "description": "Portable ESM engine logic and tool execution handler for bake-clip-gain-and-fades.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/bake-clip-gain-and-fades.js",
+      "digest": "sha256:cce45dc04d65d416d1ed620c5b5d2b512ed373722058992e2adeb20e9c3f823a"
+    },
+    {
+      "name": "clone-channels",
+      "description": "Portable ESM engine logic and tool execution handler for clone-channels.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/clone-channels.js",
+      "digest": "sha256:f0b00474bad4ca60c48d2fdbacb1f3b64c79d7e74b44b7d76f3dfe0d7c4c0519"
+    },
+    {
+      "name": "dsp-backends",
+      "description": "Portable ESM engine logic and tool execution handler for dsp-backends.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/dsp-backends.js",
+      "digest": "sha256:6838a4fcf6adc02b8d888330843d80637b2b066f836dd9004338c4301900f55c"
+    },
+    {
+      "name": "find-nearest-zero-crossing",
+      "description": "Portable ESM engine logic and tool execution handler for find-nearest-zero-crossing.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/find-nearest-zero-crossing.js",
+      "digest": "sha256:f8da6225a1da144e3d4211da1f02a1fd85c400847f73b2cd1a72ea5ecde36af1"
+    },
+    {
+      "name": "generate-dtmf-audio",
+      "description": "Portable ESM engine logic and tool execution handler for generate-dtmf-audio.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/generate-dtmf-audio.js",
+      "digest": "sha256:2313ec989c884fa62bb878afee53f6b9195b51855f0bc2ed20adcf57290352e1"
+    },
+    {
+      "name": "generate-noise-audio",
+      "description": "Portable ESM engine logic and tool execution handler for generate-noise-audio.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/generate-noise-audio.js",
+      "digest": "sha256:40daef0259bcf78e5c30fc4acfa7d923245715ed8d056d08c4fa0d640aea22fb"
+    },
+    {
+      "name": "generate-silence-audio",
+      "description": "Portable ESM engine logic and tool execution handler for generate-silence-audio.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/generate-silence-audio.js",
+      "digest": "sha256:2818c74129f006e18de68417fce25e202ce308cd8956c7a18267b66886f0db4a"
+    },
+    {
+      "name": "generate-tone-audio",
+      "description": "Portable ESM engine logic and tool execution handler for generate-tone-audio.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/generate-tone-audio.js",
+      "digest": "sha256:647ebcdc39a93a3ae1481cc90a058d0fe11e4a358e3e15df70315fa361ff3479"
+    },
+    {
+      "name": "get-dsp-backend",
+      "description": "Portable ESM engine logic and tool execution handler for get-dsp-backend.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/get-dsp-backend.js",
+      "digest": "sha256:e49b7fe77e59d75a8c7d3b645ba47da980a1c300ba49e430534a2580ae62bcf9"
+    },
+    {
+      "name": "invert-audio",
+      "description": "Portable ESM engine logic and tool execution handler for invert-audio.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/invert-audio.js",
+      "digest": "sha256:21fe8eb4e65f495b24a4c840ceb79f6615bf7f7babdd0c13a80b4231727dcb7a"
+    },
+    {
+      "name": "list-dsp-backends",
+      "description": "Portable ESM engine logic and tool execution handler for list-dsp-backends.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/list-dsp-backends.js",
+      "digest": "sha256:6ab7697ac54d78bf12dad729c044efc5d89fa9d6801dfd1d7342b565782458d9"
+    },
+    {
+      "name": "measure-lufs",
+      "description": "Portable ESM engine logic and tool execution handler for measure-lufs.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/measure-lufs.js",
+      "digest": "sha256:2cea5e9395946ae6b0945295d31a8d1b79afdd1daebd21c8128763d6f20656b0"
+    },
+    {
+      "name": "normalize-channels",
+      "description": "Portable ESM engine logic and tool execution handler for normalize-channels.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/normalize-channels.js",
+      "digest": "sha256:f6757b2abff856cafa7ea9c50f59ea5a22429d83c36597fb129ab72078fb483f"
+    },
+    {
+      "name": "normalize-loudness-audio",
+      "description": "Portable ESM engine logic and tool execution handler for normalize-loudness-audio.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/normalize-loudness-audio.js",
+      "digest": "sha256:3a008f421fdef8f85d4578476ad90e5a9d82eebf37f9107052e1f3886496eed6"
+    },
+    {
+      "name": "normalize-peak-audio",
+      "description": "Portable ESM engine logic and tool execution handler for normalize-peak-audio.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/normalize-peak-audio.js",
+      "digest": "sha256:df3ff41ec51add1c39763b61bee4dadd77c16f497acded2a529a5162d6ff7ed5"
+    },
+    {
+      "name": "process-audio-channels",
+      "description": "Portable ESM engine logic and tool execution handler for process-audio-channels.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/process-audio-channels.js",
+      "digest": "sha256:df2fe348b204fc9f5e19d7e046faabedf5c587922f5df05a3309bb626384ff79"
+    },
+    {
+      "name": "register-dsp-backend",
+      "description": "Portable ESM engine logic and tool execution handler for register-dsp-backend.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/register-dsp-backend.js",
+      "digest": "sha256:32ebe7a425e453fc5a4bf45275b6fbf98d1e7ca42bd7e5e719604fe7d7db4213"
+    },
+    {
+      "name": "remove-clicks-audio",
+      "description": "Portable ESM engine logic and tool execution handler for remove-clicks-audio.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/remove-clicks-audio.js",
+      "digest": "sha256:70d1783ecd0e579e2fb3cd8c1992a1d9e6d0ebf1a0c4409ec9f57a9386aae3d8"
+    },
+    {
+      "name": "remove-dc-offset",
+      "description": "Portable ESM engine logic and tool execution handler for remove-dc-offset.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/remove-dc-offset.js",
+      "digest": "sha256:59a871b6addba1fd2958d730490d006f430bff90423d151c3660fe5462c51951"
+    },
+    {
+      "name": "reverse-audio",
+      "description": "Portable ESM engine logic and tool execution handler for reverse-audio.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/reverse-audio.js",
+      "digest": "sha256:f1732885e905da0871446ec83c309dd7a64f6dcd415f841339e5f94e09c0d0c7"
+    },
+    {
+      "name": "unregister-dsp-backend",
+      "description": "Portable ESM engine logic and tool execution handler for unregister-dsp-backend.",
+      "url": "../../.agents/scripts/shadow-claw-daw-audio-dsp/unregister-dsp-backend.js",
+      "digest": "sha256:6956eb2890498d01e50f6e4bc8021a59dc85245e102631c73d5058e0fb866756"
+    },
+    {
+      "name": "chord-intervals",
+      "description": "Portable ESM engine logic and tool execution handler for chord-intervals.",
+      "url": "../../.agents/scripts/shadow-claw-daw-compose/chord-intervals.js",
+      "digest": "sha256:3744590dea5efd6a2edadc1e24d1c16fdcdc99e17d0a6ca77e4b58dc26c4922a"
+    },
+    {
+      "name": "compile-song",
+      "description": "Portable ESM engine logic and tool execution handler for compile-song.",
+      "url": "../../.agents/scripts/shadow-claw-daw-compose/compile-song.js",
+      "digest": "sha256:4593fef8d4275307edb94cdd5c01a2211037b3804b2f034bc19015ace77688f8"
+    },
+    {
+      "name": "create-rng",
+      "description": "Portable ESM engine logic and tool execution handler for create-rng.",
+      "url": "../../.agents/scripts/shadow-claw-daw-compose/create-rng.js",
+      "digest": "sha256:83cededf1d1b778e2935372800bb41c8b9fb11a16ac7c631a5d773c9007e8705"
+    },
+    {
+      "name": "note-names",
+      "description": "Portable ESM engine logic and tool execution handler for note-names.",
+      "url": "../../.agents/scripts/shadow-claw-daw-compose/note-names.js",
+      "digest": "sha256:242a6d0119453f2443a2420dbd8d2d2dde71c6a63f2ed0360ea53484febe0c7b"
+    },
+    {
+      "name": "note-to-semitone",
+      "description": "Portable ESM engine logic and tool execution handler for note-to-semitone.",
+      "url": "../../.agents/scripts/shadow-claw-daw-compose/note-to-semitone.js",
+      "digest": "sha256:1f5b391f1350993903a851fea3530a489bc5205fd93f96b3b0992b67b83fa755"
+    },
+    {
+      "name": "parse-chord",
+      "description": "Portable ESM engine logic and tool execution handler for parse-chord.",
+      "url": "../../.agents/scripts/shadow-claw-daw-compose/parse-chord.js",
+      "digest": "sha256:f6632a7cc55e37455e7de643733b3d8bfffdc3d52198cd6b9827742715cd54ad"
+    },
+    {
+      "name": "parse-motif",
+      "description": "Portable ESM engine logic and tool execution handler for parse-motif.",
+      "url": "../../.agents/scripts/shadow-claw-daw-compose/parse-motif.js",
+      "digest": "sha256:56cc8d3d6ab8dec96a40b1bcb7b213aff3af1381e5ec097646178419cf9f2d81"
+    },
+    {
+      "name": "parse-progression",
+      "description": "Portable ESM engine logic and tool execution handler for parse-progression.",
+      "url": "../../.agents/scripts/shadow-claw-daw-compose/parse-progression.js",
+      "digest": "sha256:3fc97634ce36a84c32fd902c0ec6344f8fc841cf96629303cac8b7b1ead56099"
+    },
+    {
+      "name": "scales",
+      "description": "Portable ESM engine logic and tool execution handler for scales.",
+      "url": "../../.agents/scripts/shadow-claw-daw-compose/scales.js",
+      "digest": "sha256:b18f4dd7fdfdb8ab11ec4131813f5371c4743d9b947c07519b199fbcd1fba11e"
+    },
+    {
+      "name": "style-presets",
+      "description": "Portable ESM engine logic and tool execution handler for style-presets.",
+      "url": "../../.agents/scripts/shadow-claw-daw-compose/style-presets.js",
+      "digest": "sha256:49e22d72736debdc5099c576b11513ad53781f6f6c045a03020ac37b50fb3373"
+    },
+    {
+      "name": "base64-url-to-bytes",
+      "description": "Portable ESM engine logic and tool execution handler for base64-url-to-bytes.",
+      "url": "../../.agents/scripts/shadow-claw-daw-compress/base64-url-to-bytes.js",
+      "digest": "sha256:22675ee12e8818079eb36667110f928355b6a5fc424362d50cd9f22216b0c313"
+    },
+    {
+      "name": "bytes-to-base64-url",
+      "description": "Portable ESM engine logic and tool execution handler for bytes-to-base64-url.",
+      "url": "../../.agents/scripts/shadow-claw-daw-compress/bytes-to-base64-url.js",
+      "digest": "sha256:482a0ec0bdcf0aae4c5d84cef06cc3ac5b6384b0727d5117df01ec91ec02a8d4"
+    },
+    {
+      "name": "compress-to-base64-url",
+      "description": "Portable ESM engine logic and tool execution handler for compress-to-base64-url.",
+      "url": "../../.agents/scripts/shadow-claw-daw-compress/compress-to-base64-url.js",
+      "digest": "sha256:4e1a4522326abc2619f46f1ba9d89ebe875535eaca471df0faae725d6552ab30"
+    },
+    {
+      "name": "decompress-from-base64-url",
+      "description": "Portable ESM engine logic and tool execution handler for decompress-from-base64-url.",
+      "url": "../../.agents/scripts/shadow-claw-daw-compress/decompress-from-base64-url.js",
+      "digest": "sha256:15732f157d70584e7d9c99229ebd8f8b892d4d743e3ba2c498021c119e328e8a"
+    },
+    {
+      "name": "max-url-payload-chars",
+      "description": "Portable ESM engine logic and tool execution handler for max-url-payload-chars.",
+      "url": "../../.agents/scripts/shadow-claw-daw-compress/max-url-payload-chars.js",
+      "digest": "sha256:1ea281015ac516c9e6edef9c09ce834a84586c922e4d6f3446821faff876e5aa"
+    },
+    {
+      "name": "validate-base64-url-length",
+      "description": "Portable ESM engine logic and tool execution handler for validate-base64-url-length.",
+      "url": "../../.agents/scripts/shadow-claw-daw-compress/validate-base64-url-length.js",
+      "digest": "sha256:f43a89278214dae8375e24a834550a14c8fb4af95e56f2548320c8a83195c223"
+    },
+    {
+      "name": "decode-daw-project",
+      "description": "Portable ESM engine logic and tool execution handler for decode-daw-project.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dawproject/decode-daw-project.js",
+      "digest": "sha256:57a117bff3060579eb0afc66c5afcfe6d5efb0fb072e82b4e031521429f01827"
+    },
+    {
+      "name": "encode-daw-project",
+      "description": "Portable ESM engine logic and tool execution handler for encode-daw-project.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dawproject/encode-daw-project.js",
+      "digest": "sha256:30295ea77f5debc24540d79f2fd710103b8ab35d97e744cee94015cd4e5aabb0"
+    },
+    {
+      "name": "escape-xml",
+      "description": "Portable ESM engine logic and tool execution handler for escape-xml.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dawproject/escape-xml.js",
+      "digest": "sha256:542bb2fae3ea0edc2a31daf9533659a106e9d1a6c2465eb6eb3a8f2c03dc432f"
+    },
+    {
+      "name": "parse-xml",
+      "description": "Portable ESM engine logic and tool execution handler for parse-xml.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dawproject/parse-xml.js",
+      "digest": "sha256:105e391f4f340f5c55332b55bf61c1ce50faab60816653876bf59a0ff0e714bc"
+    },
+    {
+      "name": "serialize-xml-document",
+      "description": "Portable ESM engine logic and tool execution handler for serialize-xml-document.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dawproject/serialize-xml-document.js",
+      "digest": "sha256:697c73a9d9a64885c5b15927767a108a11da0a9d695e49f33f90959fa0751847"
+    },
+    {
+      "name": "serialize-xml-node",
+      "description": "Portable ESM engine logic and tool execution handler for serialize-xml-node.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dawproject/serialize-xml-node.js",
+      "digest": "sha256:2aa70e4e79114dd5866da02ecf87e80a53bde75e183f2fbcceeaf86b2c704f01"
+    },
+    {
+      "name": "unescape-xml",
+      "description": "Portable ESM engine logic and tool execution handler for unescape-xml.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dawproject/unescape-xml.js",
+      "digest": "sha256:94565c99f5415042230f80d999b777f0f9c2282da2dd2acf689360d0987c77c3"
+    },
+    {
+      "name": "xml-element",
+      "description": "Portable ESM engine logic and tool execution handler for xml-element.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dawproject/xml-element.js",
+      "digest": "sha256:34b4b93b2fc10607574987d82fbb2cc931493e4b2e192574d51370546eab787d"
+    },
+    {
+      "name": "analyze-audio-buffer",
+      "description": "Portable ESM engine logic and tool execution handler for analyze-audio-buffer.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dsp/analyze-audio-buffer.js",
+      "digest": "sha256:f38bd2c975de8fe2f95f5bf044e0b6044267206fe97d485dd65b53819884f113"
+    },
+    {
+      "name": "build-track-fx-chain",
+      "description": "Portable ESM engine logic and tool execution handler for build-track-fx-chain.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dsp/build-track-fx-chain.js",
+      "digest": "sha256:68e552352f13217db1b2a9a7170270bd6f25db39cb42e81638b68bff4459cc18"
+    },
+    {
+      "name": "create-guitar-overdrive-curve",
+      "description": "Portable ESM engine logic and tool execution handler for create-guitar-overdrive-curve.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dsp/create-guitar-overdrive-curve.js",
+      "digest": "sha256:14fd983f7cd8c401508c2b454ea90889f0032390463dff07c0c1a371217e5870"
+    },
+    {
+      "name": "create-wavefolder-curve",
+      "description": "Portable ESM engine logic and tool execution handler for create-wavefolder-curve.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dsp/create-wavefolder-curve.js",
+      "digest": "sha256:314215bbb531971777212ba1ebc6e4c5f12f9730f92443a9d8c427d86f2d38cf"
+    },
+    {
+      "name": "create-waveshaper-curve",
+      "description": "Portable ESM engine logic and tool execution handler for create-waveshaper-curve.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dsp/create-waveshaper-curve.js",
+      "digest": "sha256:b8cc052aba2e0a1fef2438058627951055903130b8e40ebaafd1646519957c48"
+    },
+    {
+      "name": "generate-reverb-impulse",
+      "description": "Portable ESM engine logic and tool execution handler for generate-reverb-impulse.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dsp/generate-reverb-impulse.js",
+      "digest": "sha256:6f676dd5f5df7456d24640057538feb297a685ab7482bd73207ef3696b0e2b5a"
+    },
+    {
+      "name": "process-autotune",
+      "description": "Portable ESM engine logic and tool execution handler for process-autotune.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dsp/process-autotune.js",
+      "digest": "sha256:255713051e4c86b64cbcccb7d369d30a5d9a20fd5bcc69a3acbba69e99f25411"
+    },
+    {
+      "name": "process-crusher-buffer",
+      "description": "Portable ESM engine logic and tool execution handler for process-crusher-buffer.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dsp/process-crusher-buffer.js",
+      "digest": "sha256:ddb2ce74fd9af11dc729a73fb0511d208fbf29a7cccaed249588c72fbe110ef5"
+    },
+    {
+      "name": "process-maximizer",
+      "description": "Portable ESM engine logic and tool execution handler for process-maximizer.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dsp/process-maximizer.js",
+      "digest": "sha256:f9cbcb676d1f56800a996c45d91bee58a627c3ffcdd119f9f1746c876f7fc380"
+    },
+    {
+      "name": "process-sidechain-ducking",
+      "description": "Portable ESM engine logic and tool execution handler for process-sidechain-ducking.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dsp/process-sidechain-ducking.js",
+      "digest": "sha256:956caf7bc0430e578e0e0adcc51191a1de8f00e2ea8636a3ec9da766bf686d8f"
+    },
+    {
+      "name": "process-stereo-tool",
+      "description": "Portable ESM engine logic and tool execution handler for process-stereo-tool.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dsp/process-stereo-tool.js",
+      "digest": "sha256:a265d79fe999e15bc15fbbd6fcf2977dd41379ce1865a93cbcc1c37e4a56ccfc"
+    },
+    {
+      "name": "process-tidal",
+      "description": "Portable ESM engine logic and tool execution handler for process-tidal.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dsp/process-tidal.js",
+      "digest": "sha256:ba15025c17e71cc431410dfc2481b81172e676e213f83c297ef38944ba440dae"
+    },
+    {
+      "name": "process-track-offline-fx",
+      "description": "Portable ESM engine logic and tool execution handler for process-track-offline-fx.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dsp/process-track-offline-fx.js",
+      "digest": "sha256:0ce20087031b04391d6d7384c9162176fa55e978d91839eec4eced93862ba053"
+    },
+    {
+      "name": "process-transient-shaper",
+      "description": "Portable ESM engine logic and tool execution handler for process-transient-shaper.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dsp/process-transient-shaper.js",
+      "digest": "sha256:7595529a2503719a7334448dd82d3076863faac9a9c9d8fd9e0f2bf3f04c1c75"
+    },
+    {
+      "name": "process-vocoder",
+      "description": "Portable ESM engine logic and tool execution handler for process-vocoder.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dsp/process-vocoder.js",
+      "digest": "sha256:3d2b267ec5b121b232acff6f45558ffbb4d160aa031647a5597e5db738d074e9"
+    },
+    {
+      "name": "scale-intervals",
+      "description": "Portable ESM engine logic and tool execution handler for scale-intervals.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dsp/scale-intervals.js",
+      "digest": "sha256:c31814accd59ee9268075f3cd528faecfe123b8b2c3dcd1d99ebd6e3b2700470"
+    },
+    {
+      "name": "tidal-computer",
+      "description": "Portable ESM engine logic and tool execution handler for tidal-computer.",
+      "url": "../../.agents/scripts/shadow-claw-daw-dsp/tidal-computer.js",
+      "digest": "sha256:acce8ab02fccc6b52e727bc56cf93f7687f033bc10438928c827a46dcb47b1f4"
     },
     {
       "name": "shadow-claw-daw-element",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-element.",
       "url": "../../.agents/scripts/shadow-claw-daw-element.js",
-      "digest": "sha256:e6c3bb36903298c10a5d297c8c20db4b9e6112f5517981d69e90c4b12a5edd6f"
+      "digest": "sha256:3b8fb4380dbba3308449a32631f2eeabe7d81a29b92543fedf62d4064dd76ead"
     },
     {
-      "name": "shadow-claw-daw-encoders",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-encoders.",
-      "url": "../../.agents/scripts/shadow-claw-daw-encoders.js",
-      "digest": "sha256:d447070ccd453fd1a604a77c9d366d7d35d8a98a0d450d0a9647374c795a05b8"
+      "name": "audio-export-formats",
+      "description": "Portable ESM engine logic and tool execution handler for audio-export-formats.",
+      "url": "../../.agents/scripts/shadow-claw-daw-encoders/audio-export-formats.js",
+      "digest": "sha256:65f312160ac6aa198c08d07a07709b525bdfc8098b6bd948528ab89895092be4"
+    },
+    {
+      "name": "build-ffmpeg-audio-args",
+      "description": "Portable ESM engine logic and tool execution handler for build-ffmpeg-audio-args.",
+      "url": "../../.agents/scripts/shadow-claw-daw-encoders/build-ffmpeg-audio-args.js",
+      "digest": "sha256:cbd72f96fa282c33fff99967eaf5ca17fdaa078b1f3cfac2cbf823eeb35d8362"
+    },
+    {
+      "name": "create-module-worker-blob-url",
+      "description": "Portable ESM engine logic and tool execution handler for create-module-worker-blob-url.",
+      "url": "../../.agents/scripts/shadow-claw-daw-encoders/create-module-worker-blob-url.js",
+      "digest": "sha256:c7af9cae3885df924de68992fe6c12af6d07815aca28808e8d4abbe9d2cc2921"
+    },
+    {
+      "name": "ffmpeg-cdn-urls",
+      "description": "Portable ESM engine logic and tool execution handler for ffmpeg-cdn-urls.",
+      "url": "../../.agents/scripts/shadow-claw-daw-encoders/ffmpeg-cdn-urls.js",
+      "digest": "sha256:86520b379fc284283684a2b20f27a30b8cee3db6b932d06c8d46720a9111c8d0"
+    },
+    {
+      "name": "load-ffmpeg-instance",
+      "description": "Portable ESM engine logic and tool execution handler for load-ffmpeg-instance.",
+      "url": "../../.agents/scripts/shadow-claw-daw-encoders/load-ffmpeg-instance.js",
+      "digest": "sha256:886e1583b405ce5f675b304bcd7c94d47fa942dafab619cc2feeedbafabfa7a9"
+    },
+    {
+      "name": "normalize-audio-export-format",
+      "description": "Portable ESM engine logic and tool execution handler for normalize-audio-export-format.",
+      "url": "../../.agents/scripts/shadow-claw-daw-encoders/normalize-audio-export-format.js",
+      "digest": "sha256:1fa0855030dd8dd467c10e5639c4d3e35b8fb46f3c8792e96392a5767b4e3b93"
+    },
+    {
+      "name": "to-uint8-array",
+      "description": "Portable ESM engine logic and tool execution handler for to-uint8-array.",
+      "url": "../../.agents/scripts/shadow-claw-daw-encoders/to-uint8-array.js",
+      "digest": "sha256:75e2bb315c766b2bb67a913ef87c1564eeed66ce5f4a0834e05be6f0bcb08e83"
+    },
+    {
+      "name": "transcode-wav-with-ffmpeg",
+      "description": "Portable ESM engine logic and tool execution handler for transcode-wav-with-ffmpeg.",
+      "url": "../../.agents/scripts/shadow-claw-daw-encoders/transcode-wav-with-ffmpeg.js",
+      "digest": "sha256:524d87de8eec715774633bb6dec7acfbcdadb39fe2f47a66deac2f94c70bffa1"
+    },
+    {
+      "name": "format-user-error",
+      "description": "Portable ESM engine logic and tool execution handler for format-user-error.",
+      "url": "../../.agents/scripts/shadow-claw-daw-engine/format-user-error.js",
+      "digest": "sha256:ba2c8bc3183b31dbf3ef127fc332f1b4c6acb5fd4473fbb39a6f267882c47a1d"
+    },
+    {
+      "name": "scdaw",
+      "description": "Portable ESM engine logic and tool execution handler for scdaw.",
+      "url": "../../.agents/scripts/shadow-claw-daw-engine/scdaw.js",
+      "digest": "sha256:13e53a6d41aa9fa73d8d8a9ea52ce89c10e4b4b2436eab5ff497fe44eb0fe744"
+    },
+    {
+      "name": "schedule-clip-gain-automation",
+      "description": "Portable ESM engine logic and tool execution handler for schedule-clip-gain-automation.",
+      "url": "../../.agents/scripts/shadow-claw-daw-engine/schedule-clip-gain-automation.js",
+      "digest": "sha256:939e9779639274b77dc5c2bb2651ea5564685b3af888e36c779427ea2b70a7ab"
     },
     {
       "name": "shadow-claw-daw-engine",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-engine.",
-      "url": "../../.agents/scripts/shadow-claw-daw-engine.js",
-      "digest": "sha256:d83f062a380faf1dd026b8d11b05a8ace50fd578d048e953abe668a996f2e4e8"
+      "url": "../../.agents/scripts/shadow-claw-daw-engine/shadow-claw-daw-engine.js",
+      "digest": "sha256:029ef5d08129519647c85c9469066d483aef6c640430c934d024a650eed700c6"
     },
     {
-      "name": "shadow-claw-daw-fs",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-fs.",
-      "url": "../../.agents/scripts/shadow-claw-daw-fs.js",
-      "digest": "sha256:a810ba0eff68d4fc897f2ec79b3a1b1362a10805668c3779f7de00d9a3f17db0"
+      "name": "classify-file",
+      "description": "Portable ESM engine logic and tool execution handler for classify-file.",
+      "url": "../../.agents/scripts/shadow-claw-daw-fs/classify-file.js",
+      "digest": "sha256:98a9da52693d7b662b3aab8d4c82614899fb088877222b961e4e766fdfd14aa0"
     },
     {
-      "name": "shadow-claw-daw-instruments",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-instruments.",
-      "url": "../../.agents/scripts/shadow-claw-daw-instruments.js",
-      "digest": "sha256:30b75e1efebce6ad9826e5bd678c72b4c17079570a17b3d44e9f07f7cd23aae7"
+      "name": "delete-conversation-file",
+      "description": "Portable ESM engine logic and tool execution handler for delete-conversation-file.",
+      "url": "../../.agents/scripts/shadow-claw-daw-fs/delete-conversation-file.js",
+      "digest": "sha256:b0a19939c0d7131477e908dfdd201069d18f3d924a4c180b94087c2598802f0d"
     },
     {
-      "name": "shadow-claw-daw-midi-io",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-midi-io.",
-      "url": "../../.agents/scripts/shadow-claw-daw-midi-io.js",
-      "digest": "sha256:ad8ff6a359f03fa2f2b516fcaefb9e7eceaaed6d9c53249b662bdc1ea0515e09"
+      "name": "get-file-icon",
+      "description": "Portable ESM engine logic and tool execution handler for get-file-icon.",
+      "url": "../../.agents/scripts/shadow-claw-daw-fs/get-file-icon.js",
+      "digest": "sha256:914ea3b937878f8f89bcf4ea4f906fbaf16db1857038b49c91e4cd919d574403"
     },
     {
-      "name": "shadow-claw-daw-midi",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-midi.",
-      "url": "../../.agents/scripts/shadow-claw-daw-midi.js",
-      "digest": "sha256:37ae49326bd4c7bec30002b4495872dcdb4838fb05b0349c75fae3f75e561332"
+      "name": "list-conversation-files",
+      "description": "Portable ESM engine logic and tool execution handler for list-conversation-files.",
+      "url": "../../.agents/scripts/shadow-claw-daw-fs/list-conversation-files.js",
+      "digest": "sha256:ac5fc4eaa4872a835df9e8f3fe932ff3732fae5686e1f78a5006159e7e1e8449"
     },
     {
-      "name": "shadow-claw-daw-presets",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-presets.",
-      "url": "../../.agents/scripts/shadow-claw-daw-presets.js",
-      "digest": "sha256:beb7be712dace7fcd094d76d0231797275369546ceb67aff9983ab285ec04989"
+      "name": "read-conversation-file",
+      "description": "Portable ESM engine logic and tool execution handler for read-conversation-file.",
+      "url": "../../.agents/scripts/shadow-claw-daw-fs/read-conversation-file.js",
+      "digest": "sha256:884723eede0e2e46081063d8bd5cd54ca3b761f6ea8f970e53656795c4a6e50e"
+    },
+    {
+      "name": "write-conversation-file",
+      "description": "Portable ESM engine logic and tool execution handler for write-conversation-file.",
+      "url": "../../.agents/scripts/shadow-claw-daw-fs/write-conversation-file.js",
+      "digest": "sha256:df27f70c2c571755a0eb95a42880a7c39d5e74f58207ba50e72ea1fc1a7411d7"
+    },
+    {
+      "name": "active-mono-voices",
+      "description": "Portable ESM engine logic and tool execution handler for active-mono-voices.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/active-mono-voices.js",
+      "digest": "sha256:81e9fb89764d1cd82fb573cc619e8619b3621b31d2b3f68cfdcd028f0cffa821"
+    },
+    {
+      "name": "choke-previous-mono-voice",
+      "description": "Portable ESM engine logic and tool execution handler for choke-previous-mono-voice.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/choke-previous-mono-voice.js",
+      "digest": "sha256:153e31811b1722f1ffbf650b0dc3e424c2ac512880f1aa28f7312b62f2a5a7d3"
+    },
+    {
+      "name": "clear-soundfont-cache",
+      "description": "Portable ESM engine logic and tool execution handler for clear-soundfont-cache.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/clear-soundfont-cache.js",
+      "digest": "sha256:2f3c9e9e11f63c7e6ce485c242f8c702ec8017ce34a9860ea0262204a9af1fd9"
+    },
+    {
+      "name": "create-noise-buffer",
+      "description": "Portable ESM engine logic and tool execution handler for create-noise-buffer.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/create-noise-buffer.js",
+      "digest": "sha256:1d2d90be3f1380a43895394a43f0e193f50e45f0dfe9d2f0e7b2f5a0ae4af000"
+    },
+    {
+      "name": "create-voice-handle",
+      "description": "Portable ESM engine logic and tool execution handler for create-voice-handle.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/create-voice-handle.js",
+      "digest": "sha256:fa213c0645d7d5687e06d3079ee67cde74b1859d2b719aa7af6637e4a6c18509"
+    },
+    {
+      "name": "get-cached-sample",
+      "description": "Portable ESM engine logic and tool execution handler for get-cached-sample.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/get-cached-sample.js",
+      "digest": "sha256:8ecc59f3768672acb9591f622e044f0c48895ec08e72bfb52d84803092d87d59"
+    },
+    {
+      "name": "get-cached-soundfont",
+      "description": "Portable ESM engine logic and tool execution handler for get-cached-soundfont.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/get-cached-soundfont.js",
+      "digest": "sha256:66e629d36d3ff129b58f79d57cd0fa25e9ad8699e5c35f954923fa82444b91a9"
+    },
+    {
+      "name": "get-pulse-wave",
+      "description": "Portable ESM engine logic and tool execution handler for get-pulse-wave.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/get-pulse-wave.js",
+      "digest": "sha256:b707fac9ba93b6e55ad84a70c6eab808de62e4b797394504191ca9b582e361d9"
+    },
+    {
+      "name": "register-mono-voice",
+      "description": "Portable ESM engine logic and tool execution handler for register-mono-voice.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/register-mono-voice.js",
+      "digest": "sha256:032c4f3611c1ff54ee6dc8c08e3dc76772b4b6f799fd939d4b5ad850f46a7802"
+    },
+    {
+      "name": "sample-cache",
+      "description": "Portable ESM engine logic and tool execution handler for sample-cache.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/sample-cache.js",
+      "digest": "sha256:09e1b322865aca59846b71d7624509eaf9804d4f65904684cb66e918e836642d"
+    },
+    {
+      "name": "set-cached-sample",
+      "description": "Portable ESM engine logic and tool execution handler for set-cached-sample.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/set-cached-sample.js",
+      "digest": "sha256:e8cdd36de2b4baeb77439771aa9db196eea5f7951b11d9485a2a127ccd01d4b0"
+    },
+    {
+      "name": "set-cached-soundfont",
+      "description": "Portable ESM engine logic and tool execution handler for set-cached-soundfont.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/set-cached-soundfont.js",
+      "digest": "sha256:d2fb4fe336c9f1ade9074a3e58e53610e49c74e0b3ecc7ea3e1f21b636d4e4f2"
+    },
+    {
+      "name": "soundfont-cache",
+      "description": "Portable ESM engine logic and tool execution handler for soundfont-cache.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/soundfont-cache.js",
+      "digest": "sha256:ae250d4ceb386d30161322f1e167498d00c35169bce464ca3e8c94b725fa2583"
+    },
+    {
+      "name": "synthesize-sfx-buffer",
+      "description": "Portable ESM engine logic and tool execution handler for synthesize-sfx-buffer.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/synthesize-sfx-buffer.js",
+      "digest": "sha256:9c56feca55b15ac4b8645fb6944aa50d5320eecae9c30374fd0729521903fd12"
+    },
+    {
+      "name": "trigger-808",
+      "description": "Portable ESM engine logic and tool execution handler for trigger-808.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/trigger-808.js",
+      "digest": "sha256:573aa089428dcc1aa6318ab4d425b16cc1e12bff428e23b4d34fba5f1a12981e"
+    },
+    {
+      "name": "trigger-cubed",
+      "description": "Portable ESM engine logic and tool execution handler for trigger-cubed.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/trigger-cubed.js",
+      "digest": "sha256:074efe7abbb37064d752ef300e9e406327ad3767e71d2d57feb19ef0d5678b47"
+    },
+    {
+      "name": "trigger-drums",
+      "description": "Portable ESM engine logic and tool execution handler for trigger-drums.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/trigger-drums.js",
+      "digest": "sha256:7670dd295723d0f0931bd6dac37c8b248b60738757c1dccb2775aebcc4994ded"
+    },
+    {
+      "name": "trigger-instrument-voice",
+      "description": "Portable ESM engine logic and tool execution handler for trigger-instrument-voice.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/trigger-instrument-voice.js",
+      "digest": "sha256:b0d54dbf2be98d104f37100c73c47d27bc516f85c32d39ae3f6b9e231c3a6370"
+    },
+    {
+      "name": "trigger-korpus",
+      "description": "Portable ESM engine logic and tool execution handler for trigger-korpus.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/trigger-korpus.js",
+      "digest": "sha256:087f27d7ee0d375df8bd6678d191a4639afadc7304b2f8652b2cd2cf41e6c3c4"
+    },
+    {
+      "name": "trigger-nano",
+      "description": "Portable ESM engine logic and tool execution handler for trigger-nano.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/trigger-nano.js",
+      "digest": "sha256:0d9672fdb282328d9c4349e20fd246fcef500d8f8802a37f9e9ca522b780550b"
+    },
+    {
+      "name": "trigger-neon",
+      "description": "Portable ESM engine logic and tool execution handler for trigger-neon.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/trigger-neon.js",
+      "digest": "sha256:220d06fdce11d1781e5905fa691162d9a3e3cb13e4c5b92d3faa2296eef9d461"
+    },
+    {
+      "name": "trigger-noise-pad",
+      "description": "Portable ESM engine logic and tool execution handler for trigger-noise-pad.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/trigger-noise-pad.js",
+      "digest": "sha256:2dbbfbb2eb73a446265fb4cf8a5f8086412217cb84abc7023d1a7c0c4e3e633d"
+    },
+    {
+      "name": "trigger-pluck",
+      "description": "Portable ESM engine logic and tool execution handler for trigger-pluck.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/trigger-pluck.js",
+      "digest": "sha256:8b2e40abe189a11cd124dbbbeb0fb88c268bb6b49bee6cdd296b365275521a95"
+    },
+    {
+      "name": "trigger-psg",
+      "description": "Portable ESM engine logic and tool execution handler for trigger-psg.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/trigger-psg.js",
+      "digest": "sha256:a670f98bd0d6136f5ddb7dd2c9405a8455ad1a6c343642959c015f7cc7760ea5"
+    },
+    {
+      "name": "trigger-soundfont",
+      "description": "Portable ESM engine logic and tool execution handler for trigger-soundfont.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/trigger-soundfont.js",
+      "digest": "sha256:4ced5b67d5ea8eabb3cc0882df8824b2b684c2d799873458b0ea50a6cf687bc6"
+    },
+    {
+      "name": "trigger-synth",
+      "description": "Portable ESM engine logic and tool execution handler for trigger-synth.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/trigger-synth.js",
+      "digest": "sha256:e26e7477c1bace529ade3165f2f451a8a8c37f7daf528583ff5ace759ce540af"
+    },
+    {
+      "name": "trigger-tubular",
+      "description": "Portable ESM engine logic and tool execution handler for trigger-tubular.",
+      "url": "../../.agents/scripts/shadow-claw-daw-instruments/trigger-tubular.js",
+      "digest": "sha256:d57dfce29445b4882f22792561ca6f03553ad38ae982d053f1c41dafe6cb4322"
+    },
+    {
+      "name": "clamp",
+      "description": "Portable ESM engine logic and tool execution handler for clamp.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi-io/clamp.js",
+      "digest": "sha256:bc80276b04a10653e999e687cbc3fae9ffc431670560298aadb71157c4ff3399"
+    },
+    {
+      "name": "create-midi-io",
+      "description": "Portable ESM engine logic and tool execution handler for create-midi-io.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi-io/create-midi-io.js",
+      "digest": "sha256:bf33a5df6d42cec5031d4490f7520fb1b02cbf9dd7595ccad95986bf05c729d5"
+    },
+    {
+      "name": "get-qwerty-key-map-for-layout",
+      "description": "Portable ESM engine logic and tool execution handler for get-qwerty-key-map-for-layout.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi-io/get-qwerty-key-map-for-layout.js",
+      "digest": "sha256:b8343dafb9d75623d6460b972d8b76fb2f1873ec225cb8e0bedacc02b1610a46"
+    },
+    {
+      "name": "midi-io-manager",
+      "description": "Portable ESM engine logic and tool execution handler for midi-io-manager.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi-io/midi-io-manager.js",
+      "digest": "sha256:be60bd0f344ce4b696cb9169094e489f1a6f6ff8ec3113bd02d4e1f876f72e7a"
+    },
+    {
+      "name": "qwerty-layouts",
+      "description": "Portable ESM engine logic and tool execution handler for qwerty-layouts.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi-io/qwerty-layouts.js",
+      "digest": "sha256:e583e2970769051791e76bcfe7bc45ed64da68bb91ce699f06f99c33fc105c65"
+    },
+    {
+      "name": "should-handle-software-keyboard-event",
+      "description": "Portable ESM engine logic and tool execution handler for should-handle-software-keyboard-event.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi-io/should-handle-software-keyboard-event.js",
+      "digest": "sha256:6b2ee35804d151edfb1a90db8c50cb14ce6c0606bc9f84905451dd0c40ecce96"
+    },
+    {
+      "name": "software-midi-input",
+      "description": "Portable ESM engine logic and tool execution handler for software-midi-input.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi-io/software-midi-input.js",
+      "digest": "sha256:6ba57b46281f55d1ba9e1d26da0efd3bf67b0c7c340b225eda90381e8a68ad01"
+    },
+    {
+      "name": "control-type",
+      "description": "Portable ESM engine logic and tool execution handler for control-type.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi/control-type.js",
+      "digest": "sha256:c88c2edc8de95aa22378abe4f76dfc0ffb07a16a88df935b1c563fe81508ca72"
+    },
+    {
+      "name": "decode-midi-file",
+      "description": "Portable ESM engine logic and tool execution handler for decode-midi-file.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi/decode-midi-file.js",
+      "digest": "sha256:64dfa7d0031f35f3ff033e0ffb48d87b57bb6efe54b9a704f987ca6d986e6d7c"
+    },
+    {
+      "name": "encode-midi-file",
+      "description": "Portable ESM engine logic and tool execution handler for encode-midi-file.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi/encode-midi-file.js",
+      "digest": "sha256:d4cb67d11dcd8e444976d807e4efd1d2af02ae12956a32c9ada421763e7d7261"
+    },
+    {
+      "name": "encode-midi-message",
+      "description": "Portable ESM engine logic and tool execution handler for encode-midi-message.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi/encode-midi-message.js",
+      "digest": "sha256:905d6b6311d577a73146339e43bcea2f85061520b3c0f2c42e54a3b821acd751"
+    },
+    {
+      "name": "meta-type",
+      "description": "Portable ESM engine logic and tool execution handler for meta-type.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi/meta-type.js",
+      "digest": "sha256:47e7868c845ce9b90bd59cb4cb21d25b7d906c62f734c85cf65c69c8afcfc037"
+    },
+    {
+      "name": "midi-to-project",
+      "description": "Portable ESM engine logic and tool execution handler for midi-to-project.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi/midi-to-project.js",
+      "digest": "sha256:a7b0883151f98a5a4228b77dfd554a6d23045e9245fd7fbbfc0a5746c7195c54"
+    },
+    {
+      "name": "min-captured-note-duration",
+      "description": "Portable ESM engine logic and tool execution handler for min-captured-note-duration.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi/min-captured-note-duration.js",
+      "digest": "sha256:b1d09b4c7650f6bb8f6ea08846e6c1f9f354b129845b993106a1c96e0352fe1a"
+    },
+    {
+      "name": "parse-midi-message",
+      "description": "Portable ESM engine logic and tool execution handler for parse-midi-message.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi/parse-midi-message.js",
+      "digest": "sha256:0748c74f0f26d9b28c2f250ed2e02034c383d9a14fa37de6068e48c451076a22"
+    },
+    {
+      "name": "read-var-len",
+      "description": "Portable ESM engine logic and tool execution handler for read-var-len.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi/read-var-len.js",
+      "digest": "sha256:84bf40bd83fde38c6e2aa6445685e407cb00e716b8ca59cfe58b3a3ae4c8e30e"
+    },
+    {
+      "name": "resolve-captured-midi-notes",
+      "description": "Portable ESM engine logic and tool execution handler for resolve-captured-midi-notes.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi/resolve-captured-midi-notes.js",
+      "digest": "sha256:cf0c6220752ebd0988d0b2718576aa26a7aa4e149e7703ea65fef3cfd9ca5f99"
+    },
+    {
+      "name": "smf-format-multi-track",
+      "description": "Portable ESM engine logic and tool execution handler for smf-format-multi-track.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi/smf-format-multi-track.js",
+      "digest": "sha256:ab8520d457cda5924861ca77c5e5ba3fba5a5dc77adb13d280a7c9f47c35cec2"
+    },
+    {
+      "name": "smf-format-single-track",
+      "description": "Portable ESM engine logic and tool execution handler for smf-format-single-track.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi/smf-format-single-track.js",
+      "digest": "sha256:94ee6358c74ff55bd527da750177966663e3fae27ef9b03f8c7fa4d927733f79"
+    },
+    {
+      "name": "smf-magic-mthd",
+      "description": "Portable ESM engine logic and tool execution handler for smf-magic-mthd.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi/smf-magic-mthd.js",
+      "digest": "sha256:715af1a9d4d2535c9cd370b51106c93cd0d6c3f2dd48068ae890dcea3202dc2f"
+    },
+    {
+      "name": "smf-magic-mtrk",
+      "description": "Portable ESM engine logic and tool execution handler for smf-magic-mtrk.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi/smf-magic-mtrk.js",
+      "digest": "sha256:94009e087b01544ba8830ef36ce20b006ef606e949d7a6ff3d3aaf3138940633"
+    },
+    {
+      "name": "transform-live-midi-note",
+      "description": "Portable ESM engine logic and tool execution handler for transform-live-midi-note.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi/transform-live-midi-note.js",
+      "digest": "sha256:944fb5a96e664781993fda9f9e342103929c306bbee464548ab2e01d69d1cfc7"
+    },
+    {
+      "name": "write-var-len",
+      "description": "Portable ESM engine logic and tool execution handler for write-var-len.",
+      "url": "../../.agents/scripts/shadow-claw-daw-midi/write-var-len.js",
+      "digest": "sha256:2b3fb8a990ace81315c35f6d4af1a7b7650cc95d291ebf13b6bc613ba7e18401"
+    },
+    {
+      "name": "generate-genre-pattern",
+      "description": "Portable ESM engine logic and tool execution handler for generate-genre-pattern.",
+      "url": "../../.agents/scripts/shadow-claw-daw-presets/generate-genre-pattern.js",
+      "digest": "sha256:ffca2718444c2d42ed546df62b147e89671139812fad8d0979c3889995331913"
+    },
+    {
+      "name": "genre-templates",
+      "description": "Portable ESM engine logic and tool execution handler for genre-templates.",
+      "url": "../../.agents/scripts/shadow-claw-daw-presets/genre-templates.js",
+      "digest": "sha256:86eb9ba47657545c556b1d6c1e98c08d78a84b6c36d4d7603a83bf685c11f7c5"
+    },
+    {
+      "name": "instrument-presets",
+      "description": "Portable ESM engine logic and tool execution handler for instrument-presets.",
+      "url": "../../.agents/scripts/shadow-claw-daw-presets/instrument-presets.js",
+      "digest": "sha256:011867d93639d4df560b2938f2eb6ff4bdb11a5eb05ed61985be233cce0b3c78"
+    },
+    {
+      "name": "compute-waveform-peaks",
+      "description": "Portable ESM engine logic and tool execution handler for compute-waveform-peaks.",
+      "url": "../../.agents/scripts/shadow-claw-daw-recorder/compute-waveform-peaks.js",
+      "digest": "sha256:0bc5a7ba4f9f3330eccf04570e1fff2a657293220720fb891b592e6c12c659e7"
     },
     {
       "name": "shadow-claw-daw-recorder",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-recorder.",
-      "url": "../../.agents/scripts/shadow-claw-daw-recorder.js",
-      "digest": "sha256:af42f3458398cf01a7eba8f6a4b0026a698f14376fdab3435a659ab678b0f81d"
+      "url": "../../.agents/scripts/shadow-claw-daw-recorder/shadow-claw-daw-recorder.js",
+      "digest": "sha256:7f8d2b6dc93956891a5e96f47988ea49098f43d422b1b77ef2a53d722edb3922"
     },
     {
-      "name": "shadow-claw-daw-schema",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-schema.",
-      "url": "../../.agents/scripts/shadow-claw-daw-schema.js",
-      "digest": "sha256:c6fea45116f9e306e205ce309acc385ec2444357c6ed5b7c4cc7591b3173032f"
+      "name": "automatable-params",
+      "description": "Portable ESM engine logic and tool execution handler for automatable-params.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/automatable-params.js",
+      "digest": "sha256:695606b994f5eb4311d59e576603aea113f9405d268c25545fd033c1bd360ff5"
+    },
+    {
+      "name": "channel-roles",
+      "description": "Portable ESM engine logic and tool execution handler for channel-roles.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/channel-roles.js",
+      "digest": "sha256:10040dbfa27e367ceff49b2b35d0d6637c8dd6f8d6610051fe17046ddb80bf33"
+    },
+    {
+      "name": "cubed-schema",
+      "description": "Portable ESM engine logic and tool execution handler for cubed-schema.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/cubed-schema.js",
+      "digest": "sha256:012954fc06b14a634b98fb4ca964e6472f5419ee6be6a10003010e3e8c63b5a8"
+    },
+    {
+      "name": "dawproject-units",
+      "description": "Portable ESM engine logic and tool execution handler for dawproject-units.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/dawproject-units.js",
+      "digest": "sha256:63151835e1a041645037998add4709d39c8d5a5ca4a830d40aef87e497f803fd"
+    },
+    {
+      "name": "device-roles",
+      "description": "Portable ESM engine logic and tool execution handler for device-roles.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/device-roles.js",
+      "digest": "sha256:a94abb82d2fde87e18ee48a0ce4e63736aa6b8f1f9b4fea4ea758d4d06c11202"
+    },
+    {
+      "name": "drum-param-schema",
+      "description": "Portable ESM engine logic and tool execution handler for drum-param-schema.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/drum-param-schema.js",
+      "digest": "sha256:c471fa203e38cdf9284dd8731cc706e37d5730697544c0c9d3f86dd604992e42"
+    },
+    {
+      "name": "fx-schemas",
+      "description": "Portable ESM engine logic and tool execution handler for fx-schemas.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/fx-schemas.js",
+      "digest": "sha256:0b089c4a1e007c56f7b49f99ba386b82f854515acd576c9d7032d1e5b6392ac0"
+    },
+    {
+      "name": "get-default-params",
+      "description": "Portable ESM engine logic and tool execution handler for get-default-params.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/get-default-params.js",
+      "digest": "sha256:add768bfb6b30e1e72e63bfb6b25dd54182a92355982ece62f5b8cf5043b01b3"
+    },
+    {
+      "name": "instrument-schemas",
+      "description": "Portable ESM engine logic and tool execution handler for instrument-schemas.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/instrument-schemas.js",
+      "digest": "sha256:2755d77c7d47a492d0a68e876d9d1e0fd44fcfab02ae97da0d5c8df336dd60a0"
+    },
+    {
+      "name": "korpus-schema",
+      "description": "Portable ESM engine logic and tool execution handler for korpus-schema.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/korpus-schema.js",
+      "digest": "sha256:a4031ad4e6de9d66d33ac5bcc76c9bb43c7701bf7114c8443e3896c3ebe1b09b"
+    },
+    {
+      "name": "master-schema",
+      "description": "Portable ESM engine logic and tool execution handler for master-schema.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/master-schema.js",
+      "digest": "sha256:bc8f964e6f6e521c8f5c92b26f4ce0fa02ffcfaf381a827bd4bc5d7f152239f0"
+    },
+    {
+      "name": "max-bpm",
+      "description": "Portable ESM engine logic and tool execution handler for max-bpm.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/max-bpm.js",
+      "digest": "sha256:a2ca4d09e4cd873017c3219ffe70c65d085ce9582e4b4c499b744c7cf9428cbf"
+    },
+    {
+      "name": "migrate-project",
+      "description": "Portable ESM engine logic and tool execution handler for migrate-project.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/migrate-project.js",
+      "digest": "sha256:f167764873d09395724bc0eb9ef7f83a3745620d889cb4e303bb36b120554415"
+    },
+    {
+      "name": "min-bpm",
+      "description": "Portable ESM engine logic and tool execution handler for min-bpm.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/min-bpm.js",
+      "digest": "sha256:8eb121969f5725feb14634bb79a61e19e00dc88e641ebab8dd9651b0748c62cd"
+    },
+    {
+      "name": "nano-schema",
+      "description": "Portable ESM engine logic and tool execution handler for nano-schema.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/nano-schema.js",
+      "digest": "sha256:b1d010b8db02112d7f4e4db8b58cd1dc6dd4f1eaf56d73f924432d360e13dc54"
+    },
+    {
+      "name": "neon-schema",
+      "description": "Portable ESM engine logic and tool execution handler for neon-schema.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/neon-schema.js",
+      "digest": "sha256:795145788fb6ac00e84932fe30e56dde3ca47bf1d386603cd6c1c235f51acd8f"
+    },
+    {
+      "name": "noise-pad-schema",
+      "description": "Portable ESM engine logic and tool execution handler for noise-pad-schema.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/noise-pad-schema.js",
+      "digest": "sha256:fd540324748556b3b20afe28b7ff7cf9617e0ce30b5d735dda16595e79faa50c"
+    },
+    {
+      "name": "normalize-fx-params",
+      "description": "Portable ESM engine logic and tool execution handler for normalize-fx-params.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/normalize-fx-params.js",
+      "digest": "sha256:3bd6274dc9c7e66d28be740dd37a2d1b049cd4b3d8c55256d574daf2b722d0d0"
+    },
+    {
+      "name": "parameter-decoder",
+      "description": "Portable ESM engine logic and tool execution handler for parameter-decoder.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/parameter-decoder.js",
+      "digest": "sha256:30b3ff638f3eea6eb231731fdc9d058bc6ef1b867d7367fac9b0a9320d36a7e2"
+    },
+    {
+      "name": "parameter-encoder",
+      "description": "Portable ESM engine logic and tool execution handler for parameter-encoder.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/parameter-encoder.js",
+      "digest": "sha256:9a250c4b37e2590a11809529ba2d8fe66101c09e3457aa92e943f3b25f758278"
+    },
+    {
+      "name": "pluck-schema",
+      "description": "Portable ESM engine logic and tool execution handler for pluck-schema.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/pluck-schema.js",
+      "digest": "sha256:c5e99fc4c5fa0a1da35edbec17279888c01c61cda7b8d0c5ee8ca7c2932de815"
+    },
+    {
+      "name": "psg-schema",
+      "description": "Portable ESM engine logic and tool execution handler for psg-schema.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/psg-schema.js",
+      "digest": "sha256:27fea77f49e6d04cbfd235ea5c8c29a317572d6faf79cdafa8b97330ec2220d9"
+    },
+    {
+      "name": "soundfont-schema",
+      "description": "Portable ESM engine logic and tool execution handler for soundfont-schema.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/soundfont-schema.js",
+      "digest": "sha256:f7a1518992c0b69fe84436c03964fc4ab58a8d5fdbe3dfb8ea9367418a753bb3"
+    },
+    {
+      "name": "synth-808-schema",
+      "description": "Portable ESM engine logic and tool execution handler for synth-808-schema.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/synth-808-schema.js",
+      "digest": "sha256:ce682b08ada8246c00e4a20feb54ebdcbe0ebaf18bb9f7ceeed95f3977a57e88"
+    },
+    {
+      "name": "synth-param-schema",
+      "description": "Portable ESM engine logic and tool execution handler for synth-param-schema.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/synth-param-schema.js",
+      "digest": "sha256:ce781c3a4d7891689970ee635b71a2afe0056a054d807b778e1a042fe8e437ad"
+    },
+    {
+      "name": "track-mix-schema",
+      "description": "Portable ESM engine logic and tool execution handler for track-mix-schema.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/track-mix-schema.js",
+      "digest": "sha256:7ff51d32c583e355b3635b24003c683b544e70e0276d2efc3b054c82447e3406"
+    },
+    {
+      "name": "transport-schema",
+      "description": "Portable ESM engine logic and tool execution handler for transport-schema.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/transport-schema.js",
+      "digest": "sha256:ad38a0c8d1117df8036af5bb8be74e53d321c6fbcb9cc0045e9d8b82c5949dfe"
+    },
+    {
+      "name": "tubular-schema",
+      "description": "Portable ESM engine logic and tool execution handler for tubular-schema.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/tubular-schema.js",
+      "digest": "sha256:7df702b4c2189b703786d508b1d3b0673ee57e30e49b0d6bdd9d80a0079c6310"
+    },
+    {
+      "name": "validate-and-filter-params",
+      "description": "Portable ESM engine logic and tool execution handler for validate-and-filter-params.",
+      "url": "../../.agents/scripts/shadow-claw-daw-schema/validate-and-filter-params.js",
+      "digest": "sha256:dbca8485e44cd9e84503d35ab58294d34e9b3faa9e4be4e964ffa3819b6b240c"
     },
     {
       "name": "shadow-claw-daw-signals",
@@ -1235,34 +2729,406 @@
       "digest": "sha256:7010ae07770e3a529d088beb4c5a936fa1825cc8c56b1f1319f6443af5bd0b02"
     },
     {
-      "name": "shadow-claw-daw-soundfont",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-soundfont.",
-      "url": "../../.agents/scripts/shadow-claw-daw-soundfont.js",
-      "digest": "sha256:079c1dda8d48fe588122a386933604771955eb9c60c174d3d78438b4387f3e72"
+      "name": "active-soundfonts",
+      "description": "Portable ESM engine logic and tool execution handler for active-soundfonts.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/active-soundfonts.js",
+      "digest": "sha256:f77299b09d97b20b9f82f28d51ba3850fb8c11fb110673c189763cb2577af8c8"
     },
     {
-      "name": "shadow-claw-daw-spectral-dsp",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-spectral-dsp.",
-      "url": "../../.agents/scripts/shadow-claw-daw-spectral-dsp.js",
-      "digest": "sha256:761d240d6beece0f78ce13918d175de21982deb32f9ce1355dd3ed9d81fe82dd"
+      "name": "adsr-stage",
+      "description": "Portable ESM engine logic and tool execution handler for adsr-stage.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/adsr-stage.js",
+      "digest": "sha256:e6faa124be97ab03cfbe32959c88e0d410993c92e7aa29e61924bba5f07cfba0"
     },
     {
-      "name": "shadow-claw-daw-syx",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-syx.",
-      "url": "../../.agents/scripts/shadow-claw-daw-syx.js",
-      "digest": "sha256:54be923823a84c1cc85a4f5120bfa4460f1e2d34b49e59f9363a288da7b2d661"
+      "name": "adsr",
+      "description": "Portable ESM engine logic and tool execution handler for adsr.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/adsr.js",
+      "digest": "sha256:2cb9f8aa1d791043f19d4a075d64a69c9104535bc9b8045c2d31586f7cf83411"
     },
     {
-      "name": "shadow-claw-daw-time-dsp",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-time-dsp.",
-      "url": "../../.agents/scripts/shadow-claw-daw-time-dsp.js",
-      "digest": "sha256:94a911d3a9295bddecd33c258ca4e3d9957b25e4bcddd1dfa8fd89babb401516"
+      "name": "create-soundfont-voice-handle",
+      "description": "Portable ESM engine logic and tool execution handler for create-soundfont-voice-handle.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/create-soundfont-voice-handle.js",
+      "digest": "sha256:ece9d49285d62974350ace4c4a6a7b87f5cd0d210b32c626b684c0f11a0a056d"
+    },
+    {
+      "name": "ensure-bundled-soundfont-loaded",
+      "description": "Portable ESM engine logic and tool execution handler for ensure-bundled-soundfont-loaded.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/ensure-bundled-soundfont-loaded.js",
+      "digest": "sha256:3510ea18f93e19cc0cef1f751b0d401c283adce0dc8593e1753c635bccdfdd75"
+    },
+    {
+      "name": "find-preset-index",
+      "description": "Portable ESM engine logic and tool execution handler for find-preset-index.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/find-preset-index.js",
+      "digest": "sha256:67eb630c628040050669640ce9ea4c1fbeb5fa3de4d823aca78da1eb13141e1d"
+    },
+    {
+      "name": "find-region-for-note",
+      "description": "Portable ESM engine logic and tool execution handler for find-region-for-note.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/find-region-for-note.js",
+      "digest": "sha256:6929d91fd5399c6e2891406abf5643680bc76c8931f5d9bce88e1da5b08a0f0f"
+    },
+    {
+      "name": "generator-type",
+      "description": "Portable ESM engine logic and tool execution handler for generator-type.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/generator-type.js",
+      "digest": "sha256:e965188bbb26e7953f071ba47560be8449f3928f63b4b2189d4d251dc3fa20e1"
+    },
+    {
+      "name": "get-or-create-audio-buffer",
+      "description": "Portable ESM engine logic and tool execution handler for get-or-create-audio-buffer.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/get-or-create-audio-buffer.js",
+      "digest": "sha256:48b30397e11b2a09d90e96292922fcf0aa17d31c542a22c502b1b73ab03cd66a"
+    },
+    {
+      "name": "get-soundfont",
+      "description": "Portable ESM engine logic and tool execution handler for get-soundfont.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/get-soundfont.js",
+      "digest": "sha256:76fcb09a606bade5a2b16e7992845bf5f3121b2be057f17a3af71d72216563f1"
+    },
+    {
+      "name": "gm-drum-map",
+      "description": "Portable ESM engine logic and tool execution handler for gm-drum-map.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/gm-drum-map.js",
+      "digest": "sha256:8cd482f45456c42049cbad09258b11149ce15a4c57504950684884b074c02afe"
+    },
+    {
+      "name": "gm-instruments",
+      "description": "Portable ESM engine logic and tool execution handler for gm-instruments.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/gm-instruments.js",
+      "digest": "sha256:6274c1867b90de7c311e14342691af094206c31f0ff8318c2c5271acbc2cb63e"
+    },
+    {
+      "name": "load-bundled-soundfont-async",
+      "description": "Portable ESM engine logic and tool execution handler for load-bundled-soundfont-async.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/load-bundled-soundfont-async.js",
+      "digest": "sha256:6710dedfdb3b6508c145c8e0752d721369ddb1407018ba52a1e0697a86ed3661"
+    },
+    {
+      "name": "parse-sf2",
+      "description": "Portable ESM engine logic and tool execution handler for parse-sf2.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/parse-sf2.js",
+      "digest": "sha256:e6fdb15614cf700105a3df4f2861612437c881af8d1118af4cd79805657b2e00"
+    },
+    {
+      "name": "register-soundfont",
+      "description": "Portable ESM engine logic and tool execution handler for register-soundfont.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/register-soundfont.js",
+      "digest": "sha256:bde353569c65e95ca3f94a4f85cc617c4a8ca96bd1df9a71b3e32ddbf698cf60"
+    },
+    {
+      "name": "render-soundfont-voice",
+      "description": "Portable ESM engine logic and tool execution handler for render-soundfont-voice.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/render-soundfont-voice.js",
+      "digest": "sha256:40147c3e62a0e4a92ce8271e452db697e80f7ebf97e2fb3d1fec27d93e03e359"
+    },
+    {
+      "name": "resolve-gm-program",
+      "description": "Portable ESM engine logic and tool execution handler for resolve-gm-program.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/resolve-gm-program.js",
+      "digest": "sha256:de19c924533471a237bb8143bf1c77e6c2714125745d0ddc058fb64608541d59"
+    },
+    {
+      "name": "simplify-soundfont",
+      "description": "Portable ESM engine logic and tool execution handler for simplify-soundfont.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/simplify-soundfont.js",
+      "digest": "sha256:b146d370d029b7b666267eb97e50c39e2b781bf5beaedaa045b526a2675053a2"
+    },
+    {
+      "name": "smooth-seconds",
+      "description": "Portable ESM engine logic and tool execution handler for smooth-seconds.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/smooth-seconds.js",
+      "digest": "sha256:b1c9c8f4812d1db122eb2361eb3a9974bc4c9b9beab29d10f9888c3c50dbc4b7"
+    },
+    {
+      "name": "smooth",
+      "description": "Portable ESM engine logic and tool execution handler for smooth.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/smooth.js",
+      "digest": "sha256:6063ac350173a56a9d0f049ba565cb0d5df77d15bc521be98f48dd430e2c7a9b"
+    },
+    {
+      "name": "soundfont-voice",
+      "description": "Portable ESM engine logic and tool execution handler for soundfont-voice.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/soundfont-voice.js",
+      "digest": "sha256:b1e147002f65da0506ae2ce940756e827f9469559b0a34d02f2896a2b34c2143"
+    },
+    {
+      "name": "trigger-drum-soundfont",
+      "description": "Portable ESM engine logic and tool execution handler for trigger-drum-soundfont.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/trigger-drum-soundfont.js",
+      "digest": "sha256:24d615424c28588155372290140ea77c74ac8d10078a07af8ae40bfc8110e113"
+    },
+    {
+      "name": "trigger-soundfont-note",
+      "description": "Portable ESM engine logic and tool execution handler for trigger-soundfont-note.",
+      "url": "../../.agents/scripts/shadow-claw-daw-soundfont/trigger-soundfont-note.js",
+      "digest": "sha256:ffdf29a0f0b9c5838968de7eb76eb920a64eadfa289a1416b349eec0489d517a"
+    },
+    {
+      "name": "apply-noise-reduction",
+      "description": "Portable ESM engine logic and tool execution handler for apply-noise-reduction.",
+      "url": "../../.agents/scripts/shadow-claw-daw-spectral-dsp/apply-noise-reduction.js",
+      "digest": "sha256:79712fb45ac1085d1242f56fd11897b5fdff624d96681541244df4211a3474cd"
+    },
+    {
+      "name": "apply-spectral-edit",
+      "description": "Portable ESM engine logic and tool execution handler for apply-spectral-edit.",
+      "url": "../../.agents/scripts/shadow-claw-daw-spectral-dsp/apply-spectral-edit.js",
+      "digest": "sha256:7b1b4c7f75b40b6d3a35788f7acb6524e410850b61e3b5c867852bc6b9976a98"
+    },
+    {
+      "name": "capture-noise-profile",
+      "description": "Portable ESM engine logic and tool execution handler for capture-noise-profile.",
+      "url": "../../.agents/scripts/shadow-claw-daw-spectral-dsp/capture-noise-profile.js",
+      "digest": "sha256:e3ed2bbb59daedfc27d94025c1014b02c256eb52512067e1e62c24f6b2c5de4c"
+    },
+    {
+      "name": "compute-power-spectrum",
+      "description": "Portable ESM engine logic and tool execution handler for compute-power-spectrum.",
+      "url": "../../.agents/scripts/shadow-claw-daw-spectral-dsp/compute-power-spectrum.js",
+      "digest": "sha256:6f56f42d1b2862c27b127381b167c5dceafd758c138257bd92a649d2fe05067e"
+    },
+    {
+      "name": "compute-spectrogram",
+      "description": "Portable ESM engine logic and tool execution handler for compute-spectrogram.",
+      "url": "../../.agents/scripts/shadow-claw-daw-spectral-dsp/compute-spectrogram.js",
+      "digest": "sha256:0dc2837e7bce851d060a64f21b6187268ef119b711c9bfa090867ea2f94eb8f7"
+    },
+    {
+      "name": "create-window",
+      "description": "Portable ESM engine logic and tool execution handler for create-window.",
+      "url": "../../.agents/scripts/shadow-claw-daw-spectral-dsp/create-window.js",
+      "digest": "sha256:7059b6517a470e8209ef65ba864c43b10ef71094d6f978ef5acd8a4d247a5823"
+    },
+    {
+      "name": "fft",
+      "description": "Portable ESM engine logic and tool execution handler for fft.",
+      "url": "../../.agents/scripts/shadow-claw-daw-spectral-dsp/fft.js",
+      "digest": "sha256:4402dcf4de9f9807ac9b737290afb672f01aeea44064d05ab82fe2925ee0e88c"
+    },
+    {
+      "name": "find-beat-onsets",
+      "description": "Portable ESM engine logic and tool execution handler for find-beat-onsets.",
+      "url": "../../.agents/scripts/shadow-claw-daw-spectral-dsp/find-beat-onsets.js",
+      "digest": "sha256:94f798741d5530a1d5b2b8b9ab3f6dc22ccc36a4d88cb03ac92fed9f657356df"
+    },
+    {
+      "name": "find-clipping-regions",
+      "description": "Portable ESM engine logic and tool execution handler for find-clipping-regions.",
+      "url": "../../.agents/scripts/shadow-claw-daw-spectral-dsp/find-clipping-regions.js",
+      "digest": "sha256:7f440234659a730c7950b78a0551697f7661a7abde0caf96f4be85386221cc1a"
+    },
+    {
+      "name": "find-silence-regions",
+      "description": "Portable ESM engine logic and tool execution handler for find-silence-regions.",
+      "url": "../../.agents/scripts/shadow-claw-daw-spectral-dsp/find-silence-regions.js",
+      "digest": "sha256:5e8bcde82a377b6834f2d4c8aefdaaa9189b752ecf4bdb98d150e68dd6927603"
+    },
+    {
+      "name": "freq-to-note-name",
+      "description": "Portable ESM engine logic and tool execution handler for freq-to-note-name.",
+      "url": "../../.agents/scripts/shadow-claw-daw-spectral-dsp/freq-to-note-name.js",
+      "digest": "sha256:8a157a4a98e4e8c93ae447148c99b2da0c6c57ced9bd4fe11241a640561ccadf"
+    },
+    {
+      "name": "ifft",
+      "description": "Portable ESM engine logic and tool execution handler for ifft.",
+      "url": "../../.agents/scripts/shadow-claw-daw-spectral-dsp/ifft.js",
+      "digest": "sha256:90780292a24372c5bb93f26d0339e8517e2085e4b6823b3d79399b3bf6ff982e"
+    },
+    {
+      "name": "map-spectrogram-color",
+      "description": "Portable ESM engine logic and tool execution handler for map-spectrogram-color.",
+      "url": "../../.agents/scripts/shadow-claw-daw-spectral-dsp/map-spectrogram-color.js",
+      "digest": "sha256:531d658116f8c74864fbaa5fdb6327e190141a3ea9367df933613cfabdf2f8fa"
+    },
+    {
+      "name": "next-power-of-two",
+      "description": "Portable ESM engine logic and tool execution handler for next-power-of-two.",
+      "url": "../../.agents/scripts/shadow-claw-daw-spectral-dsp/next-power-of-two.js",
+      "digest": "sha256:988c05ce52585957c32b22d40239177651e5dfb867711bd5591eb8bcea4fe059"
+    },
+    {
+      "name": "spectrogram-palettes",
+      "description": "Portable ESM engine logic and tool execution handler for spectrogram-palettes.",
+      "url": "../../.agents/scripts/shadow-claw-daw-spectral-dsp/spectrogram-palettes.js",
+      "digest": "sha256:1941563efa194f8e2763d475a2ac52ea58b7497321e94bc4fd93d94d818b19e9"
+    },
+    {
+      "name": "spectrogram-scales",
+      "description": "Portable ESM engine logic and tool execution handler for spectrogram-scales.",
+      "url": "../../.agents/scripts/shadow-claw-daw-spectral-dsp/spectrogram-scales.js",
+      "digest": "sha256:36eb8d8c88177cb45aeed99cda61378922bc34c6351f62d6001d53acd1082ef5"
+    },
+    {
+      "name": "window-functions",
+      "description": "Portable ESM engine logic and tool execution handler for window-functions.",
+      "url": "../../.agents/scripts/shadow-claw-daw-spectral-dsp/window-functions.js",
+      "digest": "sha256:f15335fabd5b3c86d922d3b14de466c98b1d736f3c713a5e374bf5a06e0287ec"
+    },
+    {
+      "name": "describe-dx7-algorithm",
+      "description": "Portable ESM engine logic and tool execution handler for describe-dx7-algorithm.",
+      "url": "../../.agents/scripts/shadow-claw-daw-syx/describe-dx7-algorithm.js",
+      "digest": "sha256:d14776ea7882a9a7d28b4b4737344a72f460467a7cc8c3ba6972f4ac51c334f0"
+    },
+    {
+      "name": "dx7-algorithms",
+      "description": "Portable ESM engine logic and tool execution handler for dx7-algorithms.",
+      "url": "../../.agents/scripts/shadow-claw-daw-syx/dx7-algorithms.js",
+      "digest": "sha256:4b8a319ab82b55245151b28e6ed7ab60e447f6c41af1e38a410778ef438051ac"
+    },
+    {
+      "name": "dx7-bank-body",
+      "description": "Portable ESM engine logic and tool execution handler for dx7-bank-body.",
+      "url": "../../.agents/scripts/shadow-claw-daw-syx/dx7-bank-body.js",
+      "digest": "sha256:9c9e874335983ffa6a4a83a37074d1c9ab51b33d08f15106508e9b28999edf18"
+    },
+    {
+      "name": "dx7-bank-size",
+      "description": "Portable ESM engine logic and tool execution handler for dx7-bank-size.",
+      "url": "../../.agents/scripts/shadow-claw-daw-syx/dx7-bank-size.js",
+      "digest": "sha256:f0de224cfb521aff00133ffc18435bc510d73fd1127105a5ed1b4d7bff32aaec"
+    },
+    {
+      "name": "dx7-packed-size",
+      "description": "Portable ESM engine logic and tool execution handler for dx7-packed-size.",
+      "url": "../../.agents/scripts/shadow-claw-daw-syx/dx7-packed-size.js",
+      "digest": "sha256:271731e2219c902d620a2f72a14d121ff2ebb19f8b6681c7e7735985db5ef60c"
+    },
+    {
+      "name": "dx7-patch-size",
+      "description": "Portable ESM engine logic and tool execution handler for dx7-patch-size.",
+      "url": "../../.agents/scripts/shadow-claw-daw-syx/dx7-patch-size.js",
+      "digest": "sha256:9e3c06bc1523703ec84464f26c6f30acdee55c24e5ecd08061b90368444d46e7"
+    },
+    {
+      "name": "dx7-patch-to-tubular-params",
+      "description": "Portable ESM engine logic and tool execution handler for dx7-patch-to-tubular-params.",
+      "url": "../../.agents/scripts/shadow-claw-daw-syx/dx7-patch-to-tubular-params.js",
+      "digest": "sha256:58bcb6f4876cdbc82cce2d97af35718740c16da22999421789cf4e9ba2098a79"
+    },
+    {
+      "name": "dx7-sysex-checksum",
+      "description": "Portable ESM engine logic and tool execution handler for dx7-sysex-checksum.",
+      "url": "../../.agents/scripts/shadow-claw-daw-syx/dx7-sysex-checksum.js",
+      "digest": "sha256:6b86c6c7b32041ca24e1ffbdf71f00ac8d95907980fc547648954f0dd341ed64"
+    },
+    {
+      "name": "dx7-voice-size",
+      "description": "Portable ESM engine logic and tool execution handler for dx7-voice-size.",
+      "url": "../../.agents/scripts/shadow-claw-daw-syx/dx7-voice-size.js",
+      "digest": "sha256:e656bda516987cf3f57713ef663e1028067d7cb98a3f0f4c2c3cb95fc400eec3"
+    },
+    {
+      "name": "encode-dx7-sysex-bank",
+      "description": "Portable ESM engine logic and tool execution handler for encode-dx7-sysex-bank.",
+      "url": "../../.agents/scripts/shadow-claw-daw-syx/encode-dx7-sysex-bank.js",
+      "digest": "sha256:1935f12d4b93946e5fca6fdd50ad30c90bdaa4e7c3f79e194b887d492e849070"
+    },
+    {
+      "name": "encode-dx7-sysex-voice",
+      "description": "Portable ESM engine logic and tool execution handler for encode-dx7-sysex-voice.",
+      "url": "../../.agents/scripts/shadow-claw-daw-syx/encode-dx7-sysex-voice.js",
+      "digest": "sha256:3fa57bcdbaf3d7e6c8ae316806cc8e3686dcf5bd31871b6f21b3fe5757771129"
+    },
+    {
+      "name": "fb-in",
+      "description": "Portable ESM engine logic and tool execution handler for fb-in.",
+      "url": "../../.agents/scripts/shadow-claw-daw-syx/fb-in.js",
+      "digest": "sha256:b129b38690beb4506bcbffa43511a0bc271e73abd69181e0165d6da6861b4f22"
+    },
+    {
+      "name": "fb-out",
+      "description": "Portable ESM engine logic and tool execution handler for fb-out.",
+      "url": "../../.agents/scripts/shadow-claw-daw-syx/fb-out.js",
+      "digest": "sha256:4dd37298307cc2560a7e4c2c0a4e38bd9f332330ac9ae34b9d8e6d813fc8ebbe"
+    },
+    {
+      "name": "out-bus-add",
+      "description": "Portable ESM engine logic and tool execution handler for out-bus-add.",
+      "url": "../../.agents/scripts/shadow-claw-daw-syx/out-bus-add.js",
+      "digest": "sha256:9834ff7a260053dca91d2fd190e0b12c97fbf436838436bbdcc015fefb6d0814"
+    },
+    {
+      "name": "pack-dx7-voice",
+      "description": "Portable ESM engine logic and tool execution handler for pack-dx7-voice.",
+      "url": "../../.agents/scripts/shadow-claw-daw-syx/pack-dx7-voice.js",
+      "digest": "sha256:cd53ea3be6cfef0693147718b1b67e0d8b14f6fde775cbcfa67b6a798dc60d73"
+    },
+    {
+      "name": "parse-dx7-sysex",
+      "description": "Portable ESM engine logic and tool execution handler for parse-dx7-sysex.",
+      "url": "../../.agents/scripts/shadow-claw-daw-syx/parse-dx7-sysex.js",
+      "digest": "sha256:3fa3c2a4f8e1575eb9f5e9637b4134e44ee84a5c1a21d62a93b2f8d9e162d6c0"
+    },
+    {
+      "name": "render-algorithm-svg",
+      "description": "Portable ESM engine logic and tool execution handler for render-algorithm-svg.",
+      "url": "../../.agents/scripts/shadow-claw-daw-syx/render-algorithm-svg.js",
+      "digest": "sha256:2ed3344238271164206aa6470cab8f22ade5362ab2df3ad13cfc1024d38b9ff9"
+    },
+    {
+      "name": "tubular-params-to-dx7-patch",
+      "description": "Portable ESM engine logic and tool execution handler for tubular-params-to-dx7-patch.",
+      "url": "../../.agents/scripts/shadow-claw-daw-syx/tubular-params-to-dx7-patch.js",
+      "digest": "sha256:cf511987c293324df5e10d26faa10c7b476e71d46bd354a1d6d32b9578ebfbd4"
+    },
+    {
+      "name": "unpack-dx7-voice",
+      "description": "Portable ESM engine logic and tool execution handler for unpack-dx7-voice.",
+      "url": "../../.agents/scripts/shadow-claw-daw-syx/unpack-dx7-voice.js",
+      "digest": "sha256:6b592cc0fdbf079f3f676719092bf5278d906850e37a5b9e4146ffa54122a061"
+    },
+    {
+      "name": "change-speed-audio",
+      "description": "Portable ESM engine logic and tool execution handler for change-speed-audio.",
+      "url": "../../.agents/scripts/shadow-claw-daw-time-dsp/change-speed-audio.js",
+      "digest": "sha256:087707385d4df6b66a9722dfb0e82c8ded863c827d23b79c76de81441be6f5ea"
+    },
+    {
+      "name": "clamp",
+      "description": "Portable ESM engine logic and tool execution handler for clamp.",
+      "url": "../../.agents/scripts/shadow-claw-daw-time-dsp/clamp.js",
+      "digest": "sha256:345eda4c363e1fcf0360ad4ae9115b62811ee0e214ed04ebbb7ab907be597fcf"
+    },
+    {
+      "name": "normalize-channels",
+      "description": "Portable ESM engine logic and tool execution handler for normalize-channels.",
+      "url": "../../.agents/scripts/shadow-claw-daw-time-dsp/normalize-channels.js",
+      "digest": "sha256:87eca357a1c150e3684e94093e3ce84283187649986f67c340004a28e28aced5"
+    },
+    {
+      "name": "pitch-shift-audio",
+      "description": "Portable ESM engine logic and tool execution handler for pitch-shift-audio.",
+      "url": "../../.agents/scripts/shadow-claw-daw-time-dsp/pitch-shift-audio.js",
+      "digest": "sha256:4bb24ab67b8fb663ed9636c1103f380a8e5547162574d9fc25dd8accc8a7dc7f"
+    },
+    {
+      "name": "resample-audio",
+      "description": "Portable ESM engine logic and tool execution handler for resample-audio.",
+      "url": "../../.agents/scripts/shadow-claw-daw-time-dsp/resample-audio.js",
+      "digest": "sha256:8cbeff6a74e17f0ca08ca342ed4a9f766c6fe28948af6c0a70159b3d2c955f5a"
+    },
+    {
+      "name": "time-stretch-wsola",
+      "description": "Portable ESM engine logic and tool execution handler for time-stretch-wsola.",
+      "url": "../../.agents/scripts/shadow-claw-daw-time-dsp/time-stretch-wsola.js",
+      "digest": "sha256:ce2a4ba08a920d92c42f914fda172477017eec0269bc79906bc58bd83267170a"
+    },
+    {
+      "name": "truncate-silence-audio",
+      "description": "Portable ESM engine logic and tool execution handler for truncate-silence-audio.",
+      "url": "../../.agents/scripts/shadow-claw-daw-time-dsp/truncate-silence-audio.js",
+      "digest": "sha256:7570fc0945abb449feafde121dc612503c05a34e5d477bc906243441bc5d51ef"
     },
     {
       "name": "shadow-claw-daw-tools-metadata",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-tools-metadata.",
       "url": "../../.agents/scripts/shadow-claw-daw-tools-metadata.js",
-      "digest": "sha256:940a0dc61a107a8879045a1ca2083308c2964749d4a46ac592e13dfa05bee80f"
+      "digest": "sha256:1a15e0391c5ccfe37865d0b9367c6a6d6864d63ea87683cc5a9e60414cc6c4b2"
     },
     {
       "name": "shadow-claw-daw-url-param",
@@ -1271,22 +3137,364 @@
       "digest": "sha256:ae1aeae66eb31fdca615b7940bf51c80dab869983053ed6fa1d8f92b73231462"
     },
     {
-      "name": "shadow-claw-daw-zip",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-zip.",
-      "url": "../../.agents/scripts/shadow-claw-daw-zip.js",
-      "digest": "sha256:4e83cd89864f45dbe004886e9e9afc9224dc004187d000fa8d5de3c4af69d58d"
+      "name": "compute-crc32",
+      "description": "Portable ESM engine logic and tool execution handler for compute-crc32.",
+      "url": "../../.agents/scripts/shadow-claw-daw-zip/compute-crc32.js",
+      "digest": "sha256:bd4a93e0d953a2645203616070f3f2baa352fb8857655cb7733b1983882ba993"
     },
     {
-      "name": "shadow-claw-daw",
-      "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw.",
-      "url": "../../.agents/scripts/shadow-claw-daw.js",
-      "digest": "sha256:980aa5912aad85e242c8ca6673d70bf8333b620f30886c97a077549d10db2bd9"
+      "name": "create-resource-packer",
+      "description": "Portable ESM engine logic and tool execution handler for create-resource-packer.",
+      "url": "../../.agents/scripts/shadow-claw-daw-zip/create-resource-packer.js",
+      "digest": "sha256:d684d5e9a040915f9c3a78efabc93acb88c2be5a02dc3b2a1f1bae8076bf4ce4"
     },
     {
-      "name": "starter-tools",
-      "description": "Portable ESM engine logic and tool execution handler for starter-tools.",
-      "url": "../../.agents/scripts/starter-tools.js",
-      "digest": "sha256:a31d699969cf4afdb61c5b84b084a51587dad1b0e087ac5d408168756cbf1bc0"
+      "name": "create-resource-provider",
+      "description": "Portable ESM engine logic and tool execution handler for create-resource-provider.",
+      "url": "../../.agents/scripts/shadow-claw-daw-zip/create-resource-provider.js",
+      "digest": "sha256:87c00853844f172fd9009d4655436de16fa3a59f7b87556fe9f857ad11da5500"
+    },
+    {
+      "name": "decode-zip",
+      "description": "Portable ESM engine logic and tool execution handler for decode-zip.",
+      "url": "../../.agents/scripts/shadow-claw-daw-zip/decode-zip.js",
+      "digest": "sha256:9b3fcd01de13288bd0e673f8d9deee19118a6798e68a0851171e188fd48f6195"
+    },
+    {
+      "name": "encode-zip",
+      "description": "Portable ESM engine logic and tool execution handler for encode-zip.",
+      "url": "../../.agents/scripts/shadow-claw-daw-zip/encode-zip.js",
+      "digest": "sha256:974f697d90ab99e0cada7045bbfdd6345a38f4e3f48dcce8b657e24aa8ed1ebd"
+    },
+    {
+      "name": "apply-chord-strum",
+      "description": "Portable ESM engine logic and tool execution handler for apply-chord-strum.",
+      "url": "../../.agents/scripts/shadow-claw-daw/apply-chord-strum.js",
+      "digest": "sha256:f8f4322ec43289094968733d1705697737fcc6f2446c2feebd39af806c555d06"
+    },
+    {
+      "name": "apply-command",
+      "description": "Portable ESM engine logic and tool execution handler for apply-command.",
+      "url": "../../.agents/scripts/shadow-claw-daw/apply-command.js",
+      "digest": "sha256:9e5fc23b9305174b223a8f93a26fd5d82b26544972c584b7bfb5d197fc9c3f22"
+    },
+    {
+      "name": "apply-humanize",
+      "description": "Portable ESM engine logic and tool execution handler for apply-humanize.",
+      "url": "../../.agents/scripts/shadow-claw-daw/apply-humanize.js",
+      "digest": "sha256:38f1c60261489e783d538a8eabebe561b149dec1cf553810fb3121c8f9b57400"
+    },
+    {
+      "name": "apply-note-filter",
+      "description": "Portable ESM engine logic and tool execution handler for apply-note-filter.",
+      "url": "../../.agents/scripts/shadow-claw-daw/apply-note-filter.js",
+      "digest": "sha256:3cd12341e298f883619aa2bec7e3e708290445a56f207ae433ddff3458ba05b5"
+    },
+    {
+      "name": "apply-zeitgeist-groove",
+      "description": "Portable ESM engine logic and tool execution handler for apply-zeitgeist-groove.",
+      "url": "../../.agents/scripts/shadow-claw-daw/apply-zeitgeist-groove.js",
+      "digest": "sha256:15ffd0de36432e8ca46ca2c1833e0040e05a4b832c65dbf7a34e6e2884bbc182"
+    },
+    {
+      "name": "audible-length",
+      "description": "Portable ESM engine logic and tool execution handler for audible-length.",
+      "url": "../../.agents/scripts/shadow-claw-daw/audible-length.js",
+      "digest": "sha256:7cb5dc50ecc6aea9645f4655a13d48914b653637a6e4c9d9185304e3c6b2bcbd"
+    },
+    {
+      "name": "automation-value-at",
+      "description": "Portable ESM engine logic and tool execution handler for automation-value-at.",
+      "url": "../../.agents/scripts/shadow-claw-daw/automation-value-at.js",
+      "digest": "sha256:d1f6a407413a249f652c458c184519d6500a90665fd7314219d21b81ae8b141b"
+    },
+    {
+      "name": "bar-pulses",
+      "description": "Portable ESM engine logic and tool execution handler for bar-pulses.",
+      "url": "../../.agents/scripts/shadow-claw-daw/bar-pulses.js",
+      "digest": "sha256:d5dbde29b0b22f63320ad6501286460b41a43c17afc880270886a797889101c3"
+    },
+    {
+      "name": "beats-per-bar",
+      "description": "Portable ESM engine logic and tool execution handler for beats-per-bar.",
+      "url": "../../.agents/scripts/shadow-claw-daw/beats-per-bar.js",
+      "digest": "sha256:9d3069d9353848c79ed88eb953aa7d92e37cc2df929d71fd23ed2991944a5770"
+    },
+    {
+      "name": "chord-voicings",
+      "description": "Portable ESM engine logic and tool execution handler for chord-voicings.",
+      "url": "../../.agents/scripts/shadow-claw-daw/chord-voicings.js",
+      "digest": "sha256:07f4ddd40423a13327e4612e9821635d96bf7e9e91b6278c2617acd0358c4c44"
+    },
+    {
+      "name": "compute-clip-playback-params",
+      "description": "Portable ESM engine logic and tool execution handler for compute-clip-playback-params.",
+      "url": "../../.agents/scripts/shadow-claw-daw/compute-clip-playback-params.js",
+      "digest": "sha256:3408c2f0177bdf907746137b0a9d610190d2e28858d163a32756c50992660669"
+    },
+    {
+      "name": "compute-events-in-range",
+      "description": "Portable ESM engine logic and tool execution handler for compute-events-in-range.",
+      "url": "../../.agents/scripts/shadow-claw-daw/compute-events-in-range.js",
+      "digest": "sha256:b5712425d23d8e63f8c9052de58ef0451dce4eb525f3ce20437d7e4b85e36e81"
+    },
+    {
+      "name": "compute-project-total-pulses",
+      "description": "Portable ESM engine logic and tool execution handler for compute-project-total-pulses.",
+      "url": "../../.agents/scripts/shadow-claw-daw/compute-project-total-pulses.js",
+      "digest": "sha256:30d2b99c49aafd2cdb2cd3414c7fd29672380d014898714a3a16a03d7a843135"
+    },
+    {
+      "name": "create-history",
+      "description": "Portable ESM engine logic and tool execution handler for create-history.",
+      "url": "../../.agents/scripts/shadow-claw-daw/create-history.js",
+      "digest": "sha256:157099b9f3428a836b853e986cbb7ef7f6d41680df81003b87aac0ce8235ab3b"
+    },
+    {
+      "name": "create-project",
+      "description": "Portable ESM engine logic and tool execution handler for create-project.",
+      "url": "../../.agents/scripts/shadow-claw-daw/create-project.js",
+      "digest": "sha256:5b921df139ff6bbccf6b0a6292dbda7cc0ea91e7efdb524799f72049803d9621"
+    },
+    {
+      "name": "db-to-lin",
+      "description": "Portable ESM engine logic and tool execution handler for db-to-lin.",
+      "url": "../../.agents/scripts/shadow-claw-daw/db-to-lin.js",
+      "digest": "sha256:e4558397a5ac69a12e9956ebd844e06f3e18ef01f573c5a8f2e27415efb91528"
+    },
+    {
+      "name": "decode-wav-header",
+      "description": "Portable ESM engine logic and tool execution handler for decode-wav-header.",
+      "url": "../../.agents/scripts/shadow-claw-daw/decode-wav-header.js",
+      "digest": "sha256:1a5d83d58c119fa98905fce5ca3729a693e45efc0bfba8e48172aa78695b9d46"
+    },
+    {
+      "name": "deserialize-project",
+      "description": "Portable ESM engine logic and tool execution handler for deserialize-project.",
+      "url": "../../.agents/scripts/shadow-claw-daw/deserialize-project.js",
+      "digest": "sha256:8bf89eec9642fc655088cf5315f906224efaa7bfe8c9540dba0e2176f91c0238"
+    },
+    {
+      "name": "encode-wav",
+      "description": "Portable ESM engine logic and tool execution handler for encode-wav.",
+      "url": "../../.agents/scripts/shadow-claw-daw/encode-wav.js",
+      "digest": "sha256:a67ac221beab7d4669b844e1ac93f69172a33ea511dc2fd6dc41f5e55d19d72e"
+    },
+    {
+      "name": "ensure-project-covers-pulses",
+      "description": "Portable ESM engine logic and tool execution handler for ensure-project-covers-pulses.",
+      "url": "../../.agents/scripts/shadow-claw-daw/ensure-project-covers-pulses.js",
+      "digest": "sha256:d9d23a6c3acb74fbbb87e7fdf85c0645016da62034c97d5d530241ab6a6809f8"
+    },
+    {
+      "name": "evaluate-clip-gain-envelope",
+      "description": "Portable ESM engine logic and tool execution handler for evaluate-clip-gain-envelope.",
+      "url": "../../.agents/scripts/shadow-claw-daw/evaluate-clip-gain-envelope.js",
+      "digest": "sha256:2fa0b5cbaae4f7f9c9ba749a19f32573d38a8748905c387a7fd460099e6e422f"
+    },
+    {
+      "name": "evaluate-gain-points-at",
+      "description": "Portable ESM engine logic and tool execution handler for evaluate-gain-points-at.",
+      "url": "../../.agents/scripts/shadow-claw-daw/evaluate-gain-points-at.js",
+      "digest": "sha256:b4631de946278a8b242a30b110dfe0fdf97d9d7058ad2faaff4bd6e7b24c2384"
+    },
+    {
+      "name": "get-bar-timeline",
+      "description": "Portable ESM engine logic and tool execution handler for get-bar-timeline.",
+      "url": "../../.agents/scripts/shadow-claw-daw/get-bar-timeline.js",
+      "digest": "sha256:3e9452635aca065bf2ebac0fb358d52566c94e899b2ab51b2ac61c1389e6de6a"
+    },
+    {
+      "name": "get-normalized-signature-map",
+      "description": "Portable ESM engine logic and tool execution handler for get-normalized-signature-map.",
+      "url": "../../.agents/scripts/shadow-claw-daw/get-normalized-signature-map.js",
+      "digest": "sha256:09e1cec0926e655970865d9d3c81d721723a75868747443f3a2fbc269830898f"
+    },
+    {
+      "name": "gm-drum-names",
+      "description": "Portable ESM engine logic and tool execution handler for gm-drum-names.",
+      "url": "../../.agents/scripts/shadow-claw-daw/gm-drum-names.js",
+      "digest": "sha256:5a6920cbf20e5711049d52985bde0e88e6ebe028d2f957fbb42afd473312876c"
+    },
+    {
+      "name": "gm-drums",
+      "description": "Portable ESM engine logic and tool execution handler for gm-drums.",
+      "url": "../../.agents/scripts/shadow-claw-daw/gm-drums.js",
+      "digest": "sha256:59b80a64843706a3e66a1a13802f7512f54355308bf6a2d6b42d07f9dd175314"
+    },
+    {
+      "name": "lin-to-db",
+      "description": "Portable ESM engine logic and tool execution handler for lin-to-db.",
+      "url": "../../.agents/scripts/shadow-claw-daw/lin-to-db.js",
+      "digest": "sha256:2e1d5892092f7de5d6d37b72bdccee38d776099d91a995648dc8fd9b0b6d29c7"
+    },
+    {
+      "name": "midi-controller-presets",
+      "description": "Portable ESM engine logic and tool execution handler for midi-controller-presets.",
+      "url": "../../.agents/scripts/shadow-claw-daw/midi-controller-presets.js",
+      "digest": "sha256:25f66e99afa94dba66ecb3be7787bc4d65d3d795bf5602985ac09ac9c758b62b"
+    },
+    {
+      "name": "normalize-fade-type",
+      "description": "Portable ESM engine logic and tool execution handler for normalize-fade-type.",
+      "url": "../../.agents/scripts/shadow-claw-daw/normalize-fade-type.js",
+      "digest": "sha256:6f0c6f687a61183801335ac157517f5975ceb5b4eabda596a61186234e1106c3"
+    },
+    {
+      "name": "normalize-gain-envelope",
+      "description": "Portable ESM engine logic and tool execution handler for normalize-gain-envelope.",
+      "url": "../../.agents/scripts/shadow-claw-daw/normalize-gain-envelope.js",
+      "digest": "sha256:c1226d938e13b8fffe98f3a008bc77e744d165eb1443621cfdcb5352eee62a70"
+    },
+    {
+      "name": "normalize-notes",
+      "description": "Portable ESM engine logic and tool execution handler for normalize-notes.",
+      "url": "../../.agents/scripts/shadow-claw-daw/normalize-notes.js",
+      "digest": "sha256:f44290831eaef6f2e850f252e72d6c3830422a39e5a664fe8a6143cc397a996f"
+    },
+    {
+      "name": "normalize-signature",
+      "description": "Portable ESM engine logic and tool execution handler for normalize-signature.",
+      "url": "../../.agents/scripts/shadow-claw-daw/normalize-signature.js",
+      "digest": "sha256:3e0c0c0af9e8fda829797cb1b3b5d59ae63bf7a4cc5e95de0a0a08cfa15271a9"
+    },
+    {
+      "name": "parse-duration",
+      "description": "Portable ESM engine logic and tool execution handler for parse-duration.",
+      "url": "../../.agents/scripts/shadow-claw-daw/parse-duration.js",
+      "digest": "sha256:28af93f8c042d4709050e1f000d335593d8e2fd6062659c28f0d7b101193c481"
+    },
+    {
+      "name": "parse-pitch",
+      "description": "Portable ESM engine logic and tool execution handler for parse-pitch.",
+      "url": "../../.agents/scripts/shadow-claw-daw/parse-pitch.js",
+      "digest": "sha256:3f8133b8c93a756978d9228c7806e7b0e29a9473de472c63588a21500a66c970"
+    },
+    {
+      "name": "peak-and-rms",
+      "description": "Portable ESM engine logic and tool execution handler for peak-and-rms.",
+      "url": "../../.agents/scripts/shadow-claw-daw/peak-and-rms.js",
+      "digest": "sha256:ba6cd57d799e1b5722d9dd0d81a9f0a4622bb5fc9fe1137129addf40f5de1c32"
+    },
+    {
+      "name": "pitch-to-name",
+      "description": "Portable ESM engine logic and tool execution handler for pitch-to-name.",
+      "url": "../../.agents/scripts/shadow-claw-daw/pitch-to-name.js",
+      "digest": "sha256:bac2f2e39f1835c7f231d924e4a7eada9b03d17d4efb256f883d717d23989bc6"
+    },
+    {
+      "name": "ppqn-to-step",
+      "description": "Portable ESM engine logic and tool execution handler for ppqn-to-step.",
+      "url": "../../.agents/scripts/shadow-claw-daw/ppqn-to-step.js",
+      "digest": "sha256:a9434e9427fd6875d35e1ddfb046a3b857458e1163b3ec190d4cbb9bb6fee7e3"
+    },
+    {
+      "name": "ppqn",
+      "description": "Portable ESM engine logic and tool execution handler for ppqn.",
+      "url": "../../.agents/scripts/shadow-claw-daw/ppqn.js",
+      "digest": "sha256:c59510d847dc15fba3a1687b2d3246f1d3d28a05cfd0bc43d69c40e88109a9a5"
+    },
+    {
+      "name": "project-to-score-view",
+      "description": "Portable ESM engine logic and tool execution handler for project-to-score-view.",
+      "url": "../../.agents/scripts/shadow-claw-daw/project-to-score-view.js",
+      "digest": "sha256:142b4bb640330c6f75f2ea68bbaf82dfe58b82a995bb22c056f45b257e69b9c0"
+    },
+    {
+      "name": "pulse-to-bar-beat",
+      "description": "Portable ESM engine logic and tool execution handler for pulse-to-bar-beat.",
+      "url": "../../.agents/scripts/shadow-claw-daw/pulse-to-bar-beat.js",
+      "digest": "sha256:00959af5394925217ae2d5339b88458f54e597614e1f0530b3a43eb5680863d9"
+    },
+    {
+      "name": "pulses-to-seconds",
+      "description": "Portable ESM engine logic and tool execution handler for pulses-to-seconds.",
+      "url": "../../.agents/scripts/shadow-claw-daw/pulses-to-seconds.js",
+      "digest": "sha256:b8d3d9c395f9ca67e729b7a16506cd74141189943929620eb1f20f871daffadd"
+    },
+    {
+      "name": "reserved-midi-ccs",
+      "description": "Portable ESM engine logic and tool execution handler for reserved-midi-ccs.",
+      "url": "../../.agents/scripts/shadow-claw-daw/reserved-midi-ccs.js",
+      "digest": "sha256:5abc21707a5c0a23db5b47f072564efc1bd46300c0269c4ac539088a61cbd163"
+    },
+    {
+      "name": "resolve-midi-mapping-defaults",
+      "description": "Portable ESM engine logic and tool execution handler for resolve-midi-mapping-defaults.",
+      "url": "../../.agents/scripts/shadow-claw-daw/resolve-midi-mapping-defaults.js",
+      "digest": "sha256:8f0c7516d6c1672c7f79bdbda3fe0108427327658fb633100b90d2ab793bbbdb"
+    },
+    {
+      "name": "resolve-track-notes",
+      "description": "Portable ESM engine logic and tool execution handler for resolve-track-notes.",
+      "url": "../../.agents/scripts/shadow-claw-daw/resolve-track-notes.js",
+      "digest": "sha256:7c8d7e92b7e4eda59fe242c873e982c2b0aeca3ac5c14a57e4410378af743ae4"
+    },
+    {
+      "name": "seconds-to-pulses",
+      "description": "Portable ESM engine logic and tool execution handler for seconds-to-pulses.",
+      "url": "../../.agents/scripts/shadow-claw-daw/seconds-to-pulses.js",
+      "digest": "sha256:7d39e95a3c6ce1e55119abf108134e68915f95bc500d88b321bda57301b8b4ec"
+    },
+    {
+      "name": "serialize-project",
+      "description": "Portable ESM engine logic and tool execution handler for serialize-project.",
+      "url": "../../.agents/scripts/shadow-claw-daw/serialize-project.js",
+      "digest": "sha256:4a306a49e862d81669e098c1a56c5e2f8ea10c6ff1adc0db1c3e7910448e5735"
+    },
+    {
+      "name": "step-to-ppqn",
+      "description": "Portable ESM engine logic and tool execution handler for step-to-ppqn.",
+      "url": "../../.agents/scripts/shadow-claw-daw/step-to-ppqn.js",
+      "digest": "sha256:ad9d6ac0ce660a1724ef90fe668a95caf105bad57e93e258b3233341e074c7fd"
+    },
+    {
+      "name": "steps-per-bar",
+      "description": "Portable ESM engine logic and tool execution handler for steps-per-bar.",
+      "url": "../../.agents/scripts/shadow-claw-daw/steps-per-bar.js",
+      "digest": "sha256:3c3a8f176be79db958dcde4672b813e29d34e6a604814c225c4ce2997b9810e4"
+    },
+    {
+      "name": "valid-fade-types",
+      "description": "Portable ESM engine logic and tool execution handler for valid-fade-types.",
+      "url": "../../.agents/scripts/shadow-claw-daw/valid-fade-types.js",
+      "digest": "sha256:a53d17f2ed1e37d4f2fc344d51b5d4556dbe75bb7b51553e3675ea3c22dcff45"
+    },
+    {
+      "name": "validate-project",
+      "description": "Portable ESM engine logic and tool execution handler for validate-project.",
+      "url": "../../.agents/scripts/shadow-claw-daw/validate-project.js",
+      "digest": "sha256:ef2a79d6839af96901ffc53cf88cf83b0aac0e25b66cda7a6d02b66522012df2"
+    },
+    {
+      "name": "execute-generate-random-number",
+      "description": "Portable ESM engine logic and tool execution handler for execute-generate-random-number.",
+      "url": "../../.agents/scripts/starter-tools/execute-generate-random-number.js",
+      "digest": "sha256:4e12bd17fb8d17e62fc954663e168304d67015af3607dec7e36f81f5ca0e650f"
+    },
+    {
+      "name": "generate-random-number",
+      "description": "Portable ESM engine logic and tool execution handler for generate-random-number.",
+      "url": "../../.agents/scripts/starter-tools/generate-random-number.js",
+      "digest": "sha256:6e5bed2463e3b71c86281f64768b2d5853503343f27dad4b75a4a92ad32ed085"
+    },
+    {
+      "name": "handle-tool-command",
+      "description": "Portable ESM engine logic and tool execution handler for handle-tool-command.",
+      "url": "../../.agents/scripts/starter-tools/handle-tool-command.js",
+      "digest": "sha256:0b0773e185b9fe6b0e5e781ac0e9170146f60305bc90571c291bf9a59ce2bc1b"
+    },
+    {
+      "name": "parse-random-number-params",
+      "description": "Portable ESM engine logic and tool execution handler for parse-random-number-params.",
+      "url": "../../.agents/scripts/starter-tools/parse-random-number-params.js",
+      "digest": "sha256:0818cf1dc6ad4dde0ff8fe4d1d96726b0d040ce359dc4f2822826b488bf0e4b0"
+    },
+    {
+      "name": "types",
+      "description": "Portable ESM engine logic and tool execution handler for types.",
+      "url": "../../.agents/scripts/types.js",
+      "digest": "sha256:c21556c0a1cada6183415eb42ef677382debc2a05a82cd4c7f7c330ba22e35df"
     }
   ],
   "dependencies": {
@@ -1344,49 +3552,410 @@
       "../../.agents/tools/scdaw_write_notes.json"
     ],
     "scripts": [
-      "../../.agents/scripts/components/shadow-claw-daw-browser.js",
-      "../../.agents/scripts/components/shadow-claw-daw-devices.js",
-      "../../.agents/scripts/components/shadow-claw-daw-editor.js",
-      "../../.agents/scripts/components/shadow-claw-daw-knob.js",
-      "../../.agents/scripts/components/shadow-claw-daw-midi-keyboard.js",
-      "../../.agents/scripts/components/shadow-claw-daw-mixer.js",
+      "../../.agents/scripts/components/shadow-claw-daw-browser/filter-browser-items.js",
+      "../../.agents/scripts/components/shadow-claw-daw-browser/shadow-claw-daw-browser.js",
+      "../../.agents/scripts/components/shadow-claw-daw-devices/get-device-chain-for-track.js",
+      "../../.agents/scripts/components/shadow-claw-daw-devices/render-device-controls.js",
+      "../../.agents/scripts/components/shadow-claw-daw-devices/shadow-claw-daw-devices.js",
+      "../../.agents/scripts/components/shadow-claw-daw-devices/should-preserve-devices-dom.js",
+      "../../.agents/scripts/components/shadow-claw-daw-editor/build-chord-notes.js",
+      "../../.agents/scripts/components/shadow-claw-daw-editor/calculate-velocity-from-pointer.js",
+      "../../.agents/scripts/components/shadow-claw-daw-editor/chord-options.js",
+      "../../.agents/scripts/components/shadow-claw-daw-editor/compute-cell-active-map.js",
+      "../../.agents/scripts/components/shadow-claw-daw-editor/compute-step-velocity.js",
+      "../../.agents/scripts/components/shadow-claw-daw-editor/max-pitch.js",
+      "../../.agents/scripts/components/shadow-claw-daw-editor/min-pitch.js",
+      "../../.agents/scripts/components/shadow-claw-daw-editor/piano-roll-row-to-pitch.js",
+      "../../.agents/scripts/components/shadow-claw-daw-editor/pitch-to-piano-roll-row.js",
+      "../../.agents/scripts/components/shadow-claw-daw-editor/resolve-editor-scroll-position.js",
+      "../../.agents/scripts/components/shadow-claw-daw-editor/resolve-piano-roll-key-from-point.js",
+      "../../.agents/scripts/components/shadow-claw-daw-editor/setup-piano-roll-key-audition.js",
+      "../../.agents/scripts/components/shadow-claw-daw-editor/shadow-claw-daw-editor.js",
+      "../../.agents/scripts/components/shadow-claw-daw-editor/should-preserve-editor-dom.js",
+      "../../.agents/scripts/components/shadow-claw-daw-knob/calculate-knob-value-from-pointer.js",
+      "../../.agents/scripts/components/shadow-claw-daw-knob/calculate-knob-value-from-wheel.js",
+      "../../.agents/scripts/components/shadow-claw-daw-knob/format-value-with-unit.js",
+      "../../.agents/scripts/components/shadow-claw-daw-knob/map-normalized-to-value.js",
+      "../../.agents/scripts/components/shadow-claw-daw-knob/map-value-to-normalized.js",
+      "../../.agents/scripts/components/shadow-claw-daw-knob/setup-knob-interaction.js",
+      "../../.agents/scripts/components/shadow-claw-daw-knob/shadow-claw-daw-knob.js",
+      "../../.agents/scripts/components/shadow-claw-daw-midi-keyboard/build-piano-keys.js",
+      "../../.agents/scripts/components/shadow-claw-daw-midi-keyboard/pitch-to-note-name.js",
+      "../../.agents/scripts/components/shadow-claw-daw-midi-keyboard/resolve-key-element-from-point.js",
+      "../../.agents/scripts/components/shadow-claw-daw-midi-keyboard/shadow-claw-daw-midi-keyboard.js",
+      "../../.agents/scripts/components/shadow-claw-daw-mixer/calculate-slider-value-from-pointer.js",
+      "../../.agents/scripts/components/shadow-claw-daw-mixer/calculate-slider-value-from-wheel.js",
+      "../../.agents/scripts/components/shadow-claw-daw-mixer/compute-meter-segments.js",
+      "../../.agents/scripts/components/shadow-claw-daw-mixer/format-db.js",
+      "../../.agents/scripts/components/shadow-claw-daw-mixer/setup-volume-slider.js",
+      "../../.agents/scripts/components/shadow-claw-daw-mixer/shadow-claw-daw-mixer.js",
+      "../../.agents/scripts/components/shadow-claw-daw-mixer/should-preserve-mixer-dom.js",
       "../../.agents/scripts/components/shadow-claw-daw-resize-handle.js",
       "../../.agents/scripts/components/shadow-claw-daw-sequencer.js",
-      "../../.agents/scripts/components/shadow-claw-daw-spectrum.js",
-      "../../.agents/scripts/components/shadow-claw-daw-status-bar.js",
-      "../../.agents/scripts/components/shadow-claw-daw-styles.js",
-      "../../.agents/scripts/components/shadow-claw-daw-synth.js",
-      "../../.agents/scripts/components/shadow-claw-daw-timeline.js",
-      "../../.agents/scripts/components/shadow-claw-daw-transport.js",
-      "../../.agents/scripts/components/shadow-claw-daw-wave-editor.js",
-      "../../.agents/scripts/components/shadow-claw-daw-workbench.js",
-      "../../.agents/scripts/shadow-claw-daw-adapter.js",
-      "../../.agents/scripts/shadow-claw-daw-audio-dsp-worker.js",
-      "../../.agents/scripts/shadow-claw-daw-audio-dsp.js",
-      "../../.agents/scripts/shadow-claw-daw-compose.js",
-      "../../.agents/scripts/shadow-claw-daw-compress.js",
-      "../../.agents/scripts/shadow-claw-daw-dawproject.js",
-      "../../.agents/scripts/shadow-claw-daw-dsp.js",
+      "../../.agents/scripts/components/shadow-claw-daw-spectrum/find-nearest-spectrum-bin.js",
+      "../../.agents/scripts/components/shadow-claw-daw-spectrum/render-spectrum-svg.js",
+      "../../.agents/scripts/components/shadow-claw-daw-spectrum/shadow-claw-daw-spectrum.js",
+      "../../.agents/scripts/components/shadow-claw-daw-status-bar/format-telemetry-status.js",
+      "../../.agents/scripts/components/shadow-claw-daw-status-bar/shadow-claw-daw-status-bar.js",
+      "../../.agents/scripts/components/shadow-claw-daw-styles/install-page-swipe-guard.js",
+      "../../.agents/scripts/components/shadow-claw-daw-styles/shared-styles.js",
+      "../../.agents/scripts/components/shadow-claw-daw-synth/compute-adsr-svg-path.js",
+      "../../.agents/scripts/components/shadow-claw-daw-synth/get-synth-sections-for-instrument.js",
+      "../../.agents/scripts/components/shadow-claw-daw-synth/shadow-claw-daw-synth.js",
+      "../../.agents/scripts/components/shadow-claw-daw-synth/should-preserve-synth-dom.js",
+      "../../.agents/scripts/components/shadow-claw-daw-synth/synth-engines.js",
+      "../../.agents/scripts/components/shadow-claw-daw-timeline/calculate-clip-drag-position.js",
+      "../../.agents/scripts/components/shadow-claw-daw-timeline/calculate-clip-fade-handle-drag.js",
+      "../../.agents/scripts/components/shadow-claw-daw-timeline/calculate-clip-keyboard-nudge.js",
+      "../../.agents/scripts/components/shadow-claw-daw-timeline/calculate-clip-resize.js",
+      "../../.agents/scripts/components/shadow-claw-daw-timeline/calculate-project-bars-from-drag.js",
+      "../../.agents/scripts/components/shadow-claw-daw-timeline/calculate-timeline-seek-ppqn.js",
+      "../../.agents/scripts/components/shadow-claw-daw-timeline/calculate-track-reorder-index.js",
+      "../../.agents/scripts/components/shadow-claw-daw-timeline/compute-clip-overlap-layout.js",
+      "../../.agents/scripts/components/shadow-claw-daw-timeline/compute-label-layout.js",
+      "../../.agents/scripts/components/shadow-claw-daw-timeline/compute-timeline-ticks.js",
+      "../../.agents/scripts/components/shadow-claw-daw-timeline/extract-dropped-audio-files.js",
+      "../../.agents/scripts/components/shadow-claw-daw-timeline/render-clip-fade-overlay-svg.js",
+      "../../.agents/scripts/components/shadow-claw-daw-timeline/setup-clip-interaction.js",
+      "../../.agents/scripts/components/shadow-claw-daw-timeline/setup-track-reorder-interaction.js",
+      "../../.agents/scripts/components/shadow-claw-daw-timeline/shadow-claw-daw-timeline.js",
+      "../../.agents/scripts/components/shadow-claw-daw-transport/calculate-bars-adjustment.js",
+      "../../.agents/scripts/components/shadow-claw-daw-transport/calculate-bpm-drag-value.js",
+      "../../.agents/scripts/components/shadow-claw-daw-transport/calculate-transport-wheel-value.js",
+      "../../.agents/scripts/components/shadow-claw-daw-transport/format-capture-button-state.js",
+      "../../.agents/scripts/components/shadow-claw-daw-transport/format-midi-status-badge.js",
+      "../../.agents/scripts/components/shadow-claw-daw-transport/format-position.js",
+      "../../.agents/scripts/components/shadow-claw-daw-transport/format-recording-error-dialog.js",
+      "../../.agents/scripts/components/shadow-claw-daw-transport/parse-signature-string.js",
+      "../../.agents/scripts/components/shadow-claw-daw-transport/setup-bpm-drag-control.js",
+      "../../.agents/scripts/components/shadow-claw-daw-transport/setup-transport-wheel-controls.js",
+      "../../.agents/scripts/components/shadow-claw-daw-transport/shadow-claw-daw-transport.js",
+      "../../.agents/scripts/components/shadow-claw-daw-transport/should-prompt-record-options.js",
+      "../../.agents/scripts/components/shadow-claw-daw-transport/signature-presets.js",
+      "../../.agents/scripts/components/shadow-claw-daw-wave-editor/apply-envelope-point-drag.js",
+      "../../.agents/scripts/components/shadow-claw-daw-wave-editor/clamp-wave-selection.js",
+      "../../.agents/scripts/components/shadow-claw-daw-wave-editor/compute-wave-playhead-state.js",
+      "../../.agents/scripts/components/shadow-claw-daw-wave-editor/compute-wave-viewport.js",
+      "../../.agents/scripts/components/shadow-claw-daw-wave-editor/compute-waveform-envelope.js",
+      "../../.agents/scripts/components/shadow-claw-daw-wave-editor/extract-clip-display-window.js",
+      "../../.agents/scripts/components/shadow-claw-daw-wave-editor/render-spectrogram-svg.js",
+      "../../.agents/scripts/components/shadow-claw-daw-wave-editor/render-waveform-svg.js",
+      "../../.agents/scripts/components/shadow-claw-daw-wave-editor/shadow-claw-daw-wave-editor.js",
+      "../../.agents/scripts/components/shadow-claw-daw-wave-editor/snap-selection-to-zero-crossings.js",
+      "../../.agents/scripts/components/shadow-claw-daw-workbench/resolve-drop-action.js",
+      "../../.agents/scripts/components/shadow-claw-daw-workbench/resolve-workbench-button-states.js",
+      "../../.agents/scripts/components/shadow-claw-daw-workbench/resolve-workbench-fullscreen-state.js",
+      "../../.agents/scripts/components/shadow-claw-daw-workbench/resolve-workbench-panels.js",
+      "../../.agents/scripts/components/shadow-claw-daw-workbench/resolve-workbench-responsive-layout.js",
+      "../../.agents/scripts/components/shadow-claw-daw-workbench/setup-workbench-fullscreen.js",
+      "../../.agents/scripts/components/shadow-claw-daw-workbench/setup-workbench-midi-keyboard.js",
+      "../../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js",
+      "../../.agents/scripts/components/types.js",
+      "../../.agents/scripts/shadow-claw-daw-adapter/handle-tool-dispatch.js",
+      "../../.agents/scripts/shadow-claw-daw-adapter/register-native-web-mcp.js",
+      "../../.agents/scripts/shadow-claw-daw-adapter/shadow-claw-daw-adapter.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp-worker/active-worker-runner-state.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp-worker/create-dsp-worker-runner.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp-worker/disable-dsp-worker.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp-worker/enable-dsp-worker.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp-worker/get-dsp-worker-runner.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp-worker/load-wasm-dsp-backend.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp-worker/process-audio-channels-async.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/amplify-audio.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/bake-clip-gain-and-fades.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/clone-channels.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/dsp-backends.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/find-nearest-zero-crossing.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/generate-dtmf-audio.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/generate-noise-audio.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/generate-silence-audio.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/generate-tone-audio.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/get-dsp-backend.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/invert-audio.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/list-dsp-backends.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/measure-lufs.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/normalize-channels.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/normalize-loudness-audio.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/normalize-peak-audio.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/process-audio-channels.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/register-dsp-backend.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/remove-clicks-audio.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/remove-dc-offset.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/reverse-audio.js",
+      "../../.agents/scripts/shadow-claw-daw-audio-dsp/unregister-dsp-backend.js",
+      "../../.agents/scripts/shadow-claw-daw-compose/chord-intervals.js",
+      "../../.agents/scripts/shadow-claw-daw-compose/compile-song.js",
+      "../../.agents/scripts/shadow-claw-daw-compose/create-rng.js",
+      "../../.agents/scripts/shadow-claw-daw-compose/note-names.js",
+      "../../.agents/scripts/shadow-claw-daw-compose/note-to-semitone.js",
+      "../../.agents/scripts/shadow-claw-daw-compose/parse-chord.js",
+      "../../.agents/scripts/shadow-claw-daw-compose/parse-motif.js",
+      "../../.agents/scripts/shadow-claw-daw-compose/parse-progression.js",
+      "../../.agents/scripts/shadow-claw-daw-compose/scales.js",
+      "../../.agents/scripts/shadow-claw-daw-compose/style-presets.js",
+      "../../.agents/scripts/shadow-claw-daw-compress/base64-url-to-bytes.js",
+      "../../.agents/scripts/shadow-claw-daw-compress/bytes-to-base64-url.js",
+      "../../.agents/scripts/shadow-claw-daw-compress/compress-to-base64-url.js",
+      "../../.agents/scripts/shadow-claw-daw-compress/decompress-from-base64-url.js",
+      "../../.agents/scripts/shadow-claw-daw-compress/max-url-payload-chars.js",
+      "../../.agents/scripts/shadow-claw-daw-compress/validate-base64-url-length.js",
+      "../../.agents/scripts/shadow-claw-daw-dawproject/decode-daw-project.js",
+      "../../.agents/scripts/shadow-claw-daw-dawproject/encode-daw-project.js",
+      "../../.agents/scripts/shadow-claw-daw-dawproject/escape-xml.js",
+      "../../.agents/scripts/shadow-claw-daw-dawproject/parse-xml.js",
+      "../../.agents/scripts/shadow-claw-daw-dawproject/serialize-xml-document.js",
+      "../../.agents/scripts/shadow-claw-daw-dawproject/serialize-xml-node.js",
+      "../../.agents/scripts/shadow-claw-daw-dawproject/unescape-xml.js",
+      "../../.agents/scripts/shadow-claw-daw-dawproject/xml-element.js",
+      "../../.agents/scripts/shadow-claw-daw-dsp/analyze-audio-buffer.js",
+      "../../.agents/scripts/shadow-claw-daw-dsp/build-track-fx-chain.js",
+      "../../.agents/scripts/shadow-claw-daw-dsp/create-guitar-overdrive-curve.js",
+      "../../.agents/scripts/shadow-claw-daw-dsp/create-wavefolder-curve.js",
+      "../../.agents/scripts/shadow-claw-daw-dsp/create-waveshaper-curve.js",
+      "../../.agents/scripts/shadow-claw-daw-dsp/generate-reverb-impulse.js",
+      "../../.agents/scripts/shadow-claw-daw-dsp/process-autotune.js",
+      "../../.agents/scripts/shadow-claw-daw-dsp/process-crusher-buffer.js",
+      "../../.agents/scripts/shadow-claw-daw-dsp/process-maximizer.js",
+      "../../.agents/scripts/shadow-claw-daw-dsp/process-sidechain-ducking.js",
+      "../../.agents/scripts/shadow-claw-daw-dsp/process-stereo-tool.js",
+      "../../.agents/scripts/shadow-claw-daw-dsp/process-tidal.js",
+      "../../.agents/scripts/shadow-claw-daw-dsp/process-track-offline-fx.js",
+      "../../.agents/scripts/shadow-claw-daw-dsp/process-transient-shaper.js",
+      "../../.agents/scripts/shadow-claw-daw-dsp/process-vocoder.js",
+      "../../.agents/scripts/shadow-claw-daw-dsp/scale-intervals.js",
+      "../../.agents/scripts/shadow-claw-daw-dsp/tidal-computer.js",
       "../../.agents/scripts/shadow-claw-daw-element.js",
-      "../../.agents/scripts/shadow-claw-daw-encoders.js",
-      "../../.agents/scripts/shadow-claw-daw-engine.js",
-      "../../.agents/scripts/shadow-claw-daw-fs.js",
-      "../../.agents/scripts/shadow-claw-daw-instruments.js",
-      "../../.agents/scripts/shadow-claw-daw-midi-io.js",
-      "../../.agents/scripts/shadow-claw-daw-midi.js",
-      "../../.agents/scripts/shadow-claw-daw-presets.js",
-      "../../.agents/scripts/shadow-claw-daw-recorder.js",
-      "../../.agents/scripts/shadow-claw-daw-schema.js",
+      "../../.agents/scripts/shadow-claw-daw-encoders/audio-export-formats.js",
+      "../../.agents/scripts/shadow-claw-daw-encoders/build-ffmpeg-audio-args.js",
+      "../../.agents/scripts/shadow-claw-daw-encoders/create-module-worker-blob-url.js",
+      "../../.agents/scripts/shadow-claw-daw-encoders/ffmpeg-cdn-urls.js",
+      "../../.agents/scripts/shadow-claw-daw-encoders/load-ffmpeg-instance.js",
+      "../../.agents/scripts/shadow-claw-daw-encoders/normalize-audio-export-format.js",
+      "../../.agents/scripts/shadow-claw-daw-encoders/to-uint8-array.js",
+      "../../.agents/scripts/shadow-claw-daw-encoders/transcode-wav-with-ffmpeg.js",
+      "../../.agents/scripts/shadow-claw-daw-engine/format-user-error.js",
+      "../../.agents/scripts/shadow-claw-daw-engine/scdaw.js",
+      "../../.agents/scripts/shadow-claw-daw-engine/schedule-clip-gain-automation.js",
+      "../../.agents/scripts/shadow-claw-daw-engine/shadow-claw-daw-engine.js",
+      "../../.agents/scripts/shadow-claw-daw-fs/classify-file.js",
+      "../../.agents/scripts/shadow-claw-daw-fs/delete-conversation-file.js",
+      "../../.agents/scripts/shadow-claw-daw-fs/get-file-icon.js",
+      "../../.agents/scripts/shadow-claw-daw-fs/list-conversation-files.js",
+      "../../.agents/scripts/shadow-claw-daw-fs/read-conversation-file.js",
+      "../../.agents/scripts/shadow-claw-daw-fs/write-conversation-file.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/active-mono-voices.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/choke-previous-mono-voice.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/clear-soundfont-cache.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/create-noise-buffer.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/create-voice-handle.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/get-cached-sample.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/get-cached-soundfont.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/get-pulse-wave.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/register-mono-voice.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/sample-cache.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/set-cached-sample.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/set-cached-soundfont.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/soundfont-cache.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/synthesize-sfx-buffer.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/trigger-808.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/trigger-cubed.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/trigger-drums.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/trigger-instrument-voice.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/trigger-korpus.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/trigger-nano.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/trigger-neon.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/trigger-noise-pad.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/trigger-pluck.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/trigger-psg.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/trigger-soundfont.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/trigger-synth.js",
+      "../../.agents/scripts/shadow-claw-daw-instruments/trigger-tubular.js",
+      "../../.agents/scripts/shadow-claw-daw-midi-io/clamp.js",
+      "../../.agents/scripts/shadow-claw-daw-midi-io/create-midi-io.js",
+      "../../.agents/scripts/shadow-claw-daw-midi-io/get-qwerty-key-map-for-layout.js",
+      "../../.agents/scripts/shadow-claw-daw-midi-io/midi-io-manager.js",
+      "../../.agents/scripts/shadow-claw-daw-midi-io/qwerty-layouts.js",
+      "../../.agents/scripts/shadow-claw-daw-midi-io/should-handle-software-keyboard-event.js",
+      "../../.agents/scripts/shadow-claw-daw-midi-io/software-midi-input.js",
+      "../../.agents/scripts/shadow-claw-daw-midi/control-type.js",
+      "../../.agents/scripts/shadow-claw-daw-midi/decode-midi-file.js",
+      "../../.agents/scripts/shadow-claw-daw-midi/encode-midi-file.js",
+      "../../.agents/scripts/shadow-claw-daw-midi/encode-midi-message.js",
+      "../../.agents/scripts/shadow-claw-daw-midi/meta-type.js",
+      "../../.agents/scripts/shadow-claw-daw-midi/midi-to-project.js",
+      "../../.agents/scripts/shadow-claw-daw-midi/min-captured-note-duration.js",
+      "../../.agents/scripts/shadow-claw-daw-midi/parse-midi-message.js",
+      "../../.agents/scripts/shadow-claw-daw-midi/read-var-len.js",
+      "../../.agents/scripts/shadow-claw-daw-midi/resolve-captured-midi-notes.js",
+      "../../.agents/scripts/shadow-claw-daw-midi/smf-format-multi-track.js",
+      "../../.agents/scripts/shadow-claw-daw-midi/smf-format-single-track.js",
+      "../../.agents/scripts/shadow-claw-daw-midi/smf-magic-mthd.js",
+      "../../.agents/scripts/shadow-claw-daw-midi/smf-magic-mtrk.js",
+      "../../.agents/scripts/shadow-claw-daw-midi/transform-live-midi-note.js",
+      "../../.agents/scripts/shadow-claw-daw-midi/write-var-len.js",
+      "../../.agents/scripts/shadow-claw-daw-presets/generate-genre-pattern.js",
+      "../../.agents/scripts/shadow-claw-daw-presets/genre-templates.js",
+      "../../.agents/scripts/shadow-claw-daw-presets/instrument-presets.js",
+      "../../.agents/scripts/shadow-claw-daw-recorder/compute-waveform-peaks.js",
+      "../../.agents/scripts/shadow-claw-daw-recorder/shadow-claw-daw-recorder.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/automatable-params.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/channel-roles.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/cubed-schema.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/dawproject-units.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/device-roles.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/drum-param-schema.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/fx-schemas.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/get-default-params.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/instrument-schemas.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/korpus-schema.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/master-schema.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/max-bpm.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/migrate-project.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/min-bpm.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/nano-schema.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/neon-schema.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/noise-pad-schema.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/normalize-fx-params.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/parameter-decoder.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/parameter-encoder.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/pluck-schema.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/psg-schema.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/soundfont-schema.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/synth-808-schema.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/synth-param-schema.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/track-mix-schema.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/transport-schema.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/tubular-schema.js",
+      "../../.agents/scripts/shadow-claw-daw-schema/validate-and-filter-params.js",
       "../../.agents/scripts/shadow-claw-daw-signals.js",
-      "../../.agents/scripts/shadow-claw-daw-soundfont.js",
-      "../../.agents/scripts/shadow-claw-daw-spectral-dsp.js",
-      "../../.agents/scripts/shadow-claw-daw-syx.js",
-      "../../.agents/scripts/shadow-claw-daw-time-dsp.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/active-soundfonts.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/adsr-stage.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/adsr.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/create-soundfont-voice-handle.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/ensure-bundled-soundfont-loaded.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/find-preset-index.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/find-region-for-note.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/generator-type.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/get-or-create-audio-buffer.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/get-soundfont.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/gm-drum-map.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/gm-instruments.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/load-bundled-soundfont-async.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/parse-sf2.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/register-soundfont.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/render-soundfont-voice.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/resolve-gm-program.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/simplify-soundfont.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/smooth-seconds.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/smooth.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/soundfont-voice.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/trigger-drum-soundfont.js",
+      "../../.agents/scripts/shadow-claw-daw-soundfont/trigger-soundfont-note.js",
+      "../../.agents/scripts/shadow-claw-daw-spectral-dsp/apply-noise-reduction.js",
+      "../../.agents/scripts/shadow-claw-daw-spectral-dsp/apply-spectral-edit.js",
+      "../../.agents/scripts/shadow-claw-daw-spectral-dsp/capture-noise-profile.js",
+      "../../.agents/scripts/shadow-claw-daw-spectral-dsp/compute-power-spectrum.js",
+      "../../.agents/scripts/shadow-claw-daw-spectral-dsp/compute-spectrogram.js",
+      "../../.agents/scripts/shadow-claw-daw-spectral-dsp/create-window.js",
+      "../../.agents/scripts/shadow-claw-daw-spectral-dsp/fft.js",
+      "../../.agents/scripts/shadow-claw-daw-spectral-dsp/find-beat-onsets.js",
+      "../../.agents/scripts/shadow-claw-daw-spectral-dsp/find-clipping-regions.js",
+      "../../.agents/scripts/shadow-claw-daw-spectral-dsp/find-silence-regions.js",
+      "../../.agents/scripts/shadow-claw-daw-spectral-dsp/freq-to-note-name.js",
+      "../../.agents/scripts/shadow-claw-daw-spectral-dsp/ifft.js",
+      "../../.agents/scripts/shadow-claw-daw-spectral-dsp/map-spectrogram-color.js",
+      "../../.agents/scripts/shadow-claw-daw-spectral-dsp/next-power-of-two.js",
+      "../../.agents/scripts/shadow-claw-daw-spectral-dsp/spectrogram-palettes.js",
+      "../../.agents/scripts/shadow-claw-daw-spectral-dsp/spectrogram-scales.js",
+      "../../.agents/scripts/shadow-claw-daw-spectral-dsp/window-functions.js",
+      "../../.agents/scripts/shadow-claw-daw-syx/describe-dx7-algorithm.js",
+      "../../.agents/scripts/shadow-claw-daw-syx/dx7-algorithms.js",
+      "../../.agents/scripts/shadow-claw-daw-syx/dx7-bank-body.js",
+      "../../.agents/scripts/shadow-claw-daw-syx/dx7-bank-size.js",
+      "../../.agents/scripts/shadow-claw-daw-syx/dx7-packed-size.js",
+      "../../.agents/scripts/shadow-claw-daw-syx/dx7-patch-size.js",
+      "../../.agents/scripts/shadow-claw-daw-syx/dx7-patch-to-tubular-params.js",
+      "../../.agents/scripts/shadow-claw-daw-syx/dx7-sysex-checksum.js",
+      "../../.agents/scripts/shadow-claw-daw-syx/dx7-voice-size.js",
+      "../../.agents/scripts/shadow-claw-daw-syx/encode-dx7-sysex-bank.js",
+      "../../.agents/scripts/shadow-claw-daw-syx/encode-dx7-sysex-voice.js",
+      "../../.agents/scripts/shadow-claw-daw-syx/fb-in.js",
+      "../../.agents/scripts/shadow-claw-daw-syx/fb-out.js",
+      "../../.agents/scripts/shadow-claw-daw-syx/out-bus-add.js",
+      "../../.agents/scripts/shadow-claw-daw-syx/pack-dx7-voice.js",
+      "../../.agents/scripts/shadow-claw-daw-syx/parse-dx7-sysex.js",
+      "../../.agents/scripts/shadow-claw-daw-syx/render-algorithm-svg.js",
+      "../../.agents/scripts/shadow-claw-daw-syx/tubular-params-to-dx7-patch.js",
+      "../../.agents/scripts/shadow-claw-daw-syx/unpack-dx7-voice.js",
+      "../../.agents/scripts/shadow-claw-daw-time-dsp/change-speed-audio.js",
+      "../../.agents/scripts/shadow-claw-daw-time-dsp/clamp.js",
+      "../../.agents/scripts/shadow-claw-daw-time-dsp/normalize-channels.js",
+      "../../.agents/scripts/shadow-claw-daw-time-dsp/pitch-shift-audio.js",
+      "../../.agents/scripts/shadow-claw-daw-time-dsp/resample-audio.js",
+      "../../.agents/scripts/shadow-claw-daw-time-dsp/time-stretch-wsola.js",
+      "../../.agents/scripts/shadow-claw-daw-time-dsp/truncate-silence-audio.js",
       "../../.agents/scripts/shadow-claw-daw-tools-metadata.js",
       "../../.agents/scripts/shadow-claw-daw-url-param.js",
-      "../../.agents/scripts/shadow-claw-daw-zip.js",
-      "../../.agents/scripts/shadow-claw-daw.js",
-      "../../.agents/scripts/starter-tools.js"
+      "../../.agents/scripts/shadow-claw-daw-zip/compute-crc32.js",
+      "../../.agents/scripts/shadow-claw-daw-zip/create-resource-packer.js",
+      "../../.agents/scripts/shadow-claw-daw-zip/create-resource-provider.js",
+      "../../.agents/scripts/shadow-claw-daw-zip/decode-zip.js",
+      "../../.agents/scripts/shadow-claw-daw-zip/encode-zip.js",
+      "../../.agents/scripts/shadow-claw-daw/apply-chord-strum.js",
+      "../../.agents/scripts/shadow-claw-daw/apply-command.js",
+      "../../.agents/scripts/shadow-claw-daw/apply-humanize.js",
+      "../../.agents/scripts/shadow-claw-daw/apply-note-filter.js",
+      "../../.agents/scripts/shadow-claw-daw/apply-zeitgeist-groove.js",
+      "../../.agents/scripts/shadow-claw-daw/audible-length.js",
+      "../../.agents/scripts/shadow-claw-daw/automation-value-at.js",
+      "../../.agents/scripts/shadow-claw-daw/bar-pulses.js",
+      "../../.agents/scripts/shadow-claw-daw/beats-per-bar.js",
+      "../../.agents/scripts/shadow-claw-daw/chord-voicings.js",
+      "../../.agents/scripts/shadow-claw-daw/compute-clip-playback-params.js",
+      "../../.agents/scripts/shadow-claw-daw/compute-events-in-range.js",
+      "../../.agents/scripts/shadow-claw-daw/compute-project-total-pulses.js",
+      "../../.agents/scripts/shadow-claw-daw/create-history.js",
+      "../../.agents/scripts/shadow-claw-daw/create-project.js",
+      "../../.agents/scripts/shadow-claw-daw/db-to-lin.js",
+      "../../.agents/scripts/shadow-claw-daw/decode-wav-header.js",
+      "../../.agents/scripts/shadow-claw-daw/deserialize-project.js",
+      "../../.agents/scripts/shadow-claw-daw/encode-wav.js",
+      "../../.agents/scripts/shadow-claw-daw/ensure-project-covers-pulses.js",
+      "../../.agents/scripts/shadow-claw-daw/evaluate-clip-gain-envelope.js",
+      "../../.agents/scripts/shadow-claw-daw/evaluate-gain-points-at.js",
+      "../../.agents/scripts/shadow-claw-daw/get-bar-timeline.js",
+      "../../.agents/scripts/shadow-claw-daw/get-normalized-signature-map.js",
+      "../../.agents/scripts/shadow-claw-daw/gm-drum-names.js",
+      "../../.agents/scripts/shadow-claw-daw/gm-drums.js",
+      "../../.agents/scripts/shadow-claw-daw/lin-to-db.js",
+      "../../.agents/scripts/shadow-claw-daw/midi-controller-presets.js",
+      "../../.agents/scripts/shadow-claw-daw/normalize-fade-type.js",
+      "../../.agents/scripts/shadow-claw-daw/normalize-gain-envelope.js",
+      "../../.agents/scripts/shadow-claw-daw/normalize-notes.js",
+      "../../.agents/scripts/shadow-claw-daw/normalize-signature.js",
+      "../../.agents/scripts/shadow-claw-daw/parse-duration.js",
+      "../../.agents/scripts/shadow-claw-daw/parse-pitch.js",
+      "../../.agents/scripts/shadow-claw-daw/peak-and-rms.js",
+      "../../.agents/scripts/shadow-claw-daw/pitch-to-name.js",
+      "../../.agents/scripts/shadow-claw-daw/ppqn-to-step.js",
+      "../../.agents/scripts/shadow-claw-daw/ppqn.js",
+      "../../.agents/scripts/shadow-claw-daw/project-to-score-view.js",
+      "../../.agents/scripts/shadow-claw-daw/pulse-to-bar-beat.js",
+      "../../.agents/scripts/shadow-claw-daw/pulses-to-seconds.js",
+      "../../.agents/scripts/shadow-claw-daw/reserved-midi-ccs.js",
+      "../../.agents/scripts/shadow-claw-daw/resolve-midi-mapping-defaults.js",
+      "../../.agents/scripts/shadow-claw-daw/resolve-track-notes.js",
+      "../../.agents/scripts/shadow-claw-daw/seconds-to-pulses.js",
+      "../../.agents/scripts/shadow-claw-daw/serialize-project.js",
+      "../../.agents/scripts/shadow-claw-daw/step-to-ppqn.js",
+      "../../.agents/scripts/shadow-claw-daw/steps-per-bar.js",
+      "../../.agents/scripts/shadow-claw-daw/valid-fade-types.js",
+      "../../.agents/scripts/shadow-claw-daw/validate-project.js",
+      "../../.agents/scripts/starter-tools/execute-generate-random-number.js",
+      "../../.agents/scripts/starter-tools/generate-random-number.js",
+      "../../.agents/scripts/starter-tools/handle-tool-command.js",
+      "../../.agents/scripts/starter-tools/parse-random-number-params.js",
+      "../../.agents/scripts/types.js"
     ]
   }
 }

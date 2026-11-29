@@ -1,80 +1,62 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
-import { SHARED_STYLES } from "../.agents/scripts/components/shadow-claw-daw-styles.js";
-import { scdaw } from "../.agents/scripts/shadow-claw-daw-engine.js";
-import {
-  mapNormalizedToValue,
-  mapValueToNormalized,
-  formatValueWithUnit,
-  calculateKnobValueFromPointer,
-  calculateKnobValueFromWheel,
-  setupKnobInteraction,
-} from "../.agents/scripts/components/shadow-claw-daw-knob.js";
-import {
-  filterBrowserItems,
-  ShadowClawDawBrowser,
-} from "../.agents/scripts/components/shadow-claw-daw-browser.js";
-import {
-  computeTimelineTicks,
-  computeClipOverlapLayout,
-  calculateClipDragPosition,
-  calculateClipResize,
-  calculateClipKeyboardNudge,
-  setupClipInteraction,
-  calculateTrackReorderIndex,
-  setupTrackReorderInteraction,
-} from "../.agents/scripts/components/shadow-claw-daw-timeline.js";
-import {
-  pitchToPianoRollRow,
-  pianoRollRowToPitch,
-  computeCellActiveMap,
-  shouldPreserveEditorDom,
-  resolveEditorScrollPosition,
-  computeStepVelocity,
-  calculateVelocityFromPointer,
-} from "../.agents/scripts/components/shadow-claw-daw-editor.js";
-import {
-  getDeviceChainForTrack,
-  renderDeviceControls,
-  shouldPreserveDevicesDom,
-  ShadowClawDawDevices,
-} from "../.agents/scripts/components/shadow-claw-daw-devices.js";
-import {
-  computeMeterSegments,
-  formatDb,
-  calculateSliderValueFromPointer,
-  calculateSliderValueFromWheel,
-  shouldPreserveMixerDom,
-  setupVolumeSlider,
-} from "../.agents/scripts/components/shadow-claw-daw-mixer.js";
-import {
-  formatPosition,
-  calculateTransportWheelValue,
-  setupTransportWheelControls,
-  calculateBpmDragValue,
-  setupBpmDragControl,
-  shouldPromptRecordOptions,
-} from "../.agents/scripts/components/shadow-claw-daw-transport.js";
-import { formatTelemetryStatus } from "../.agents/scripts/components/shadow-claw-daw-status-bar.js";
-import {
-  resolveWorkbenchPanels,
-  resolveWorkbenchResponsiveLayout,
-  resolveDropAction,
-  resolveWorkbenchFullscreenState,
-  setupWorkbenchFullscreen,
-} from "../.agents/scripts/components/shadow-claw-daw-workbench.js";
-import {
-  getSynthSectionsForInstrument,
-  shouldPreserveSynthDom,
-  computeAdsrSvgPath,
-  ShadowClawDawSynth,
-} from "../.agents/scripts/components/shadow-claw-daw-synth.js";
+import { SHARED_STYLES } from "../.agents/scripts/components/shadow-claw-daw-styles/shared-styles.js";
+import { scdaw } from "../.agents/scripts/shadow-claw-daw-engine/scdaw.js";
+import { mapNormalizedToValue } from "../.agents/scripts/components/shadow-claw-daw-knob/map-normalized-to-value.js";
+import { mapValueToNormalized } from "../.agents/scripts/components/shadow-claw-daw-knob/map-value-to-normalized.js";
+import { formatValueWithUnit } from "../.agents/scripts/components/shadow-claw-daw-knob/format-value-with-unit.js";
+import { calculateKnobValueFromPointer } from "../.agents/scripts/components/shadow-claw-daw-knob/calculate-knob-value-from-pointer.js";
+import { calculateKnobValueFromWheel } from "../.agents/scripts/components/shadow-claw-daw-knob/calculate-knob-value-from-wheel.js";
+import { setupKnobInteraction } from "../.agents/scripts/components/shadow-claw-daw-knob/setup-knob-interaction.js";
+import { filterBrowserItems } from "../.agents/scripts/components/shadow-claw-daw-browser/filter-browser-items.js";
+import { ShadowClawDawBrowser } from "../.agents/scripts/components/shadow-claw-daw-browser/shadow-claw-daw-browser.js";
+import { computeTimelineTicks } from "../.agents/scripts/components/shadow-claw-daw-timeline/compute-timeline-ticks.js";
+import { computeClipOverlapLayout } from "../.agents/scripts/components/shadow-claw-daw-timeline/compute-clip-overlap-layout.js";
+import { calculateClipDragPosition } from "../.agents/scripts/components/shadow-claw-daw-timeline/calculate-clip-drag-position.js";
+import { calculateClipResize } from "../.agents/scripts/components/shadow-claw-daw-timeline/calculate-clip-resize.js";
+import { calculateClipKeyboardNudge } from "../.agents/scripts/components/shadow-claw-daw-timeline/calculate-clip-keyboard-nudge.js";
+import { setupClipInteraction } from "../.agents/scripts/components/shadow-claw-daw-timeline/setup-clip-interaction.js";
+import { calculateTrackReorderIndex } from "../.agents/scripts/components/shadow-claw-daw-timeline/calculate-track-reorder-index.js";
+import { setupTrackReorderInteraction } from "../.agents/scripts/components/shadow-claw-daw-timeline/setup-track-reorder-interaction.js";
+import { pitchToPianoRollRow } from "../.agents/scripts/components/shadow-claw-daw-editor/pitch-to-piano-roll-row.js";
+import { pianoRollRowToPitch } from "../.agents/scripts/components/shadow-claw-daw-editor/piano-roll-row-to-pitch.js";
+import { computeCellActiveMap } from "../.agents/scripts/components/shadow-claw-daw-editor/compute-cell-active-map.js";
+import { shouldPreserveEditorDom } from "../.agents/scripts/components/shadow-claw-daw-editor/should-preserve-editor-dom.js";
+import { resolveEditorScrollPosition } from "../.agents/scripts/components/shadow-claw-daw-editor/resolve-editor-scroll-position.js";
+import { computeStepVelocity } from "../.agents/scripts/components/shadow-claw-daw-editor/compute-step-velocity.js";
+import { calculateVelocityFromPointer } from "../.agents/scripts/components/shadow-claw-daw-editor/calculate-velocity-from-pointer.js";
+import { getDeviceChainForTrack } from "../.agents/scripts/components/shadow-claw-daw-devices/get-device-chain-for-track.js";
+import { renderDeviceControls } from "../.agents/scripts/components/shadow-claw-daw-devices/render-device-controls.js";
+import { shouldPreserveDevicesDom } from "../.agents/scripts/components/shadow-claw-daw-devices/should-preserve-devices-dom.js";
+import { ShadowClawDawDevices } from "../.agents/scripts/components/shadow-claw-daw-devices/shadow-claw-daw-devices.js";
+import { computeMeterSegments } from "../.agents/scripts/components/shadow-claw-daw-mixer/compute-meter-segments.js";
+import { formatDb } from "../.agents/scripts/components/shadow-claw-daw-mixer/format-db.js";
+import { calculateSliderValueFromPointer } from "../.agents/scripts/components/shadow-claw-daw-mixer/calculate-slider-value-from-pointer.js";
+import { calculateSliderValueFromWheel } from "../.agents/scripts/components/shadow-claw-daw-mixer/calculate-slider-value-from-wheel.js";
+import { shouldPreserveMixerDom } from "../.agents/scripts/components/shadow-claw-daw-mixer/should-preserve-mixer-dom.js";
+import { setupVolumeSlider } from "../.agents/scripts/components/shadow-claw-daw-mixer/setup-volume-slider.js";
+import { formatPosition } from "../.agents/scripts/components/shadow-claw-daw-transport/format-position.js";
+import { calculateTransportWheelValue } from "../.agents/scripts/components/shadow-claw-daw-transport/calculate-transport-wheel-value.js";
+import { setupTransportWheelControls } from "../.agents/scripts/components/shadow-claw-daw-transport/setup-transport-wheel-controls.js";
+import { calculateBpmDragValue } from "../.agents/scripts/components/shadow-claw-daw-transport/calculate-bpm-drag-value.js";
+import { setupBpmDragControl } from "../.agents/scripts/components/shadow-claw-daw-transport/setup-bpm-drag-control.js";
+import { shouldPromptRecordOptions } from "../.agents/scripts/components/shadow-claw-daw-transport/should-prompt-record-options.js";
+import { formatTelemetryStatus } from "../.agents/scripts/components/shadow-claw-daw-status-bar/format-telemetry-status.js";
+import { resolveWorkbenchPanels } from "../.agents/scripts/components/shadow-claw-daw-workbench/resolve-workbench-panels.js";
+import { resolveWorkbenchResponsiveLayout } from "../.agents/scripts/components/shadow-claw-daw-workbench/resolve-workbench-responsive-layout.js";
+import { resolveDropAction } from "../.agents/scripts/components/shadow-claw-daw-workbench/resolve-drop-action.js";
+import { resolveWorkbenchFullscreenState } from "../.agents/scripts/components/shadow-claw-daw-workbench/resolve-workbench-fullscreen-state.js";
+import { setupWorkbenchFullscreen } from "../.agents/scripts/components/shadow-claw-daw-workbench/setup-workbench-fullscreen.js";
+import { getSynthSectionsForInstrument } from "../.agents/scripts/components/shadow-claw-daw-synth/get-synth-sections-for-instrument.js";
+import { shouldPreserveSynthDom } from "../.agents/scripts/components/shadow-claw-daw-synth/should-preserve-synth-dom.js";
+import { computeAdsrSvgPath } from "../.agents/scripts/components/shadow-claw-daw-synth/compute-adsr-svg-path.js";
+import { ShadowClawDawSynth } from "../.agents/scripts/components/shadow-claw-daw-synth/shadow-claw-daw-synth.js";
 import {
   clampSize,
   computeKeyboardResize,
-  getAriaAttributes,
-} from "../.agents/scripts/components/shadow-claw-daw-resize-handle.js";
+  getResizeHandleAriaAttributes as getAriaAttributes,
+} from "shadow-claw/components/shadow-claw-resize-handle";
 
 test("shadow-claw-daw-knob: maps normalized 0-1 range to linear and exponential values accurately", () => {
   // Linear volume fader (0 to 1.5)
@@ -2124,7 +2106,7 @@ test("shadow-claw-daw-transport: shouldPromptRecordOptions identifies overlappin
 test("shadow-claw-daw-transport: Audio Recording Options dialog strictly follows ShadowClaw theme tokens and avoids slate-blue/hardcoded colors", async () => {
   const transportContent = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-transport.js",
+      "../.agents/scripts/components/shadow-claw-daw-transport/shadow-claw-daw-transport.js",
       import.meta.url,
     ),
     "utf-8",
@@ -2439,7 +2421,7 @@ test("scdaw-styles & shadow-claw-daw-workbench: toolbar buttons enforce uniform 
 
   const workbenchContent = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-workbench.js",
+      "../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js",
       import.meta.url,
     ),
     "utf-8",
@@ -2452,7 +2434,7 @@ test("scdaw-styles & shadow-claw-daw-workbench: toolbar buttons enforce uniform 
 test("shadow-claw-daw-workbench: replaces native confirm() with accessible <shadow-claw-dialog> modal and scroll containment", async () => {
   const workbenchContent = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-workbench.js",
+      "../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js",
       import.meta.url,
     ),
     "utf-8",
@@ -2499,7 +2481,7 @@ test("shadow-claw-daw-workbench: replaces native confirm() with accessible <shad
 test("shadow-claw-daw-workbench: Save/Export and Open/Import dialogs adhere to WCAG and ARIA best practices", async () => {
   const workbenchContent = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-workbench.js",
+      "../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js",
       import.meta.url,
     ),
     "utf-8",
@@ -2635,28 +2617,28 @@ test("shadow-claw-daw-workbench: resolveDropAction determines context-sensitive 
 test("scdaw redesign: enforces Mobile-First, Responsive Design, Graceful Degradation, BEM, and ARIA compliance", async () => {
   const workbenchContent = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-workbench.js",
+      "../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js",
       import.meta.url,
     ),
     "utf-8",
   );
   const transportContent = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-transport.js",
+      "../.agents/scripts/components/shadow-claw-daw-transport/shadow-claw-daw-transport.js",
       import.meta.url,
     ),
     "utf-8",
   );
   const statusbarContent = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-status-bar.js",
+      "../.agents/scripts/components/shadow-claw-daw-status-bar/shadow-claw-daw-status-bar.js",
       import.meta.url,
     ),
     "utf-8",
   );
   const stylesContent = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-styles.js",
+      "../.agents/scripts/components/shadow-claw-daw-styles/shared-styles.js",
       import.meta.url,
     ),
     "utf-8",
@@ -2838,7 +2820,7 @@ test("scdaw redesign: enforces Mobile-First, Responsive Design, Graceful Degrada
 
 test("shadow-claw-daw-engine & components: selectTrack synchronizes selectedTrackId across Timeline, Editor, Device Rack, and Mixer", async () => {
   const { scdaw } =
-    await import("../.agents/scripts/shadow-claw-daw-engine.js");
+    await import("../.agents/scripts/shadow-claw-daw-engine/scdaw.js");
   const p = scdaw.getProject();
   assert.ok(p.tracks.length >= 2);
   assert.ok(scdaw.selectedTrackId, "scdaw must expose selectedTrackId signal");
@@ -2866,11 +2848,11 @@ test("shadow-claw-daw-engine & components: selectTrack synchronizes selectedTrac
 
 test("shadow-claw-daw-timeline & shadow-claw-daw-mixer: clicking M (Mute) and S (Solo) buttons toggles track mute and solo state on and off", async () => {
   const { scdaw } =
-    await import("../.agents/scripts/shadow-claw-daw-engine.js");
+    await import("../.agents/scripts/shadow-claw-daw-engine/scdaw.js");
   const { ShadowClawDawTimeline } =
-    await import("../.agents/scripts/components/shadow-claw-daw-timeline.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-timeline/shadow-claw-daw-timeline.js");
   const { ShadowClawDawMixer } =
-    await import("../.agents/scripts/components/shadow-claw-daw-mixer.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-mixer/shadow-claw-daw-mixer.js");
 
   await scdaw.resetProject({ template: "basic-beat" });
   const initialProject = scdaw.getProject();
@@ -3019,9 +3001,9 @@ test("shadow-claw-daw-timeline & shadow-claw-daw-mixer: clicking M (Mute) and S 
 
 test("shadow-claw-daw-editor: velocity stalks align 1:1 inside .grid-area with .pr-key + .pr-cells geometry and support interactive velocity editing", async () => {
   const { scdaw } =
-    await import("../.agents/scripts/shadow-claw-daw-engine.js");
+    await import("../.agents/scripts/shadow-claw-daw-engine/scdaw.js");
   const { ShadowClawDawEditor } =
-    await import("../.agents/scripts/components/shadow-claw-daw-editor.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-editor/shadow-claw-daw-editor.js");
 
   // 1. Pure helpers: computeStepVelocity & calculateVelocityFromPointer
   assert.equal(computeStepVelocity([], 0), 0);
@@ -3140,9 +3122,9 @@ test("shadow-claw-daw-editor: velocity stalks align 1:1 inside .grid-area with .
 
 test("shadow-claw-daw-timeline: renders audio tracks, audio clips, and toggles automation lanes with ARIA compliance", async () => {
   const { scdaw } =
-    await import("../.agents/scripts/shadow-claw-daw-engine.js");
+    await import("../.agents/scripts/shadow-claw-daw-engine/scdaw.js");
   const { ShadowClawDawTimeline } =
-    await import("../.agents/scripts/components/shadow-claw-daw-timeline.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-timeline/shadow-claw-daw-timeline.js");
 
   await scdaw.resetProject({ template: "empty" });
 
@@ -3274,9 +3256,9 @@ test("shadow-claw-daw-timeline: renders audio tracks, audio clips, and toggles a
 
 test("shadow-claw-daw-timeline: track header enforces strict overflow containment, max-width, and non-overlapping controls", async () => {
   const { scdaw } =
-    await import("../.agents/scripts/shadow-claw-daw-engine.js");
+    await import("../.agents/scripts/shadow-claw-daw-engine/scdaw.js");
   const { ShadowClawDawTimeline } =
-    await import("../.agents/scripts/components/shadow-claw-daw-timeline.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-timeline/shadow-claw-daw-timeline.js");
 
   await scdaw.resetProject({ template: "empty" });
 
@@ -3349,49 +3331,49 @@ test("scdaw ground-up responsive toolbar & container queries: flattened sibling 
   ] = await Promise.all([
     fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-workbench.js",
+        "../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js",
         import.meta.url,
       ),
       "utf-8",
     ),
     fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-transport.js",
+        "../.agents/scripts/components/shadow-claw-daw-transport/shadow-claw-daw-transport.js",
         import.meta.url,
       ),
       "utf-8",
     ),
     fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-timeline.js",
+        "../.agents/scripts/components/shadow-claw-daw-timeline/shadow-claw-daw-timeline.js",
         import.meta.url,
       ),
       "utf-8",
     ),
     fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-editor.js",
+        "../.agents/scripts/components/shadow-claw-daw-editor/shadow-claw-daw-editor.js",
         import.meta.url,
       ),
       "utf-8",
     ),
     fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-browser.js",
+        "../.agents/scripts/components/shadow-claw-daw-browser/shadow-claw-daw-browser.js",
         import.meta.url,
       ),
       "utf-8",
     ),
     fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-devices.js",
+        "../.agents/scripts/components/shadow-claw-daw-devices/shadow-claw-daw-devices.js",
         import.meta.url,
       ),
       "utf-8",
     ),
     fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-status-bar.js",
+        "../.agents/scripts/components/shadow-claw-daw-status-bar/shadow-claw-daw-status-bar.js",
         import.meta.url,
       ),
       "utf-8",
@@ -3405,21 +3387,21 @@ test("scdaw ground-up responsive toolbar & container queries: flattened sibling 
     ),
     fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-mixer.js",
+        "../.agents/scripts/components/shadow-claw-daw-mixer/shadow-claw-daw-mixer.js",
         import.meta.url,
       ),
       "utf-8",
     ),
     fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-knob.js",
+        "../.agents/scripts/components/shadow-claw-daw-knob/shadow-claw-daw-knob.js",
         import.meta.url,
       ),
       "utf-8",
     ),
     fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-styles.js",
+        "../.agents/scripts/components/shadow-claw-daw-styles/shared-styles.js",
         import.meta.url,
       ),
       "utf-8",
@@ -3610,14 +3592,14 @@ test("shadow-claw-daw-browser & shadow-claw-daw-workbench: mobile-first containe
   const [workbenchContent, browserContent] = await Promise.all([
     fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-workbench.js",
+        "../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js",
         import.meta.url,
       ),
       "utf-8",
     ),
     fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-browser.js",
+        "../.agents/scripts/components/shadow-claw-daw-browser/shadow-claw-daw-browser.js",
         import.meta.url,
       ),
       "utf-8",
@@ -3804,13 +3786,13 @@ test("shadow-claw-daw-browser: _getItems lists all 9 roster instruments, Audio F
 
 test("Performance: shadow-claw-daw-timeline, shadow-claw-daw-sequencer (hidden), and shadow-claw-daw-editor skip DOM rebuilds when only track volume/pan/params change", async () => {
   const { scdaw } =
-    await import("../.agents/scripts/shadow-claw-daw-engine.js");
+    await import("../.agents/scripts/shadow-claw-daw-engine/scdaw.js");
   const { ShadowClawDawTimeline } =
-    await import("../.agents/scripts/components/shadow-claw-daw-timeline.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-timeline/shadow-claw-daw-timeline.js");
   const { ShadowClawDawSequencer } =
     await import("../.agents/scripts/components/shadow-claw-daw-sequencer.js");
   const { ShadowClawDawEditor } =
-    await import("../.agents/scripts/components/shadow-claw-daw-editor.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-editor/shadow-claw-daw-editor.js");
 
   await scdaw.resetProject({ template: "basic-beat" });
 
@@ -3922,11 +3904,11 @@ test("Performance: shadow-claw-daw-timeline, shadow-claw-daw-sequencer (hidden),
 
 test("Performance: shadow-claw-daw-status-bar._sync() and shadow-claw-daw-timeline._updatePlayhead() never call scdaw.getProject()", async () => {
   const { scdaw } =
-    await import("../.agents/scripts/shadow-claw-daw-engine.js");
+    await import("../.agents/scripts/shadow-claw-daw-engine/scdaw.js");
   const { ShadowClawDawStatusBar } =
-    await import("../.agents/scripts/components/shadow-claw-daw-status-bar.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-status-bar/shadow-claw-daw-status-bar.js");
   const { ShadowClawDawTimeline } =
-    await import("../.agents/scripts/components/shadow-claw-daw-timeline.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-timeline/shadow-claw-daw-timeline.js");
 
   await scdaw.resetProject({ template: "basic-beat" });
 
@@ -3966,9 +3948,9 @@ test("Performance: shadow-claw-daw-status-bar._sync() and shadow-claw-daw-timeli
 
 test("shadow-claw-daw-mixer: clicking or releasing track slider/knob does not trigger scdaw.selectTrack", async () => {
   const { scdaw } =
-    await import("../.agents/scripts/shadow-claw-daw-engine.js");
+    await import("../.agents/scripts/shadow-claw-daw-engine/scdaw.js");
   const { ShadowClawDawMixer } =
-    await import("../.agents/scripts/components/shadow-claw-daw-mixer.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-mixer/shadow-claw-daw-mixer.js");
 
   await scdaw.resetProject({ template: "basic-beat" });
   const tracks = scdaw.project.get().tracks;
@@ -4011,11 +3993,11 @@ test("shadow-claw-daw-mixer: clicking or releasing track slider/knob does not tr
 
 test("Performance: shadow-claw-daw-sequencer and shadow-claw-daw-timeline update in-place without rebuilding Shadow DOM on toggle_step", async () => {
   const { scdaw } =
-    await import("../.agents/scripts/shadow-claw-daw-engine.js");
+    await import("../.agents/scripts/shadow-claw-daw-engine/scdaw.js");
   const { ShadowClawDawSequencer } =
     await import("../.agents/scripts/components/shadow-claw-daw-sequencer.js");
   const { ShadowClawDawTimeline } =
-    await import("../.agents/scripts/components/shadow-claw-daw-timeline.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-timeline/shadow-claw-daw-timeline.js");
 
   await scdaw.resetProject({ template: "basic-beat" });
 
@@ -4112,7 +4094,7 @@ test("Performance: shadow-claw-daw-sequencer and shadow-claw-daw-timeline update
 
 test("Performance: shadow-claw-daw-editor._syncNotes() pre-indexes step velocities in O(N) and runs < 25ms on 108 bars", async () => {
   const { ShadowClawDawEditor } =
-    await import("../.agents/scripts/components/shadow-claw-daw-editor.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-editor/shadow-claw-daw-editor.js");
 
   const notes = [];
   for (let i = 0; i < 2000; i++) {
@@ -4165,7 +4147,7 @@ test("Performance: shadow-claw-daw-editor._syncNotes() pre-indexes step velociti
 
 test("shadow-claw-daw-timeline: calculateTimelineSeekPpqn maps ruler click/touch X coordinate to snapped PPQN", async () => {
   const { calculateTimelineSeekPpqn } =
-    await import("../.agents/scripts/components/shadow-claw-daw-timeline.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-timeline/calculate-timeline-seek-ppqn.js");
 
   const rect = { left: 100, width: 400 }; // 4 bars -> 100px per bar
   // Click at 50% (clientX = 300) on 4-bar 4/4 timeline -> Bar 3 (2 * 3840 = 7680 PPQN)
@@ -4202,14 +4184,14 @@ test("shadow-claw-daw-timeline: calculateTimelineSeekPpqn maps ruler click/touch
 });
 
 test("shadow-claw-daw-transport: calculateBarsAdjustment and parseSignatureString handle clamping, shift-step, and validation", async () => {
-  const {
-    calculateBarsAdjustment,
-    parseSignatureString,
-    ShadowClawDawTransport,
-  } =
-    await import("../.agents/scripts/components/shadow-claw-daw-transport.js");
+  const { calculateBarsAdjustment } =
+    await import("../.agents/scripts/components/shadow-claw-daw-transport/calculate-bars-adjustment.js");
+  const { parseSignatureString } =
+    await import("../.agents/scripts/components/shadow-claw-daw-transport/parse-signature-string.js");
+  const { ShadowClawDawTransport } =
+    await import("../.agents/scripts/components/shadow-claw-daw-transport/shadow-claw-daw-transport.js");
   const { scdaw } =
-    await import("../.agents/scripts/shadow-claw-daw-engine.js");
+    await import("../.agents/scripts/shadow-claw-daw-engine/scdaw.js");
 
   assert.equal(calculateBarsAdjustment(1, 1, false), 2);
   assert.equal(calculateBarsAdjustment(1, -1, false), 1); // clamped at 1
@@ -4249,10 +4231,12 @@ test("shadow-claw-daw-transport: calculateBarsAdjustment and parseSignatureStrin
 });
 
 test("shadow-claw-daw-timeline: renders ARIA end-bar slider, + Bar button, and computes drag bars accurately", async () => {
-  const { calculateProjectBarsFromDrag, ShadowClawDawTimeline } =
-    await import("../.agents/scripts/components/shadow-claw-daw-timeline.js");
+  const { calculateProjectBarsFromDrag } =
+    await import("../.agents/scripts/components/shadow-claw-daw-timeline/calculate-project-bars-from-drag.js");
+  const { ShadowClawDawTimeline } =
+    await import("../.agents/scripts/components/shadow-claw-daw-timeline/shadow-claw-daw-timeline.js");
   const { scdaw } =
-    await import("../.agents/scripts/shadow-claw-daw-engine.js");
+    await import("../.agents/scripts/shadow-claw-daw-engine/scdaw.js");
 
   assert.equal(
     calculateProjectBarsFromDrag({ startBars: 4, deltaX: 120, pxPerBar: 60 }),
@@ -4289,9 +4273,9 @@ test("shadow-claw-daw-timeline: renders ARIA end-bar slider, + Bar button, and c
 
 test("shadow-claw-daw-editor & shadow-claw-daw-sequencer: honor signature-aware stepsPerBar (3/4 = 12 steps per bar)", async () => {
   const { scdaw } =
-    await import("../.agents/scripts/shadow-claw-daw-engine.js");
+    await import("../.agents/scripts/shadow-claw-daw-engine/scdaw.js");
   const { ShadowClawDawEditor } =
-    await import("../.agents/scripts/components/shadow-claw-daw-editor.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-editor/shadow-claw-daw-editor.js");
   const { ShadowClawDawSequencer } =
     await import("../.agents/scripts/components/shadow-claw-daw-sequencer.js");
 
@@ -4329,9 +4313,9 @@ test("shadow-claw-daw-editor & shadow-claw-daw-sequencer: honor signature-aware 
 
 test("shadow-claw-daw-workbench: New Project button (#new-btn) creates a completely blank project while Reset (#reset-btn) restores starter template", async () => {
   const { scdaw } =
-    await import("../.agents/scripts/shadow-claw-daw-engine.js");
+    await import("../.agents/scripts/shadow-claw-daw-engine/scdaw.js");
   const { ShadowClawDawWorkbench } =
-    await import("../.agents/scripts/components/shadow-claw-daw-workbench.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js");
 
   await scdaw.resetProject({ template: "basic-beat" });
   assert.ok(
@@ -4398,10 +4382,13 @@ test("shadow-claw-daw-workbench: New Project button (#new-btn) creates a complet
 
 test("shadow-claw-daw-editor: chord selector (#add-chord-select) offers all 12 major and 12 minor chords and inserts selected chord notes", async () => {
   const { scdaw } =
-    await import("../.agents/scripts/shadow-claw-daw-engine.js");
-  const editorMod =
-    await import("../.agents/scripts/components/shadow-claw-daw-editor.js");
-  const { ShadowClawDawEditor, CHORD_OPTIONS, buildChordNotes } = editorMod;
+    await import("../.agents/scripts/shadow-claw-daw-engine/scdaw.js");
+  const { ShadowClawDawEditor } =
+    await import("../.agents/scripts/components/shadow-claw-daw-editor/shadow-claw-daw-editor.js");
+  const { CHORD_OPTIONS } =
+    await import("../.agents/scripts/components/shadow-claw-daw-editor/chord-options.js");
+  const { buildChordNotes } =
+    await import("../.agents/scripts/components/shadow-claw-daw-editor/build-chord-notes.js");
 
   assert.ok(Array.isArray(CHORD_OPTIONS), "CHORD_OPTIONS must be exported");
   assert.equal(
@@ -4489,10 +4476,10 @@ test("shadow-claw-daw-editor: chord selector (#add-chord-select) offers all 12 m
 
 test("shadow-claw-daw-editor: chord selector inserts chord at current timeline playhead position (e.g. Measure 1 then Measure 2)", async () => {
   const { scdaw } =
-    await import("../.agents/scripts/shadow-claw-daw-engine.js");
-  const { PPQN } = await import("../.agents/scripts/shadow-claw-daw.js");
+    await import("../.agents/scripts/shadow-claw-daw-engine/scdaw.js");
+  const { PPQN } = await import("../.agents/scripts/shadow-claw-daw/ppqn.js");
   const { ShadowClawDawEditor } =
-    await import("../.agents/scripts/components/shadow-claw-daw-editor.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-editor/shadow-claw-daw-editor.js");
 
   await scdaw.resetProject({ template: "empty" });
   await scdaw.sendCommand("set_transport", { lengthBars: 2 });
@@ -4557,9 +4544,9 @@ test("shadow-claw-daw-editor: chord selector inserts chord at current timeline p
 
 test("shadow-claw-daw-editor & shadow-claw-daw-sequencer: audition note via scdaw.previewNote only when adding a note (toggled === 'on')", async () => {
   const { scdaw } =
-    await import("../.agents/scripts/shadow-claw-daw-engine.js");
+    await import("../.agents/scripts/shadow-claw-daw-engine/scdaw.js");
   const { ShadowClawDawEditor } =
-    await import("../.agents/scripts/components/shadow-claw-daw-editor.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-editor/shadow-claw-daw-editor.js");
   const { ShadowClawDawSequencer } =
     await import("../.agents/scripts/components/shadow-claw-daw-sequencer.js");
 
@@ -4702,7 +4689,7 @@ test("shadow-claw-daw-synth: pure helpers, mobile-first @container CSS, BEM, ARI
 
   const synthSrc = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-synth.js",
+      "../.agents/scripts/components/shadow-claw-daw-synth/shadow-claw-daw-synth.js",
       import.meta.url,
     ),
     "utf8",
@@ -4731,15 +4718,15 @@ test("shadow-claw-daw-synth: pure helpers, mobile-first @container CSS, BEM, ARI
 
 test("MIDI Learn UI & Live Redraw (Gaps 1 & 4): transport MIDI dialog, mixer Learn toggle & contextmenu, synth/devices contextmenu, and immediate liveRevision redraw", async () => {
   const { scdaw } =
-    await import("../.agents/scripts/shadow-claw-daw-engine.js");
+    await import("../.agents/scripts/shadow-claw-daw-engine/scdaw.js");
   const { ShadowClawDawTransport } =
-    await import("../.agents/scripts/components/shadow-claw-daw-transport.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-transport/shadow-claw-daw-transport.js");
   const { ShadowClawDawMixer } =
-    await import("../.agents/scripts/components/shadow-claw-daw-mixer.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-mixer/shadow-claw-daw-mixer.js");
   const { ShadowClawDawSynth } =
-    await import("../.agents/scripts/components/shadow-claw-daw-synth.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-synth/shadow-claw-daw-synth.js");
   const { ShadowClawDawDevices } =
-    await import("../.agents/scripts/components/shadow-claw-daw-devices.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-devices/shadow-claw-daw-devices.js");
 
   await scdaw.resetProject({ template: "basic-beat" });
   const tracks = scdaw.getProject().tracks;
@@ -4754,7 +4741,7 @@ test("MIDI Learn UI & Live Redraw (Gaps 1 & 4): transport MIDI dialog, mixer Lea
     // 1. <shadow-claw-daw-transport> MIDI dialog exposes Learn UI, live monitor, port filter, soft takeover, and SMC-Mixer preset
     const transportSrc = await fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-transport.js",
+        "../.agents/scripts/components/shadow-claw-daw-transport/shadow-claw-daw-transport.js",
         import.meta.url,
       ),
       "utf8",
@@ -4962,14 +4949,14 @@ test("MIDI Learn UI & Live Redraw (Gaps 1 & 4): transport MIDI dialog, mixer Lea
     // 3. <shadow-claw-daw-synth> & <shadow-claw-daw-devices> support contextmenu MIDI Learn and liveRevision redraw
     const synthSrc = await fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-synth.js",
+        "../.agents/scripts/components/shadow-claw-daw-synth/shadow-claw-daw-synth.js",
         import.meta.url,
       ),
       "utf8",
     );
     const devicesSrc = await fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-devices.js",
+        "../.agents/scripts/components/shadow-claw-daw-devices/shadow-claw-daw-devices.js",
         import.meta.url,
       ),
       "utf8",
@@ -4984,7 +4971,7 @@ test("MIDI Learn UI & Live Redraw (Gaps 1 & 4): transport MIDI dialog, mixer Lea
     // 4. <shadow-claw-daw-timeline> supports contextmenu MIDI Learn on record-arm, mute, and solo buttons
     const timelineSrc = await fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-timeline.js",
+        "../.agents/scripts/components/shadow-claw-daw-timeline/shadow-claw-daw-timeline.js",
         import.meta.url,
       ),
       "utf8",

@@ -1,15 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  encodeMidiFile,
-  decodeMidiFile,
-  midiToProject,
-} from "../.agents/scripts/shadow-claw-daw-midi.js";
-import {
-  createProject,
-  validateProject,
-} from "../.agents/scripts/shadow-claw-daw.js";
-import { migrateProject } from "../.agents/scripts/shadow-claw-daw-schema.js";
+import { encodeMidiFile } from "../.agents/scripts/shadow-claw-daw-midi/encode-midi-file.js";
+import { decodeMidiFile } from "../.agents/scripts/shadow-claw-daw-midi/decode-midi-file.js";
+import { midiToProject } from "../.agents/scripts/shadow-claw-daw-midi/midi-to-project.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
+import { validateProject } from "../.agents/scripts/shadow-claw-daw/validate-project.js";
+import { migrateProject } from "../.agents/scripts/shadow-claw-daw-schema/migrate-project.js";
 
 test("WP6.1: midiToProject emits valid project with kind, canonical velocity, and lengthBars", () => {
   // Synthesize a 16-bar multi-track MIDI project

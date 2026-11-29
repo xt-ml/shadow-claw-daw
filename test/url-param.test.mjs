@@ -4,21 +4,17 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-import {
-  createProject,
-  serializeProject,
-  deserializeProject,
-} from "../.agents/scripts/shadow-claw-daw.js";
-import {
-  compressToBase64Url,
-  decompressFromBase64Url,
-} from "../.agents/scripts/shadow-claw-daw-compress.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
+import { serializeProject } from "../.agents/scripts/shadow-claw-daw/serialize-project.js";
+import { deserializeProject } from "../.agents/scripts/shadow-claw-daw/deserialize-project.js";
+import { compressToBase64Url } from "../.agents/scripts/shadow-claw-daw-compress/compress-to-base64-url.js";
+import { decompressFromBase64Url } from "../.agents/scripts/shadow-claw-daw-compress/decompress-from-base64-url.js";
 import {
   getBaseHref,
   createCompressedUrl,
   getCompressedParam,
   clearUrlParam,
-} from "../.agents/scripts/shadow-claw-daw-url-param.js";
+} from "shadow-claw/utils/url-file-param";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -118,7 +114,7 @@ test("shadow-claw-daw-url-param: clearUrlParam removes file param from both sear
 test("shadow-claw-daw-workbench: includes Press a URL button, #press-url-modal, and ?file/#file param loader", async () => {
   const workbenchPath = join(
     __dirname,
-    "../.agents/scripts/components/shadow-claw-daw-workbench.js",
+    "../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js",
   );
   const content = await readFile(workbenchPath, "utf8");
 
@@ -131,7 +127,7 @@ test("shadow-claw-daw-workbench: includes Press a URL button, #press-url-modal, 
 
 test("shadow-claw-daw-workbench: confirmDialog resolves via explicit button clicks even without form returnValue", async () => {
   const { ShadowClawDawWorkbench } =
-    await import("../.agents/scripts/components/shadow-claw-daw-workbench.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js");
 
   function createMockDialog() {
     const listeners = new Map();
@@ -239,7 +235,7 @@ test("shadow-claw-daw-workbench: confirmDialog resolves via explicit button clic
 test("shadow-claw-daw-workbench: _checkFileUrlParam guards re-entrancy and handles import errors gracefully", async () => {
   const workbenchPath = join(
     __dirname,
-    "../.agents/scripts/components/shadow-claw-daw-workbench.js",
+    "../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js",
   );
   const content = await readFile(workbenchPath, "utf8");
 
@@ -252,8 +248,7 @@ test("shadow-claw-daw-workbench: _checkFileUrlParam guards re-entrancy and handl
 });
 
 test("shadow-claw-daw-url-param: getUrlParam reads autoplay from query string or hash fragment", async () => {
-  const { getUrlParam } =
-    await import("../.agents/scripts/shadow-claw-daw-url-param.js");
+  const { getUrlParam } = await import("shadow-claw/utils/url-file-param");
   assert.equal(typeof getUrlParam, "function");
   assert.equal(
     getUrlParam(
@@ -278,7 +273,7 @@ test("shadow-claw-daw-url-param: getUrlParam reads autoplay from query string or
 test("shadow-claw-daw-workbench: _checkFileUrlParam supports ?autoplay=true with and without #file=", async () => {
   const workbenchPath = join(
     __dirname,
-    "../.agents/scripts/components/shadow-claw-daw-workbench.js",
+    "../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js",
   );
   const content = await readFile(workbenchPath, "utf8");
 

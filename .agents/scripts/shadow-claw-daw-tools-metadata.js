@@ -5,6 +5,9 @@
  * Exposes declarative tool definitions to the WebMCP browser adapter.
  */
 
+/** @import { ToolMetadataEntry } from "./types.js" */
+
+/** @type {ToolMetadataEntry[]} */
 export const TOOLS_METADATA = [
   {
     name: "scdaw_get_status",

@@ -1,21 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
-import {
-  FFMPEG_CDN_URLS,
-  AUDIO_EXPORT_FORMATS,
-  normalizeAudioExportFormat,
-  toUint8Array,
-  createModuleWorkerBlobUrl,
-  loadFfmpegInstance,
-  buildFfmpegAudioArgs,
-  transcodeWavWithFfmpeg,
-} from "../.agents/scripts/shadow-claw-daw-encoders.js";
-import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine.js";
-import {
-  createProject,
-  encodeWav,
-} from "../.agents/scripts/shadow-claw-daw.js";
+import { FFMPEG_CDN_URLS } from "../.agents/scripts/shadow-claw-daw-encoders/ffmpeg-cdn-urls.js";
+import { AUDIO_EXPORT_FORMATS } from "../.agents/scripts/shadow-claw-daw-encoders/audio-export-formats.js";
+import { normalizeAudioExportFormat } from "../.agents/scripts/shadow-claw-daw-encoders/normalize-audio-export-format.js";
+import { toUint8Array } from "../.agents/scripts/shadow-claw-daw-encoders/to-uint8-array.js";
+import { createModuleWorkerBlobUrl } from "../.agents/scripts/shadow-claw-daw-encoders/create-module-worker-blob-url.js";
+import { loadFfmpegInstance } from "../.agents/scripts/shadow-claw-daw-encoders/load-ffmpeg-instance.js";
+import { buildFfmpegAudioArgs } from "../.agents/scripts/shadow-claw-daw-encoders/build-ffmpeg-audio-args.js";
+import { transcodeWavWithFfmpeg } from "../.agents/scripts/shadow-claw-daw-encoders/transcode-wav-with-ffmpeg.js";
+import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine/shadow-claw-daw-engine.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
+import { encodeWav } from "../.agents/scripts/shadow-claw-daw/encode-wav.js";
 import { TOOLS } from "../bin/tool-manifest.mjs";
 import {
   FakeAudioContext,
@@ -295,7 +291,7 @@ test("Workbench export modal & scdaw_bounce manifest expose FFmpeg audio export 
   const [wbSrc] = await Promise.all([
     fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-workbench.js",
+        "../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js",
         import.meta.url,
       ),
       "utf8",

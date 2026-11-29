@@ -1,12 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { FakeAudioContext } from "./helpers/fake-audio-context.mjs";
-import {
-  createProject,
-  applyCommand,
-} from "../.agents/scripts/shadow-claw-daw.js";
-import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine.js";
-import { triggerInstrumentVoice } from "../.agents/scripts/shadow-claw-daw-instruments.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
+import { applyCommand } from "../.agents/scripts/shadow-claw-daw/apply-command.js";
+import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine/shadow-claw-daw-engine.js";
+import { triggerInstrumentVoice } from "../.agents/scripts/shadow-claw-daw-instruments/trigger-instrument-voice.js";
 
 function createTestEngine() {
   const fakeCtx = new FakeAudioContext();
@@ -174,7 +172,7 @@ test("DawEngine: getExactPlayheadPpqn interpolates audio clock and compensates o
 test("triggerInstrumentVoice: gate=true release uses cancelAndHoldAtTime and ramps to 0 cleanly", async () => {
   const fs = await import("node:fs/promises");
   const src = await fs.readFile(
-    ".agents/scripts/shadow-claw-daw-instruments.js",
+    ".agents/scripts/shadow-claw-daw-instruments/trigger-synth.js",
     "utf8",
   );
   assert.match(src, /cancelAndHoldAtTime/);

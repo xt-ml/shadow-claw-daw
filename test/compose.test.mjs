@@ -1,16 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  parseChord,
-  parseProgression,
-  parseMotif,
-  compileSong,
-  STYLE_PRESETS,
-} from "../.agents/scripts/shadow-claw-daw-compose.js";
-import {
-  validateProject,
-  applyCommand,
-} from "../.agents/scripts/shadow-claw-daw.js";
+import { parseChord } from "../.agents/scripts/shadow-claw-daw-compose/parse-chord.js";
+import { parseProgression } from "../.agents/scripts/shadow-claw-daw-compose/parse-progression.js";
+import { parseMotif } from "../.agents/scripts/shadow-claw-daw-compose/parse-motif.js";
+import { compileSong } from "../.agents/scripts/shadow-claw-daw-compose/compile-song.js";
+import { STYLE_PRESETS } from "../.agents/scripts/shadow-claw-daw-compose/style-presets.js";
+import { validateProject } from "../.agents/scripts/shadow-claw-daw/validate-project.js";
+import { applyCommand } from "../.agents/scripts/shadow-claw-daw/apply-command.js";
 
 test("WP1.1: parseChord parses chord symbols to root, pitches, and bass", () => {
   const eMajor = parseChord("E");
@@ -170,7 +166,7 @@ test("WP1.3: applyCommand supports compose_song and describe_arrangement", () =>
 
 test("WP1.3: handleToolDispatch dispatches scdaw_compose_song and scdaw_describe_arrangement", async () => {
   const { handleToolDispatch } =
-    await import("../.agents/scripts/shadow-claw-daw-adapter.js");
+    await import("../.agents/scripts/shadow-claw-daw-adapter/handle-tool-dispatch.js");
 
   const spec = {
     title: "Adapter Saints March",

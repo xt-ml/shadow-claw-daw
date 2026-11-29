@@ -1,15 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  encodeMidiFile,
-  decodeMidiFile,
-  midiToProject,
-  writeVarLen,
-  readVarLen,
-  SMF_FORMAT_SINGLE_TRACK,
-  SMF_FORMAT_MULTI_TRACK,
-} from "../.agents/scripts/shadow-claw-daw-midi.js";
-import { createProject, PPQN } from "../.agents/scripts/shadow-claw-daw.js";
+import { encodeMidiFile } from "../.agents/scripts/shadow-claw-daw-midi/encode-midi-file.js";
+import { decodeMidiFile } from "../.agents/scripts/shadow-claw-daw-midi/decode-midi-file.js";
+import { midiToProject } from "../.agents/scripts/shadow-claw-daw-midi/midi-to-project.js";
+import { writeVarLen } from "../.agents/scripts/shadow-claw-daw-midi/write-var-len.js";
+import { readVarLen } from "../.agents/scripts/shadow-claw-daw-midi/read-var-len.js";
+import { SMF_FORMAT_SINGLE_TRACK } from "../.agents/scripts/shadow-claw-daw-midi/smf-format-single-track.js";
+import { SMF_FORMAT_MULTI_TRACK } from "../.agents/scripts/shadow-claw-daw-midi/smf-format-multi-track.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
+import { PPQN } from "../.agents/scripts/shadow-claw-daw/ppqn.js";
 
 test("shadow-claw-daw-midi: writeVarLen and readVarLen encode/decode variable-length quantities", () => {
   const testCases = [

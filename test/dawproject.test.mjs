@@ -3,14 +3,12 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import {
-  parseXml,
-  xmlElement,
-  serializeXmlDocument,
-  encodeDawProject,
-  decodeDawProject,
-} from "../.agents/scripts/shadow-claw-daw-dawproject.js";
-import { createProject } from "../.agents/scripts/shadow-claw-daw.js";
+import { parseXml } from "../.agents/scripts/shadow-claw-daw-dawproject/parse-xml.js";
+import { xmlElement } from "../.agents/scripts/shadow-claw-daw-dawproject/xml-element.js";
+import { serializeXmlDocument } from "../.agents/scripts/shadow-claw-daw-dawproject/serialize-xml-document.js";
+import { encodeDawProject } from "../.agents/scripts/shadow-claw-daw-dawproject/encode-daw-project.js";
+import { decodeDawProject } from "../.agents/scripts/shadow-claw-daw-dawproject/decode-daw-project.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const FIXTURES_DIR = fs.existsSync(join(__dirname, "fixtures"))
@@ -227,7 +225,7 @@ test("shadow-claw-daw-dawproject: supports hybrid audio stems embedding in sampl
 
   // Extract ZIP and verify samples/drums.wav entry
   const { decodeZip } =
-    await import("../.agents/scripts/shadow-claw-daw-zip.js");
+    await import("../.agents/scripts/shadow-claw-daw-zip/decode-zip.js");
   const extracted = await decodeZip(zipBytes);
   const sampleEntry = extracted.find((e) => e.name === "samples/drums.wav");
   assert.ok(

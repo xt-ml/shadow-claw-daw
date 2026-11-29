@@ -1,6 +1,6 @@
 # [ShadowClaw DAW](https://xt-ml.github.io/shadow-claw-daw/)
 
-> In-browser Digital Audio Workstation template powered by ShadowClaw. Features zero-dependency Web Audio API synthesis, General MIDI SoundFont 2 engine, non-destructive & offline audio editing (FFT/STFT spectral restoration, WSOLA time/pitch stretch, label tracks), autonomous song composition, TC39 Signals, 15 mobile-first Web Components, 50 declarative WebMCP tools, and autonomous agent skills.
+> In-browser Digital Audio Workstation template powered by ShadowClaw. Features zero-dependency Web Audio API synthesis, General MIDI SoundFont 2 engine, non-destructive & offline audio editing (FFT/STFT spectral restoration, WSOLA time/pitch stretch, label tracks), autonomous song composition, TC39 Signals, single-export kebab-case `.js` modules typed via JSDoc (`tsc --noEmit`), 15 mobile-first Web Components, 50 declarative WebMCP tools, and autonomous agent skills.
 
 ## Workbench & Interactive Surface
 

@@ -1,32 +1,28 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
-import {
-  WINDOW_FUNCTIONS,
-  SPECTROGRAM_PALETTES,
-  SPECTROGRAM_SCALES,
-  nextPowerOfTwo,
-  createWindow,
-  fft,
-  ifft,
-  freqToNoteName,
-  computePowerSpectrum,
-  captureNoiseProfile,
-  applyNoiseReduction,
-  mapSpectrogramColor,
-  computeSpectrogram,
-  applySpectralEdit,
-  findClippingRegions,
-  findSilenceRegions,
-  findBeatOnsets,
-} from "../.agents/scripts/shadow-claw-daw-spectral-dsp.js";
-import {
-  findNearestSpectrumBin,
-  renderSpectrumSvg,
-} from "../.agents/scripts/components/shadow-claw-daw-spectrum.js";
-import { renderSpectrogramSvg } from "../.agents/scripts/components/shadow-claw-daw-wave-editor.js";
-import { formatRecordingErrorDialog } from "../.agents/scripts/components/shadow-claw-daw-transport.js";
-import { handleToolDispatch } from "../.agents/scripts/shadow-claw-daw-adapter.js";
+import { WINDOW_FUNCTIONS } from "../.agents/scripts/shadow-claw-daw-spectral-dsp/window-functions.js";
+import { SPECTROGRAM_PALETTES } from "../.agents/scripts/shadow-claw-daw-spectral-dsp/spectrogram-palettes.js";
+import { SPECTROGRAM_SCALES } from "../.agents/scripts/shadow-claw-daw-spectral-dsp/spectrogram-scales.js";
+import { nextPowerOfTwo } from "../.agents/scripts/shadow-claw-daw-spectral-dsp/next-power-of-two.js";
+import { createWindow } from "../.agents/scripts/shadow-claw-daw-spectral-dsp/create-window.js";
+import { fft } from "../.agents/scripts/shadow-claw-daw-spectral-dsp/fft.js";
+import { ifft } from "../.agents/scripts/shadow-claw-daw-spectral-dsp/ifft.js";
+import { freqToNoteName } from "../.agents/scripts/shadow-claw-daw-spectral-dsp/freq-to-note-name.js";
+import { computePowerSpectrum } from "../.agents/scripts/shadow-claw-daw-spectral-dsp/compute-power-spectrum.js";
+import { captureNoiseProfile } from "../.agents/scripts/shadow-claw-daw-spectral-dsp/capture-noise-profile.js";
+import { applyNoiseReduction } from "../.agents/scripts/shadow-claw-daw-spectral-dsp/apply-noise-reduction.js";
+import { mapSpectrogramColor } from "../.agents/scripts/shadow-claw-daw-spectral-dsp/map-spectrogram-color.js";
+import { computeSpectrogram } from "../.agents/scripts/shadow-claw-daw-spectral-dsp/compute-spectrogram.js";
+import { applySpectralEdit } from "../.agents/scripts/shadow-claw-daw-spectral-dsp/apply-spectral-edit.js";
+import { findClippingRegions } from "../.agents/scripts/shadow-claw-daw-spectral-dsp/find-clipping-regions.js";
+import { findSilenceRegions } from "../.agents/scripts/shadow-claw-daw-spectral-dsp/find-silence-regions.js";
+import { findBeatOnsets } from "../.agents/scripts/shadow-claw-daw-spectral-dsp/find-beat-onsets.js";
+import { findNearestSpectrumBin } from "../.agents/scripts/components/shadow-claw-daw-spectrum/find-nearest-spectrum-bin.js";
+import { renderSpectrumSvg } from "../.agents/scripts/components/shadow-claw-daw-spectrum/render-spectrum-svg.js";
+import { renderSpectrogramSvg } from "../.agents/scripts/components/shadow-claw-daw-wave-editor/render-spectrogram-svg.js";
+import { formatRecordingErrorDialog } from "../.agents/scripts/components/shadow-claw-daw-transport/format-recording-error-dialog.js";
+import { handleToolDispatch } from "../.agents/scripts/shadow-claw-daw-adapter/handle-tool-dispatch.js";
 
 function makeSine(freq, sampleRate, durationSec, amp = 0.5) {
   const len = Math.round(sampleRate * durationSec);
@@ -80,7 +76,7 @@ test("Phase 4.1: Transport native modal error dialog surfaces recording errors o
 
   const transportSrc = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-transport.js",
+      "../.agents/scripts/components/shadow-claw-daw-transport/shadow-claw-daw-transport.js",
       import.meta.url,
     ),
     "utf8",
@@ -345,7 +341,7 @@ test("Phase 4.6: <shadow-claw-daw-spectrum> & spectrogram SVG rendering + ARIA/m
 
   const spectrumSrc = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-spectrum.js",
+      "../.agents/scripts/components/shadow-claw-daw-spectrum/shadow-claw-daw-spectrum.js",
       import.meta.url,
     ),
     "utf8",

@@ -1,21 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  parseMidiMessage,
-  encodeMidiMessage,
-  transformLiveMidiNote,
-  resolveCapturedMidiNotes,
-  MIN_CAPTURED_NOTE_DURATION,
-} from "../.agents/scripts/shadow-claw-daw-midi.js";
-import {
-  createProject,
-  applyCommand,
-  migrateProject,
-  PPQN,
-  RESERVED_MIDI_CCS,
-  MIDI_CONTROLLER_PRESETS,
-  resolveMidiMappingDefaults,
-} from "../.agents/scripts/shadow-claw-daw.js";
+import { parseMidiMessage } from "../.agents/scripts/shadow-claw-daw-midi/parse-midi-message.js";
+import { encodeMidiMessage } from "../.agents/scripts/shadow-claw-daw-midi/encode-midi-message.js";
+import { transformLiveMidiNote } from "../.agents/scripts/shadow-claw-daw-midi/transform-live-midi-note.js";
+import { resolveCapturedMidiNotes } from "../.agents/scripts/shadow-claw-daw-midi/resolve-captured-midi-notes.js";
+import { MIN_CAPTURED_NOTE_DURATION } from "../.agents/scripts/shadow-claw-daw-midi/min-captured-note-duration.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
+import { applyCommand } from "../.agents/scripts/shadow-claw-daw/apply-command.js";
+import { migrateProject } from "../.agents/scripts/shadow-claw-daw-schema/migrate-project.js";
+import { PPQN } from "../.agents/scripts/shadow-claw-daw/ppqn.js";
+import { RESERVED_MIDI_CCS } from "../.agents/scripts/shadow-claw-daw/reserved-midi-ccs.js";
+import { MIDI_CONTROLLER_PRESETS } from "../.agents/scripts/shadow-claw-daw/midi-controller-presets.js";
+import { resolveMidiMappingDefaults } from "../.agents/scripts/shadow-claw-daw/resolve-midi-mapping-defaults.js";
 
 test("parseMidiMessage: decodes NoteOn, NoteOn vel=0 -> NoteOff, and NoteOff", () => {
   const on = parseMidiMessage(new Uint8Array([0x92, 60, 127]));

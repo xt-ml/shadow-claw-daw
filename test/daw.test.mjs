@@ -1,33 +1,31 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  PPQN,
-  secondsToPulses,
-  pulsesToSeconds,
-  stepToPpqn,
-  ppqnToStep,
-  parsePitch,
-  pitchToName,
-  createProject,
-  validateProject,
-  normalizeNotes,
-  applyCommand,
-  computeEventsInRange,
-  linToDb,
-  dbToLin,
-  peakAndRms,
-  encodeWav,
-  createHistory,
-  automationValueAt,
-  applyNoteFilter,
-  applyChordStrum,
-  applyZeitgeistGroove,
-  applyHumanize,
-  resolveTrackNotes,
-  beatsPerBar,
-  barPulses,
-  stepsPerBar,
-} from "../.agents/scripts/shadow-claw-daw.js";
+import { PPQN } from "../.agents/scripts/shadow-claw-daw/ppqn.js";
+import { secondsToPulses } from "../.agents/scripts/shadow-claw-daw/seconds-to-pulses.js";
+import { pulsesToSeconds } from "../.agents/scripts/shadow-claw-daw/pulses-to-seconds.js";
+import { stepToPpqn } from "../.agents/scripts/shadow-claw-daw/step-to-ppqn.js";
+import { ppqnToStep } from "../.agents/scripts/shadow-claw-daw/ppqn-to-step.js";
+import { parsePitch } from "../.agents/scripts/shadow-claw-daw/parse-pitch.js";
+import { pitchToName } from "../.agents/scripts/shadow-claw-daw/pitch-to-name.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
+import { validateProject } from "../.agents/scripts/shadow-claw-daw/validate-project.js";
+import { normalizeNotes } from "../.agents/scripts/shadow-claw-daw/normalize-notes.js";
+import { applyCommand } from "../.agents/scripts/shadow-claw-daw/apply-command.js";
+import { computeEventsInRange } from "../.agents/scripts/shadow-claw-daw/compute-events-in-range.js";
+import { linToDb } from "../.agents/scripts/shadow-claw-daw/lin-to-db.js";
+import { dbToLin } from "../.agents/scripts/shadow-claw-daw/db-to-lin.js";
+import { peakAndRms } from "../.agents/scripts/shadow-claw-daw/peak-and-rms.js";
+import { encodeWav } from "../.agents/scripts/shadow-claw-daw/encode-wav.js";
+import { createHistory } from "../.agents/scripts/shadow-claw-daw/create-history.js";
+import { automationValueAt } from "../.agents/scripts/shadow-claw-daw/automation-value-at.js";
+import { applyNoteFilter } from "../.agents/scripts/shadow-claw-daw/apply-note-filter.js";
+import { applyChordStrum } from "../.agents/scripts/shadow-claw-daw/apply-chord-strum.js";
+import { applyZeitgeistGroove } from "../.agents/scripts/shadow-claw-daw/apply-zeitgeist-groove.js";
+import { applyHumanize } from "../.agents/scripts/shadow-claw-daw/apply-humanize.js";
+import { resolveTrackNotes } from "../.agents/scripts/shadow-claw-daw/resolve-track-notes.js";
+import { beatsPerBar } from "../.agents/scripts/shadow-claw-daw/beats-per-bar.js";
+import { barPulses } from "../.agents/scripts/shadow-claw-daw/bar-pulses.js";
+import { stepsPerBar } from "../.agents/scripts/shadow-claw-daw/steps-per-bar.js";
 
 test("PPQN: conforms to openDAW constants and conversions", () => {
   assert.equal(PPQN.Quarter, 960);

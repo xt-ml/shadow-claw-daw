@@ -5,8 +5,8 @@ import { createHash } from "node:crypto";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { decompressFromBase64Url } from "../.agents/scripts/shadow-claw-daw-compress.js";
-import { deserializeProject } from "../.agents/scripts/shadow-claw-daw.js";
+import { decompressFromBase64Url } from "../.agents/scripts/shadow-claw-daw-compress/decompress-from-base64-url.js";
+import { deserializeProject } from "../.agents/scripts/shadow-claw-daw/deserialize-project.js";
 
 const SHADOW_CLAW_LOBSTER_HASHES = new Set([
   "33a5914fdb9b42c622ceb4bdfd421d7c8792ce3809a10acc83dd356a975c1f66", // 48.png
@@ -150,7 +150,7 @@ test("Pages: main index.html hosts shadow-claw-daw-workbench directly as the roo
 
   const workbenchPath = resolve(
     ROOT,
-    ".agents/scripts/components/shadow-claw-daw-workbench.js",
+    ".agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js",
   );
   const wbContent = readFileSync(workbenchPath, "utf8");
   assert.match(wbContent, /ShadowClaw DAW/);

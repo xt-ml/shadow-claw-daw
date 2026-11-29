@@ -68,7 +68,7 @@
       {
         "id": "shadow-claw-daw-adapter",
         "name": "shadow-claw-daw-adapter",
-        "src": "./.agents/scripts/shadow-claw-daw-adapter.js",
+        "src": "./.agents/scripts/shadow-claw-daw-adapter/shadow-claw-daw-adapter.js",
         "global": true,
         "autoload": true,
         "hasInit": true

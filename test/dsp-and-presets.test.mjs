@@ -1,59 +1,47 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  createWavefolderCurve,
-  processCrusherBuffer,
-  processStereoTool,
-  generateReverbImpulse,
-  processAutotune,
-  processVocoder,
-  processMaximizer,
-  processTidal,
-  processTransientShaper,
-  processSidechainDucking,
-  TidalComputer,
-} from "../.agents/scripts/shadow-claw-daw-dsp.js";
-import {
-  INSTRUMENT_PRESETS,
-  GENRE_TEMPLATES,
-  generateGenrePattern,
-} from "../.agents/scripts/shadow-claw-daw-presets.js";
-import {
-  triggerSynth,
-  triggerDrums,
-  trigger808,
-  triggerCubed,
-  triggerPluck,
-  triggerTubular,
-  triggerNeon,
-  triggerNoisePad,
-  triggerKorpus,
-  triggerNano,
-  triggerPsg,
-  triggerSoundfont,
-  triggerInstrumentVoice,
-  setCachedSoundfont,
-  getCachedSoundfont,
-  clearSoundfontCache,
-} from "../.agents/scripts/shadow-claw-daw-instruments.js";
-import {
-  DX7_ALGORITHMS,
-  describeDx7Algorithm,
-  renderAlgorithmSvg,
-  parseDx7Sysex,
-  encodeDx7SysexVoice,
-  encodeDx7SysexBank,
-} from "../.agents/scripts/shadow-claw-daw-syx.js";
-import {
-  INSTRUMENT_SCHEMAS,
-  getDefaultParams,
-} from "../.agents/scripts/shadow-claw-daw-schema.js";
+import { createWavefolderCurve } from "../.agents/scripts/shadow-claw-daw-dsp/create-wavefolder-curve.js";
+import { processCrusherBuffer } from "../.agents/scripts/shadow-claw-daw-dsp/process-crusher-buffer.js";
+import { processStereoTool } from "../.agents/scripts/shadow-claw-daw-dsp/process-stereo-tool.js";
+import { generateReverbImpulse } from "../.agents/scripts/shadow-claw-daw-dsp/generate-reverb-impulse.js";
+import { processAutotune } from "../.agents/scripts/shadow-claw-daw-dsp/process-autotune.js";
+import { processVocoder } from "../.agents/scripts/shadow-claw-daw-dsp/process-vocoder.js";
+import { processMaximizer } from "../.agents/scripts/shadow-claw-daw-dsp/process-maximizer.js";
+import { processTidal } from "../.agents/scripts/shadow-claw-daw-dsp/process-tidal.js";
+import { processTransientShaper } from "../.agents/scripts/shadow-claw-daw-dsp/process-transient-shaper.js";
+import { processSidechainDucking } from "../.agents/scripts/shadow-claw-daw-dsp/process-sidechain-ducking.js";
+import { TidalComputer } from "../.agents/scripts/shadow-claw-daw-dsp/tidal-computer.js";
+import { INSTRUMENT_PRESETS } from "../.agents/scripts/shadow-claw-daw-presets/instrument-presets.js";
+import { GENRE_TEMPLATES } from "../.agents/scripts/shadow-claw-daw-presets/genre-templates.js";
+import { generateGenrePattern } from "../.agents/scripts/shadow-claw-daw-presets/generate-genre-pattern.js";
+import { triggerSynth } from "../.agents/scripts/shadow-claw-daw-instruments/trigger-synth.js";
+import { triggerDrums } from "../.agents/scripts/shadow-claw-daw-instruments/trigger-drums.js";
+import { trigger808 } from "../.agents/scripts/shadow-claw-daw-instruments/trigger-808.js";
+import { triggerCubed } from "../.agents/scripts/shadow-claw-daw-instruments/trigger-cubed.js";
+import { triggerPluck } from "../.agents/scripts/shadow-claw-daw-instruments/trigger-pluck.js";
+import { triggerTubular } from "../.agents/scripts/shadow-claw-daw-instruments/trigger-tubular.js";
+import { triggerNeon } from "../.agents/scripts/shadow-claw-daw-instruments/trigger-neon.js";
+import { triggerNoisePad } from "../.agents/scripts/shadow-claw-daw-instruments/trigger-noise-pad.js";
+import { triggerKorpus } from "../.agents/scripts/shadow-claw-daw-instruments/trigger-korpus.js";
+import { triggerNano } from "../.agents/scripts/shadow-claw-daw-instruments/trigger-nano.js";
+import { triggerPsg } from "../.agents/scripts/shadow-claw-daw-instruments/trigger-psg.js";
+import { triggerSoundfont } from "../.agents/scripts/shadow-claw-daw-instruments/trigger-soundfont.js";
+import { triggerInstrumentVoice } from "../.agents/scripts/shadow-claw-daw-instruments/trigger-instrument-voice.js";
+import { setCachedSoundfont } from "../.agents/scripts/shadow-claw-daw-instruments/set-cached-soundfont.js";
+import { getCachedSoundfont } from "../.agents/scripts/shadow-claw-daw-instruments/get-cached-soundfont.js";
+import { clearSoundfontCache } from "../.agents/scripts/shadow-claw-daw-instruments/clear-soundfont-cache.js";
+import { DX7_ALGORITHMS } from "../.agents/scripts/shadow-claw-daw-syx/dx7-algorithms.js";
+import { describeDx7Algorithm } from "../.agents/scripts/shadow-claw-daw-syx/describe-dx7-algorithm.js";
+import { renderAlgorithmSvg } from "../.agents/scripts/shadow-claw-daw-syx/render-algorithm-svg.js";
+import { parseDx7Sysex } from "../.agents/scripts/shadow-claw-daw-syx/parse-dx7-sysex.js";
+import { encodeDx7SysexVoice } from "../.agents/scripts/shadow-claw-daw-syx/encode-dx7-sysex-voice.js";
+import { encodeDx7SysexBank } from "../.agents/scripts/shadow-claw-daw-syx/encode-dx7-sysex-bank.js";
+import { INSTRUMENT_SCHEMAS } from "../.agents/scripts/shadow-claw-daw-schema/instrument-schemas.js";
+import { getDefaultParams } from "../.agents/scripts/shadow-claw-daw-schema/get-default-params.js";
 import { FakeAudioContext } from "./helpers/fake-audio-context.mjs";
-import {
-  computeEventsInRange,
-  createProject,
-  applyCommand,
-} from "../.agents/scripts/shadow-claw-daw.js";
+import { computeEventsInRange } from "../.agents/scripts/shadow-claw-daw/compute-events-in-range.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
+import { applyCommand } from "../.agents/scripts/shadow-claw-daw/apply-command.js";
 
 test("shadow-claw-daw-dsp: createWavefolderCurve produces symmetric saturating transfer curve", () => {
   const curve = createWavefolderCurve(6.0, 1024);

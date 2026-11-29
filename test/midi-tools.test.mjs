@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { TOOLS } from "../bin/tool-manifest.mjs";
-import { handleToolDispatch } from "../.agents/scripts/shadow-claw-daw-adapter.js";
-import { scdaw } from "../.agents/scripts/shadow-claw-daw-engine.js";
+import { handleToolDispatch } from "../.agents/scripts/shadow-claw-daw-adapter/handle-tool-dispatch.js";
+import { scdaw } from "../.agents/scripts/shadow-claw-daw-engine/scdaw.js";
 
 test("shadow-claw.config.json: registers shadow-claw-daw-midi-keyboard and MIDI tools", async () => {
   const raw = await fs.readFile("shadow-claw.config.json", "utf8");

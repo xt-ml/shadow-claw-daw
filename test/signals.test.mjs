@@ -1,12 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  Signal,
-  State,
-  Computed,
-  effect,
-  batch,
-} from "../.agents/scripts/shadow-claw-daw-signals.js";
+import { Signal, State, Computed, effect, batch } from "shadow-claw/signals";
 
 test("Signals: exports Signal polyfill and aliases", () => {
   assert.ok(Signal);

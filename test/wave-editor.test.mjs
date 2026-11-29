@@ -1,29 +1,23 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
-import {
-  DawEngine,
-  formatUserError,
-} from "../.agents/scripts/shadow-claw-daw-engine.js";
-import { formatTelemetryStatus } from "../.agents/scripts/components/shadow-claw-daw-status-bar.js";
-import {
-  computeWaveformEnvelope,
-  clampWaveSelection,
-  snapSelectionToZeroCrossings,
-  applyEnvelopePointDrag,
-  computeWaveViewport,
-  renderWaveformSvg,
-  extractClipDisplayWindow,
-  computeWavePlayheadState,
-} from "../.agents/scripts/components/shadow-claw-daw-wave-editor.js";
-import { PPQN } from "../.agents/scripts/shadow-claw-daw.js";
-import {
-  resolveWorkbenchResponsiveLayout,
-  resolveWorkbenchButtonStates,
-  resolveWorkbenchPanels,
-} from "../.agents/scripts/components/shadow-claw-daw-workbench.js";
-import { handleToolDispatch } from "../.agents/scripts/shadow-claw-daw-adapter.js";
-import { installPageSwipeGuard } from "../.agents/scripts/components/shadow-claw-daw-styles.js";
+import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine/shadow-claw-daw-engine.js";
+import { formatUserError } from "../.agents/scripts/shadow-claw-daw-engine/format-user-error.js";
+import { formatTelemetryStatus } from "../.agents/scripts/components/shadow-claw-daw-status-bar/format-telemetry-status.js";
+import { computeWaveformEnvelope } from "../.agents/scripts/components/shadow-claw-daw-wave-editor/compute-waveform-envelope.js";
+import { clampWaveSelection } from "../.agents/scripts/components/shadow-claw-daw-wave-editor/clamp-wave-selection.js";
+import { snapSelectionToZeroCrossings } from "../.agents/scripts/components/shadow-claw-daw-wave-editor/snap-selection-to-zero-crossings.js";
+import { applyEnvelopePointDrag } from "../.agents/scripts/components/shadow-claw-daw-wave-editor/apply-envelope-point-drag.js";
+import { computeWaveViewport } from "../.agents/scripts/components/shadow-claw-daw-wave-editor/compute-wave-viewport.js";
+import { renderWaveformSvg } from "../.agents/scripts/components/shadow-claw-daw-wave-editor/render-waveform-svg.js";
+import { extractClipDisplayWindow } from "../.agents/scripts/components/shadow-claw-daw-wave-editor/extract-clip-display-window.js";
+import { computeWavePlayheadState } from "../.agents/scripts/components/shadow-claw-daw-wave-editor/compute-wave-playhead-state.js";
+import { PPQN } from "../.agents/scripts/shadow-claw-daw/ppqn.js";
+import { resolveWorkbenchResponsiveLayout } from "../.agents/scripts/components/shadow-claw-daw-workbench/resolve-workbench-responsive-layout.js";
+import { resolveWorkbenchButtonStates } from "../.agents/scripts/components/shadow-claw-daw-workbench/resolve-workbench-button-states.js";
+import { resolveWorkbenchPanels } from "../.agents/scripts/components/shadow-claw-daw-workbench/resolve-workbench-panels.js";
+import { handleToolDispatch } from "../.agents/scripts/shadow-claw-daw-adapter/handle-tool-dispatch.js";
+import { installPageSwipeGuard } from "../.agents/scripts/components/shadow-claw-daw-styles/install-page-swipe-guard.js";
 import { FakeAudioContext } from "./helpers/fake-audio-context.mjs";
 
 function makeSine(freq, sampleRate, durationSec, amp = 0.5) {
@@ -86,21 +80,21 @@ test("Phase 3.1: Systemic error surfacing (formatUserError, reportError, clearEr
   const [transportSrc, statusbarSrc, workbenchSrc] = await Promise.all([
     fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-transport.js",
+        "../.agents/scripts/components/shadow-claw-daw-transport/shadow-claw-daw-transport.js",
         import.meta.url,
       ),
       "utf8",
     ),
     fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-status-bar.js",
+        "../.agents/scripts/components/shadow-claw-daw-status-bar/shadow-claw-daw-status-bar.js",
         import.meta.url,
       ),
       "utf8",
     ),
     fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-workbench.js",
+        "../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js",
         import.meta.url,
       ),
       "utf8",
@@ -247,14 +241,14 @@ test("Phase 3.3: Workbench audio tab, audio-full layout, render_surface, and mob
   const [waveSrc, workbenchSrc] = await Promise.all([
     fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-wave-editor.js",
+        "../.agents/scripts/components/shadow-claw-daw-wave-editor/shadow-claw-daw-wave-editor.js",
         import.meta.url,
       ),
       "utf8",
     ),
     fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-workbench.js",
+        "../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js",
         import.meta.url,
       ),
       "utf8",
@@ -359,21 +353,21 @@ test("Page swipe guard: installPageSwipeGuard ref-counts ancestor data-no-swipe/
   const [wbSrc, waveSrc, timelineSrc] = await Promise.all([
     fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-workbench.js",
+        "../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js",
         import.meta.url,
       ),
       "utf8",
     ),
     fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-wave-editor.js",
+        "../.agents/scripts/components/shadow-claw-daw-wave-editor/shadow-claw-daw-wave-editor.js",
         import.meta.url,
       ),
       "utf8",
     ),
     fs.readFile(
       new URL(
-        "../.agents/scripts/components/shadow-claw-daw-timeline.js",
+        "../.agents/scripts/components/shadow-claw-daw-timeline/shadow-claw-daw-timeline.js",
         import.meta.url,
       ),
       "utf8",
@@ -513,7 +507,7 @@ test("Wave Editor: extractClipDisplayWindow slices trimmed clip offset/duration 
   // Verify shadow-claw-daw-wave-editor.js wires extractClipDisplayWindow, trim refresh, and #wave-playhead RAF loop
   const waveSrc = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-wave-editor.js",
+      "../.agents/scripts/components/shadow-claw-daw-wave-editor/shadow-claw-daw-wave-editor.js",
       import.meta.url,
     ),
     "utf8",

@@ -2,18 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { FakeAudioContext } from "./helpers/fake-audio-context.mjs";
 import { FakeMIDIPort, FakeMIDIAccess } from "./helpers/fake-midi-access.mjs";
-import {
-  createProject,
-  applyCommand,
-} from "../.agents/scripts/shadow-claw-daw.js";
-import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine.js";
-import {
-  createMidiIo,
-  SoftwareMidiInput,
-  QWERTY_LAYOUTS,
-  getQwertyKeyMapForLayout,
-  shouldHandleSoftwareKeyboardEvent,
-} from "../.agents/scripts/shadow-claw-daw-midi-io.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
+import { applyCommand } from "../.agents/scripts/shadow-claw-daw/apply-command.js";
+import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine/shadow-claw-daw-engine.js";
+import { createMidiIo } from "../.agents/scripts/shadow-claw-daw-midi-io/create-midi-io.js";
+import { SoftwareMidiInput } from "../.agents/scripts/shadow-claw-daw-midi-io/software-midi-input.js";
+import { QWERTY_LAYOUTS } from "../.agents/scripts/shadow-claw-daw-midi-io/qwerty-layouts.js";
+import { getQwertyKeyMapForLayout } from "../.agents/scripts/shadow-claw-daw-midi-io/get-qwerty-key-map-for-layout.js";
+import { shouldHandleSoftwareKeyboardEvent } from "../.agents/scripts/shadow-claw-daw-midi-io/should-handle-software-keyboard-event.js";
 
 function createTestSetup() {
   const fakeCtx = new FakeAudioContext();

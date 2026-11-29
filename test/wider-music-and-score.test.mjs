@@ -1,62 +1,46 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  PPQN,
-  MIN_BPM,
-  MAX_BPM,
-  createProject,
-  validateProject,
-  deserializeProject,
-  applyCommand,
-  parseDuration,
-  projectToScoreView,
-  beatsPerBar,
-  barPulses,
-  stepsPerBar,
-  getNormalizedSignatureMap,
-  getBarTimeline,
-  pulseToBarBeat,
-  computeProjectTotalPulses,
-} from "../.agents/scripts/shadow-claw-daw.js";
-import {
-  TRANSPORT_SCHEMA,
-  migrateProject,
-} from "../.agents/scripts/shadow-claw-daw-schema.js";
-import {
-  parseMotif,
-  compileSong,
-  SCALES,
-  CHORD_INTERVALS,
-  STYLE_PRESETS,
-} from "../.agents/scripts/shadow-claw-daw-compose.js";
-import {
-  GM_INSTRUMENTS,
-  resolveGmProgram,
-} from "../.agents/scripts/shadow-claw-daw-soundfont.js";
-import {
-  encodeMidiFile,
-  decodeMidiFile,
-  midiToProject,
-} from "../.agents/scripts/shadow-claw-daw-midi.js";
-import {
-  encodeDawProject,
-  decodeDawProject,
-} from "../.agents/scripts/shadow-claw-daw-dawproject.js";
-import {
-  compressToBase64Url,
-  validateBase64UrlLength,
-} from "../.agents/scripts/shadow-claw-daw-compress.js";
+import { PPQN } from "../.agents/scripts/shadow-claw-daw/ppqn.js";
+import { MIN_BPM } from "../.agents/scripts/shadow-claw-daw-schema/min-bpm.js";
+import { MAX_BPM } from "../.agents/scripts/shadow-claw-daw-schema/max-bpm.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
+import { validateProject } from "../.agents/scripts/shadow-claw-daw/validate-project.js";
+import { deserializeProject } from "../.agents/scripts/shadow-claw-daw/deserialize-project.js";
+import { applyCommand } from "../.agents/scripts/shadow-claw-daw/apply-command.js";
+import { parseDuration } from "../.agents/scripts/shadow-claw-daw/parse-duration.js";
+import { projectToScoreView } from "../.agents/scripts/shadow-claw-daw/project-to-score-view.js";
+import { beatsPerBar } from "../.agents/scripts/shadow-claw-daw/beats-per-bar.js";
+import { barPulses } from "../.agents/scripts/shadow-claw-daw/bar-pulses.js";
+import { stepsPerBar } from "../.agents/scripts/shadow-claw-daw/steps-per-bar.js";
+import { getNormalizedSignatureMap } from "../.agents/scripts/shadow-claw-daw/get-normalized-signature-map.js";
+import { getBarTimeline } from "../.agents/scripts/shadow-claw-daw/get-bar-timeline.js";
+import { pulseToBarBeat } from "../.agents/scripts/shadow-claw-daw/pulse-to-bar-beat.js";
+import { computeProjectTotalPulses } from "../.agents/scripts/shadow-claw-daw/compute-project-total-pulses.js";
+import { TRANSPORT_SCHEMA } from "../.agents/scripts/shadow-claw-daw-schema/transport-schema.js";
+import { migrateProject } from "../.agents/scripts/shadow-claw-daw-schema/migrate-project.js";
+import { parseMotif } from "../.agents/scripts/shadow-claw-daw-compose/parse-motif.js";
+import { compileSong } from "../.agents/scripts/shadow-claw-daw-compose/compile-song.js";
+import { SCALES } from "../.agents/scripts/shadow-claw-daw-compose/scales.js";
+import { CHORD_INTERVALS } from "../.agents/scripts/shadow-claw-daw-compose/chord-intervals.js";
+import { STYLE_PRESETS } from "../.agents/scripts/shadow-claw-daw-compose/style-presets.js";
+import { GM_INSTRUMENTS } from "../.agents/scripts/shadow-claw-daw-soundfont/gm-instruments.js";
+import { resolveGmProgram } from "../.agents/scripts/shadow-claw-daw-soundfont/resolve-gm-program.js";
+import { encodeMidiFile } from "../.agents/scripts/shadow-claw-daw-midi/encode-midi-file.js";
+import { decodeMidiFile } from "../.agents/scripts/shadow-claw-daw-midi/decode-midi-file.js";
+import { midiToProject } from "../.agents/scripts/shadow-claw-daw-midi/midi-to-project.js";
+import { encodeDawProject } from "../.agents/scripts/shadow-claw-daw-dawproject/encode-daw-project.js";
+import { decodeDawProject } from "../.agents/scripts/shadow-claw-daw-dawproject/decode-daw-project.js";
+import { compressToBase64Url } from "../.agents/scripts/shadow-claw-daw-compress/compress-to-base64-url.js";
+import { validateBase64UrlLength } from "../.agents/scripts/shadow-claw-daw-compress/validate-base64-url-length.js";
 import {
   MAX_HASH_URL_LENGTH,
   MAX_QUERY_URL_LENGTH,
   createCompressedUrl,
   validateCompressedUrl,
-} from "../.agents/scripts/shadow-claw-daw-url-param.js";
-import { handleToolDispatch } from "../.agents/scripts/shadow-claw-daw-adapter.js";
-import {
-  computeTimelineTicks,
-  calculateTimelineSeekPpqn,
-} from "../.agents/scripts/components/shadow-claw-daw-timeline.js";
+} from "shadow-claw/utils/url-file-param";
+import { handleToolDispatch } from "../.agents/scripts/shadow-claw-daw-adapter/handle-tool-dispatch.js";
+import { computeTimelineTicks } from "../.agents/scripts/components/shadow-claw-daw-timeline/compute-timeline-ticks.js";
+import { calculateTimelineSeekPpqn } from "../.agents/scripts/components/shadow-claw-daw-timeline/calculate-timeline-seek-ppqn.js";
 
 test("BPM Range (20-300): constants, validateProject, deserializeProject, and set_transport accept slow choral & fast compound tempos", () => {
   assert.equal(MIN_BPM, 20);

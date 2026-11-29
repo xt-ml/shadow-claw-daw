@@ -1,25 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
-import {
-  createProject,
-  encodeWav,
-} from "../.agents/scripts/shadow-claw-daw.js";
-import { scdaw } from "../.agents/scripts/shadow-claw-daw-engine.js";
-import { handleToolDispatch } from "../.agents/scripts/shadow-claw-daw-adapter.js";
-import {
-  encodeDawProject,
-  decodeDawProject,
-} from "../.agents/scripts/shadow-claw-daw-dawproject.js";
-import { extractDroppedAudioFiles } from "../.agents/scripts/components/shadow-claw-daw-timeline.js";
-import {
-  createDspWorkerRunner,
-  enableDspWorker,
-  disableDspWorker,
-  processAudioChannelsAsync,
-  loadWasmDspBackend,
-} from "../.agents/scripts/shadow-claw-daw-audio-dsp-worker.js";
-import { processAudioChannels } from "../.agents/scripts/shadow-claw-daw-audio-dsp.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
+import { encodeWav } from "../.agents/scripts/shadow-claw-daw/encode-wav.js";
+import { scdaw } from "../.agents/scripts/shadow-claw-daw-engine/scdaw.js";
+import { handleToolDispatch } from "../.agents/scripts/shadow-claw-daw-adapter/handle-tool-dispatch.js";
+import { encodeDawProject } from "../.agents/scripts/shadow-claw-daw-dawproject/encode-daw-project.js";
+import { decodeDawProject } from "../.agents/scripts/shadow-claw-daw-dawproject/decode-daw-project.js";
+import { extractDroppedAudioFiles } from "../.agents/scripts/components/shadow-claw-daw-timeline/extract-dropped-audio-files.js";
+import { createDspWorkerRunner } from "../.agents/scripts/shadow-claw-daw-audio-dsp-worker/create-dsp-worker-runner.js";
+import { enableDspWorker } from "../.agents/scripts/shadow-claw-daw-audio-dsp-worker/enable-dsp-worker.js";
+import { disableDspWorker } from "../.agents/scripts/shadow-claw-daw-audio-dsp-worker/disable-dsp-worker.js";
+import { processAudioChannelsAsync } from "../.agents/scripts/shadow-claw-daw-audio-dsp-worker/process-audio-channels-async.js";
+import { loadWasmDspBackend } from "../.agents/scripts/shadow-claw-daw-audio-dsp-worker/load-wasm-dsp-backend.js";
+import { processAudioChannels } from "../.agents/scripts/shadow-claw-daw-audio-dsp/process-audio-channels.js";
 
 function makeSine(freq, sampleRate, durationSec, amp = 0.5) {
   const len = Math.round(sampleRate * durationSec);
@@ -91,7 +85,7 @@ test("Phase 6.1: scdaw_import_audio decodes base64/data-URI WAV in pure JS and s
 
   const timelineSrc = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-timeline.js",
+      "../.agents/scripts/components/shadow-claw-daw-timeline/shadow-claw-daw-timeline.js",
       import.meta.url,
     ),
     "utf8",
@@ -103,7 +97,7 @@ test("Phase 6.1: scdaw_import_audio decodes base64/data-URI WAV in pure JS and s
 
   const waveSrc = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-wave-editor.js",
+      "../.agents/scripts/components/shadow-claw-daw-wave-editor/shadow-claw-daw-wave-editor.js",
       import.meta.url,
     ),
     "utf8",

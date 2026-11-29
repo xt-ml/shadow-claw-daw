@@ -3,12 +3,10 @@ import assert from "node:assert/strict";
 import {
   clampSize,
   computeKeyboardResize,
-  getAriaAttributes,
-} from "../.agents/scripts/components/shadow-claw-daw-resize-handle.js";
-import {
-  resolveWorkbenchResponsiveLayout,
-  resolveWorkbenchButtonStates,
-} from "../.agents/scripts/components/shadow-claw-daw-workbench.js";
+  getResizeHandleAriaAttributes as getAriaAttributes,
+} from "shadow-claw/components/shadow-claw-resize-handle";
+import { resolveWorkbenchResponsiveLayout } from "../.agents/scripts/components/shadow-claw-daw-workbench/resolve-workbench-responsive-layout.js";
+import { resolveWorkbenchButtonStates } from "../.agents/scripts/components/shadow-claw-daw-workbench/resolve-workbench-button-states.js";
 
 test("shadow-claw-daw-resize-handle: clampSize clamps values within min and max boundaries", () => {
   assert.equal(clampSize(250, 150, 400), 250);
@@ -385,7 +383,7 @@ test("shadow-claw-daw-workbench: mixer-handle specifies invert attribute so drag
   const fs = await import("node:fs/promises");
   const workbenchContent = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-workbench.js",
+      "../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js",
       import.meta.url,
     ),
     "utf-8",
@@ -406,7 +404,7 @@ test("shadow-claw-daw-workbench: avoids LaunchParams.prototype.files getter Ille
   const fs = await import("node:fs/promises");
   const workbenchContent = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-workbench.js",
+      "../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js",
       import.meta.url,
     ),
     "utf-8",
@@ -441,7 +439,7 @@ test("shadow-claw-daw-workbench: avoids LaunchParams.prototype.files getter Ille
 
 test("shadow-claw-daw-workbench: ShadowClawDawWorkbench lifecycle, initial Studio state, Toggle Mixer/Browser, and Full views hide inactive panels and resize handles", async () => {
   const { ShadowClawDawWorkbench } =
-    await import("../.agents/scripts/components/shadow-claw-daw-workbench.js");
+    await import("../.agents/scripts/components/shadow-claw-daw-workbench/shadow-claw-daw-workbench.js");
 
   // Simulate Chromium's Web IDL LaunchParams.prototype.files getter that throws Illegal invocation on prototype access
   const prevWindow = globalThis.window;

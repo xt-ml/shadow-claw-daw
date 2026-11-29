@@ -1,21 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
-import {
-  createProject,
-  applyCommand,
-  evaluateClipGainEnvelope,
-} from "../.agents/scripts/shadow-claw-daw.js";
-import {
-  DawEngine,
-  scheduleClipGainAutomation,
-} from "../.agents/scripts/shadow-claw-daw-engine.js";
-import {
-  calculateClipFadeHandleDrag,
-  renderClipFadeOverlaySvg,
-  setupClipInteraction,
-} from "../.agents/scripts/components/shadow-claw-daw-timeline.js";
-import { handleToolDispatch } from "../.agents/scripts/shadow-claw-daw-adapter.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
+import { applyCommand } from "../.agents/scripts/shadow-claw-daw/apply-command.js";
+import { evaluateClipGainEnvelope } from "../.agents/scripts/shadow-claw-daw/evaluate-clip-gain-envelope.js";
+import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine/shadow-claw-daw-engine.js";
+import { scheduleClipGainAutomation } from "../.agents/scripts/shadow-claw-daw-engine/schedule-clip-gain-automation.js";
+import { calculateClipFadeHandleDrag } from "../.agents/scripts/components/shadow-claw-daw-timeline/calculate-clip-fade-handle-drag.js";
+import { renderClipFadeOverlaySvg } from "../.agents/scripts/components/shadow-claw-daw-timeline/render-clip-fade-overlay-svg.js";
+import { setupClipInteraction } from "../.agents/scripts/components/shadow-claw-daw-timeline/setup-clip-interaction.js";
+import { handleToolDispatch } from "../.agents/scripts/shadow-claw-daw-adapter/handle-tool-dispatch.js";
 import {
   FakeAudioContext,
   FakeOfflineAudioContext,
@@ -500,7 +494,7 @@ test("Phase 1.4: Timeline fade drag helper, SVG overlay, keyboard split/duplicat
 
   const timelineSrc = await fs.readFile(
     new URL(
-      "../.agents/scripts/components/shadow-claw-daw-timeline.js",
+      "../.agents/scripts/components/shadow-claw-daw-timeline/shadow-claw-daw-timeline.js",
       import.meta.url,
     ),
     "utf8",

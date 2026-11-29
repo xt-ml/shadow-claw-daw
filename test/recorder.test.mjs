@@ -1,17 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { FakeAudioContext } from "./helpers/fake-audio-context.mjs";
-import {
-  createProject,
-  applyCommand,
-  encodeWav,
-} from "../.agents/scripts/shadow-claw-daw.js";
-import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine.js";
-import {
-  AudioRecorder,
-  computeWaveformPeaks,
-} from "../.agents/scripts/shadow-claw-daw-recorder.js";
-import { computeClipOverlapLayout } from "../.agents/scripts/components/shadow-claw-daw-timeline.js";
+import { createProject } from "../.agents/scripts/shadow-claw-daw/create-project.js";
+import { applyCommand } from "../.agents/scripts/shadow-claw-daw/apply-command.js";
+import { encodeWav } from "../.agents/scripts/shadow-claw-daw/encode-wav.js";
+import { DawEngine } from "../.agents/scripts/shadow-claw-daw-engine/shadow-claw-daw-engine.js";
+import { AudioRecorder } from "../.agents/scripts/shadow-claw-daw-recorder/shadow-claw-daw-recorder.js";
+import { computeWaveformPeaks } from "../.agents/scripts/shadow-claw-daw-recorder/compute-waveform-peaks.js";
+import { computeClipOverlapLayout } from "../.agents/scripts/components/shadow-claw-daw-timeline/compute-clip-overlap-layout.js";
 
 test("AudioRecorder: tracks recording lifecycle, gathers PCM, and encodes WAV", async () => {
   const fakeCtx = new FakeAudioContext();
