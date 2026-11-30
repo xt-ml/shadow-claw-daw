@@ -1,0 +1,122 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { renderDeviceControls } from "./render-device-controls.js";
+
+test("renderDeviceControls covers every instrument, audio FX, MIDI FX, and default branch with & without params", () => {
+  const allTypes = [
+    "808",
+    "cubed",
+    "pluck",
+    "tubular",
+    "neon",
+    "noise-pad",
+    "korpus",
+    "nano",
+    "psg",
+    "soundfont",
+    "synth",
+    "vaporisateur",
+    "drums",
+    "autotune",
+    "vocoder",
+    "maximizer",
+    "tidal",
+    "transient",
+    "sidechain",
+    "fold",
+    "crusher",
+    "delay",
+    "reverb",
+    "stereo",
+    "stereoTool",
+    "zeitgeist",
+    "notefilter",
+    "chord",
+    "humanize",
+    "arpeggio",
+    "pitch",
+    "velocity",
+    "unknown_custom_fx",
+  ];
+
+  const populatedParams = {
+    decay: 2,
+    glide: 60,
+    drive: 0.5,
+    tone: 0.6,
+    cutoff: 1500,
+    resonance: 5,
+    envMod: 1000,
+    accent: 0.7,
+    width: 1.2,
+    algorithm: 4,
+    feedback: 3,
+    brightness: 1.5,
+    dcw: 0.4,
+    dca: 0.9,
+    detune: 5,
+    attack: 0.2,
+    sustain: 0.5,
+    release: 0.8,
+    texture: 0.4,
+    intensity: 1.1,
+    coupling: 0.6,
+    damping: 0.4,
+    air: 0.3,
+    rootKey: 48,
+    duty: 0.25,
+    noisePeriod: 8,
+    tune: -2,
+    arpSteps: 3,
+    programNumber: 12,
+    bank: 1,
+    filterEnvAmount: 500,
+    retune: 0.5,
+    amount: 0.7,
+    shift: 2,
+    bands: 12,
+    carrierGain: 1.2,
+    threshold: -8,
+    ceiling: -0.5,
+    rate: 6,
+    depth: 0.5,
+    channelOffset: 45,
+    thresholdDb: -12,
+    depthDb: 12,
+    driveDb: 9,
+    mix: 0.5,
+    bits: 10,
+    downsample: 4,
+    timeStepsL: 2,
+    timeStepsR: 5,
+    wet: 0.4,
+    pan: 0.2,
+    minPitch: 24,
+    maxPitch: 96,
+    strumTicks: 20,
+    timingTicks: 30,
+    velocity: 20,
+    rateSteps: 2,
+    gate: 0.6,
+    semitones: 7,
+  };
+
+  for (const type of allTypes) {
+    const htmlDefault = renderDeviceControls({
+      role: "instrument",
+      type,
+      name: type.toUpperCase(),
+    });
+    assert.equal(typeof htmlDefault, "string");
+    assert.ok(htmlDefault.length > 0);
+
+    const htmlPopulated = renderDeviceControls({
+      role: "instrument",
+      type,
+      name: type.toUpperCase(),
+      params: populatedParams,
+    });
+    assert.equal(typeof htmlPopulated, "string");
+    assert.ok(htmlPopulated.length > 0);
+  }
+});

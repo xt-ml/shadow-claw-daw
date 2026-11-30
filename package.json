@@ -12,12 +12,12 @@
     "url": "https://github.com/xt-ml/shadow-claw-daw/issues"
   },
   "scripts": {
-    "build": "npm run -s tsc && npx shadow-claw build --prod",
+    "build": "npm run -s tsc && npx shadow-claw build --prod && node bin/prune-dist-tests.mjs",
     "format": "npx prettier -w .",
     "start": "npx shadow-claw dev --open -y",
     "dev": "npx shadow-claw dev --open -y",
-    "test": "npm run -s tsc && node --import ./test/setup.mjs --test test/*.test.mjs",
-    "test:coverage": "mkdir -p coverage && node --import ./test/setup.mjs --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info test/*.test.mjs",
+    "test": "npm run -s tsc && node --import ./test/setup.mjs --test --test-concurrency=2 '.agents/scripts/**/*.test.mjs' 'bin/*.test.mjs' 'pages/**/*.test.mjs'",
+    "test:coverage": "mkdir -p coverage && node --import ./test/setup.mjs --test --test-concurrency=2 --experimental-test-coverage --test-coverage-exclude='.agents/**/*.test.mjs' --test-coverage-exclude='**/*.test.mjs' --test-coverage-exclude='test/**' --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info '.agents/scripts/**/*.test.mjs' 'bin/*.test.mjs' 'pages/**/*.test.mjs'",
     "tsc": "tsc --noEmit",
     "check": "npm run -s tsc && npm run check:compat && npm run check:tools",
     "check:types": "npm run -s tsc",

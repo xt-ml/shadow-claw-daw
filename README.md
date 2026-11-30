@@ -1,10 +1,12 @@
-# [ShadowClaw DAW](https://xt-ml.github.io/shadow-claw-daw/main/)
+# [ShadowClaw DAW](https://xt-ml.github.io/shadow-claw-daw/)
 
 [![ShadowClaw](https://img.shields.io/badge/Github-xt--ml%2Fshadow--claw-red.svg)](https://github.com/xt-ml/shadow-claw)
 [![ShadowClaw DAW](https://img.shields.io/badge/Github-xt--ml%2Fshadow--claw--daw-green.svg)](https://github.com/xt-ml/shadow-claw-daw)
 [![Ask DeepWiki](https://img.shields.io/badge/DeepWiki-xt--ml%2Fshadow--claw--daw-blue.svg)](https://deepwiki.com/xt-ml/shadow-claw-daw)
 
-An in-browser digital audio workstation (DAW) template powered by **[ShadowClaw](https://github.com/xt-ml/shadow-claw)**, featuring a Vanilla JS Web Audio API engine, TC39-shaped reactive Signals, Web Components, and autonomous agent skills.
+**[ShadowClaw DAW](https://xt-ml.github.io/shadow-claw-daw/)** is an in-browser digital audio workstation (DAW) template powered by **[ShadowClaw](https://github.com/xt-ml/shadow-claw)**, featuring a Vanilla JS Web Audio API engine, TC39-shaped reactive Signals, Web Components, and autonomous agent skills.
+
+[![ShadowClaw DAW Screenshot](pages/resources/assets/screenshots/scdaw-workbench-1920x993.png)](https://xt-ml.github.io/shadow-claw-daw/#file=1Zhdj-I2FIb_Cjq96I1nJt-E3E1nVWmljip1K_ViNVqZ5AAWjh3ZDgwa8d8rA4Uh0dpj1L3YOwJ5OZ85fk7eYINKMymgSggI2iJU8PeWiTVHMjl_-IMZw3HyxVAFBOZdC1UcRQQ0WwpqeoVQfc1I9kKAo1ia1W9UaajihIDeMrGEKiLQolFSSGvhDVDQOccGqgXlGglsJO_tL9F9uSfQUm1Q2fsu3-f2e9awZ9p1TCw1VF9fCBhF67X9_AasgQqMWn8zR6-_tchls4NzWM__Xa-ZsPfqnTAreG97RqCjAqq76D4m0PYGzw5qyeX5QmEtVfOo2vM31rPPouuNdbrBDavxcwOV6DknUK-oEMihAtkKBuQSvVE9nuL6szc-eUwGedtbfxVttZVt6QYX0voERjEqlhyBQN0buVjYWth6KdRSUFHjodzUGFqvbeBRTKDBmu7sha1arw1l4pB3q-JINZ5-65RcKtpCFe0JCGnwmP5OamYOjRQRaHpFjxdlkRHomKlXUBURgQ1yWTNzMFTme_JeOCtulsaz5PvaqVublOXN2rTMvq-dubVZGd2szafXuYqnSflhp6eFI-DcrS0LR8Ae7axwBJx5Chzlju7wiePc0R6JR5xkjnT5xGmWOQrl6-o8dQTtqXJcpLc_E9bNm-scl8ntTWKf5JsLnUTx7V2SxHHiqJWn0kkaOYL2jaAscgTtFbsGpyfdSe6anD5x4RqdvnRPXbPTJy4HwzOoVmk0dQTteSjT2DU-feLENT99h03qGqA-ceYaoJ7jJs1dA9QnLgYDNOiwsifszQ2azlwD1CPOItcA9TRoFrsGqE-cuAaop7mz1DVAfeIsdoHFuLtfCNC-YfKJs-7E5LQ3sj3J3_YENIrm9BMT2qi-RWEsf8teNAspDBBYvF4YfvF6RniFmxgImF1nAV7hBtUczqgaWzhtaNsdVwx71Sn8hJzunjVUJYEtmgO1WjdryaWCCn4poyZr7N-cwPovyY__vuz5Yb-xOP67dejFJme0V8yp1pet4rGuZdtRwQ5ROZaLaX7aLn7y5UIz8X6xKAd7RXy1VyTv9or0aq8orvaKNHSvsIxx7susvO7LqWc7uBLnuVs8RPxrceoWjzg9xO0hpwdZHsJ2WMKGwByUsTH0BtkeQm-YegiuQUkbwWeQ7TFAhmRtBJBhtocQGBT3COTCbI9gLOj5GsJYkO0RUIXZHkJRUNbGYBPk-RBsgmyP4CTI9ggwgrI2hgSP7R8OCcn_AAlxfkUJi4wmRfwxSrAvIrHt5DPtjmdWzw_H2uVVqb3l_LJ0fNvwPerhdqxtek5JadFQexAbZvhH3tFSZZi2Cfyyoo3cPnG6BQI7pDa4JEoKILBEYS3C04rxRqH41WLNFueaWTaBlTGdrh4eXs1dy--XzKz6-T2TD_rwj3c1p9u7hm4fbI5ke6rXk0JqsJlsmVlNLrYnnx7_gf3-Xw)
 
 ## Overview
 
@@ -45,6 +47,8 @@ npm run skills:index      # Regenerate .well-known/agent-skills/index.json
 npx shadow-claw dev       # Start local development preview server
 npm run build             # Run tsc and production build to dist/public
 ```
+
+Unit and integration tests are colocated beside their target modules as `*.test.mjs` files under `.agents/scripts/`, `bin/`, and `pages/`. Shared test setup, fixtures, and helpers live under `test/`. Test concurrency is limited to `2` in `npm test` and `npm run test:coverage` to reduce contention with timing-sensitive performance checks.
 
 ## License
 

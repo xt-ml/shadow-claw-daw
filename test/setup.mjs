@@ -17,9 +17,16 @@ const intentionalErrorPrefixes = [
 
 const unexpectedErrors = [];
 const originalConsoleError = console.error;
+const originalConsoleWarn = console.warn;
 
-console.error = (...args) => {
-  const message = args
+/**
+ * Formats console arguments into a single string for prefix matching.
+ *
+ * @param {unknown[]} args
+ * @returns {string}
+ */
+function formatArgs(args) {
+  return args
     .map((value) => {
       if (value instanceof Error) return `${value.name}: ${value.message}`;
       if (typeof value === "string") return value;
@@ -30,14 +37,27 @@ console.error = (...args) => {
       }
     })
     .join(" ");
+}
+
+console.error = (...args) => {
+  const message = formatArgs(args);
 
   if (!intentionalErrorPrefixes.some((prefix) => message.includes(prefix))) {
     unexpectedErrors.push(message);
   }
 };
 
+console.warn = (...args) => {
+  const message = formatArgs(args);
+
+  if (!intentionalErrorPrefixes.some((prefix) => message.includes(prefix))) {
+    originalConsoleWarn(...args);
+  }
+};
+
 after(() => {
   console.error = originalConsoleError;
+  console.warn = originalConsoleWarn;
   if (unexpectedErrors.length > 0) {
     throw new Error(
       `Unexpected console.error output:\n${unexpectedErrors
