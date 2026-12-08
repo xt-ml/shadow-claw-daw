@@ -167,9 +167,25 @@ import { writeConversationFile } from "../shadow-claw-daw-fs/write-conversation-
  */
 
 /**
+ * @typedef {object} SharedAudioBus
+ * @property {string} [name]
+ * @property {() => AudioNode | null} getInputNode
+ * @property {() => AudioNode | null} getOutputNode
+ */
+
+/**
+ * @typedef {object} SharedAudioHost
+ * @property {(options?: { create?: boolean }) => AudioContext | null} getContext
+ * @property {(name: string) => SharedAudioBus} getBus
+ * @property {(options?: { create?: boolean }) => Promise<void> | void} resume
+ * @property {(listener: (state: string) => void) => (() => void)} subscribe
+ */
+
+/**
  * @typedef {object} DawEngineOptions
  * @property {EngineProject} [project]
  * @property {AudioContext | null} [audioContext]
+ * @property {SharedAudioHost | null} [audioHost]
  * @property {typeof AudioContext | null} [AudioContextClass]
  * @property {typeof OfflineAudioContext | null} [offlineAudioContextClass]
  */
@@ -357,6 +373,8 @@ export class DawEngine extends EventTarget {
 
     /** @type {AudioContext | null} */
     this.ctx = null;
+    /** @type {SharedAudioHost | null} */
+    this.audioHost = this.options.audioHost || null;
     /** @type {AudioEngineGraph | null} */
     this.graph = null;
     /** @type {Worker | null} */
@@ -499,6 +517,16 @@ export class DawEngine extends EventTarget {
   }
 
   /**
+   * Returns an optional live input from a shared ShadowClaw audio bus.
+   *
+   * @param {string} [name="vm"] - Shared audio bus name
+   * @returns {AudioNode | null} Routable bus output, or null without a shared host
+   */
+  getAudioInputNode(name = "vm") {
+    return this.audioHost?.getBus(name).getOutputNode() || null;
+  }
+
+  /**
    * Ensures an AudioContext is initialized, resumed, and wired to the audio graph.
    *
    * @returns {Promise<AudioContext | null>} Active AudioContext or null if unsupported
@@ -512,7 +540,11 @@ export class DawEngine extends EventTarget {
       typeof this.ctx.resume === "function" &&
       this.ctx.state === "suspended"
     ) {
-      await this.ctx.resume();
+      if (this.audioHost) {
+        await this.audioHost.resume({ create: true });
+      } else {
+        await this.ctx.resume();
+      }
     }
     this._updateGraph();
     return this.ctx;
@@ -524,6 +556,12 @@ export class DawEngine extends EventTarget {
    * @returns {void}
    */
   _initAudioContext() {
+    if (this.audioHost) {
+      this.ctx = this.audioHost.getContext({ create: true });
+      this.audioHost.subscribe(() => this._updateAudioState());
+      this._updateAudioState();
+      return;
+    }
     if (this.options.audioContext) {
       this.ctx = this.options.audioContext;
       this._updateAudioState();
@@ -628,7 +666,9 @@ export class DawEngine extends EventTarget {
 
       masterGain.connect(masterCompressor);
       masterCompressor.connect(masterAnalyser);
-      masterAnalyser.connect(this.ctx.destination);
+      const destination =
+        this.audioHost?.getBus("daw").getInputNode() || this.ctx.destination;
+      masterAnalyser.connect(destination);
 
       this.graph = {
         masterGain,
@@ -862,6 +902,11 @@ export class DawEngine extends EventTarget {
    * @returns {Promise<string>} Audio state ("running", "locked", or "unsupported")
    */
   async unlockAudio() {
+    if (this.audioHost) {
+      await this.audioHost.resume({ create: true });
+      this._updateAudioState();
+      return this.state.get().audio;
+    }
     if (this.ctx && typeof this.ctx.resume === "function") {
       await this.ctx.resume();
       this._updateAudioState();
@@ -898,7 +943,7 @@ export class DawEngine extends EventTarget {
   async play() {
     if (this.ctx && this.ctx.state === "suspended") {
       try {
-        await this.ctx.resume();
+        await this.unlockAudio();
       } catch (_) {}
     }
     this._updateAudioState();
@@ -4368,14 +4413,25 @@ export class DawEngine extends EventTarget {
    * Starts MIDI or audio recording on the target, armed, selected, or newly created track.
    *
    * @param {string | null} [trackId=null] - Optional target track ID
-   * @param {{ stream?: MediaStream | null, mode?: string, startBeat?: number | null }} [options={}] - Recording options
+   * @param {{ stream?: MediaStream | null, mode?: string, startBeat?: number | null, input?: "microphone" | "vm" }} [options={}] - Recording options
    * @returns {Promise<Record<string, any>>} Recording start metadata
    */
   async startRecording(
     trackId = null,
-    { stream = null, mode = "auto", startBeat = null } = {},
+    {
+      stream = null,
+      mode = "auto",
+      startBeat = null,
+      input = "microphone",
+    } = {},
   ) {
     if (this._recording) throw new Error("Already recording");
+    const audioInputNode = input === "vm" ? this.getAudioInputNode("vm") : null;
+    if (input === "vm" && !audioInputNode) {
+      throw new Error(
+        "WebVM audio input is unavailable. Start a WebVM with sound enabled or select Microphone.",
+      );
+    }
     const p = this.project.get();
     /** @type {EngineTrack | undefined | null} */
     let targetTrack = null;
@@ -4504,7 +4560,10 @@ export class DawEngine extends EventTarget {
       this._scheduledUntilUnwrapped = null;
     }
 
-    this._recorder = new AudioRecorder({ audioContext: this.ctx });
+    this._recorder = new AudioRecorder({
+      audioContext: this.ctx,
+      audioInputNode,
+    });
     await this._recorder.start(stream);
     this._recording = true;
     this._recordingKind = "audio";

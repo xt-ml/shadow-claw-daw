@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { AudioRecorder } from "./shadow-claw-daw-recorder.js";
 import { withGlobals } from "../../../test/helpers/engine-test-helpers.mjs";
 import { FakeScriptProcessorAudioContext } from "../../../test/helpers/engine-test-helpers.mjs";
+import { FakeAudioContext } from "../../../test/helpers/fake-audio-context.mjs";
 
 test("recorder: AudioRecorder full lifecycle, getUserMedia, ScriptProcessor, error and idle paths", async () => {
   const recIdle = new AudioRecorder();
@@ -78,6 +79,46 @@ test("recorder: AudioRecorder full lifecycle, getUserMedia, ScriptProcessor, err
       assert.ok(res.buffer.byteLength > 44);
       assert.ok(res.blob instanceof Blob);
       assert.equal(res.sampleRate, 16000);
+    },
+  );
+});
+
+test("recorder: captures an injected AudioNode without requesting microphone access", async () => {
+  const ctx = new FakeScriptProcessorAudioContext();
+  const input = new FakeAudioContext().createGain();
+  let disconnected = false;
+  input.disconnect = () => {
+    disconnected = true;
+  };
+  let requestedMedia = false;
+  const rec = new AudioRecorder({
+    audioContext: ctx,
+    audioInputNode: input,
+    sampleRate: 16000,
+  });
+
+  await withGlobals(
+    {
+      navigator: {
+        mediaDevices: {
+          getUserMedia: async () => {
+            requestedMedia = true;
+            throw new Error("unexpected microphone request");
+          },
+        },
+      },
+    },
+    async () => {
+      await rec.start();
+      ctx.processors[0].onaudioprocess({
+        inputBuffer: {
+          getChannelData: () => new Float32Array([0.5, -0.5]),
+        },
+      });
+      const result = await rec.stop();
+      assert.equal(requestedMedia, false);
+      assert.deepEqual(Array.from(result.pcm), [0.5, -0.5]);
+      assert.equal(disconnected, false);
     },
   );
 });

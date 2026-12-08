@@ -3,6 +3,7 @@ import { encodeWav } from "../shadow-claw-daw/encode-wav.js";
 /**
  * @typedef {object} AudioRecorderOptions
  * @property {AudioContext | null} [audioContext]
+ * @property {AudioNode | null} [audioInputNode]
  * @property {number} [sampleRate]
  */
 
@@ -25,17 +26,27 @@ export class AudioRecorder {
    *
    * @param {AudioRecorderOptions} [options]
    */
-  constructor({ audioContext = null, sampleRate = 44100 } = {}) {
+  constructor({
+    audioContext = null,
+    audioInputNode = null,
+    sampleRate = 44100,
+  } = {}) {
     /** @type {AudioContext | null} */
     this._ctx = audioContext;
+    /** @type {AudioNode | null} */
+    this._audioInputNode = audioInputNode;
     /** @type {number} */
     this._sampleRate = sampleRate;
     /** @type {boolean} */
     this._recording = false;
     /** @type {MediaStream | null} */
     this._stream = null;
-    /** @type {MediaStreamAudioSourceNode | null} */
+    /** @type {AudioNode | MediaStreamAudioSourceNode | null} */
     this._sourceNode = null;
+    /** @type {boolean} */
+    this._ownsStream = false;
+    /** @type {boolean} */
+    this._ownsSourceNode = false;
     /** @type {ScriptProcessorNode | null} */
     this._processorNode = null;
     /** @type {Float32Array[]} */
@@ -63,7 +74,7 @@ export class AudioRecorder {
       throw new Error("AudioRecorder is already recording");
     }
 
-    if (!stream) {
+    if (!this._audioInputNode && !stream) {
       if (
         typeof navigator !== "undefined" &&
         navigator.mediaDevices &&
@@ -82,6 +93,7 @@ export class AudioRecorder {
     }
 
     this._stream = stream;
+    this._ownsStream = !this._audioInputNode && Boolean(stream);
     this._chunks = [];
     this._totalSamples = 0;
 
@@ -98,11 +110,22 @@ export class AudioRecorder {
       : this._sampleRate;
     this._sampleRate = currentSampleRate;
 
-    if (this._ctx && typeof this._ctx.createMediaStreamSource === "function") {
-      this._sourceNode = this._ctx.createMediaStreamSource(this._stream);
+    if (this._ctx) {
+      this._sourceNode = this._audioInputNode;
+      if (
+        !this._sourceNode &&
+        this._stream &&
+        typeof this._ctx.createMediaStreamSource === "function"
+      ) {
+        this._sourceNode = this._ctx.createMediaStreamSource(this._stream);
+        this._ownsSourceNode = true;
+      }
 
       // ScriptProcessor / AudioWorklet for PCM accumulation
-      if (typeof this._ctx.createScriptProcessor === "function") {
+      if (
+        this._sourceNode &&
+        typeof this._ctx.createScriptProcessor === "function"
+      ) {
         this._processorNode = this._ctx.createScriptProcessor(4096, 1, 1);
         this._processorNode.onaudioprocess = (e) => {
           if (!this._recording) return;
@@ -163,20 +186,29 @@ export class AudioRecorder {
       this._processorNode = null;
     }
     if (this._sourceNode) {
-      if (typeof this._sourceNode.disconnect === "function") {
+      if (
+        this._ownsSourceNode &&
+        typeof this._sourceNode.disconnect === "function"
+      ) {
         this._sourceNode.disconnect();
       }
+      this._ownsSourceNode = false;
       this._sourceNode = null;
     }
 
     // Stop all media tracks
-    if (this._stream && typeof this._stream.getAudioTracks === "function") {
+    if (
+      this._ownsStream &&
+      this._stream &&
+      typeof this._stream.getAudioTracks === "function"
+    ) {
       for (const track of this._stream.getAudioTracks()) {
         if (typeof track.stop === "function") {
           track.stop();
         }
       }
     }
+    this._ownsStream = false;
     this._stream = null;
 
     // Merge accumulated PCM chunks

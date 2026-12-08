@@ -758,6 +758,10 @@ export class ShadowClawDawTransport extends BaseElement {
           <button id="rec-btn" type="button" class="scdaw-transport__btn scdaw-transport__btn--rec btn ${s.recording ? "btn-danger" : ""}" aria-label="${s.recording ? "Stop recording" : "Record audio"}" aria-pressed="${Boolean(s.recording)}">
             ${s.recording ? "⏹ Stop REC" : "● REC"}
           </button>
+          <select id="record-input" class="scdaw-transport__select" aria-label="Audio recording input" title="Recording input">
+            <option value="microphone">🎙 Mic</option>
+            <option value="vm">🖥 WebVM (if running)</option>
+          </select>
           <button id="metro-btn" type="button" class="scdaw-transport__btn scdaw-transport__btn--metro btn ${p.metronome?.enabled ? "btn-primary" : ""}" aria-label="Toggle Metronome" aria-pressed="${Boolean(p.metronome?.enabled)}" title="Metronome click track">
             🔔 Metro
           </button>
@@ -1598,6 +1602,12 @@ export class ShadowClawDawTransport extends BaseElement {
               /** @type {any} */ (pendingTargetTrack.id),
               {
                 mode: "new_track",
+                input:
+                  /** @type {HTMLSelectElement | null} */ (
+                    this.shadowRoot?.querySelector("#record-input")
+                  )?.value === "vm"
+                    ? "vm"
+                    : "microphone",
               },
             );
           } catch (err) {
@@ -1620,6 +1630,12 @@ export class ShadowClawDawTransport extends BaseElement {
               /** @type {any} */ (pendingTargetTrack.id),
               {
                 mode: "append",
+                input:
+                  /** @type {HTMLSelectElement | null} */ (
+                    this.shadowRoot?.querySelector("#record-input")
+                  )?.value === "vm"
+                    ? "vm"
+                    : "microphone",
               },
             );
           } catch (err) {
@@ -1642,6 +1658,12 @@ export class ShadowClawDawTransport extends BaseElement {
               /** @type {any} */ (pendingTargetTrack.id),
               {
                 mode: "overdub",
+                input:
+                  /** @type {HTMLSelectElement | null} */ (
+                    this.shadowRoot?.querySelector("#record-input")
+                  )?.value === "vm"
+                    ? "vm"
+                    : "microphone",
               },
             );
           } catch (err) {
@@ -1726,7 +1748,14 @@ export class ShadowClawDawTransport extends BaseElement {
           openRecordDialog(targetTrack, currentBeat);
         } else {
           try {
-            await scdaw.startRecording(/** @type {any} */ (targetTrack?.id));
+            await scdaw.startRecording(/** @type {any} */ (targetTrack?.id), {
+              input:
+                /** @type {HTMLSelectElement | null} */ (
+                  this.shadowRoot?.getElementById("record-input")
+                )?.value === "vm"
+                  ? "vm"
+                  : "microphone",
+            });
           } catch (err) {
             console.error("Recording error:", err);
             showErrorDialog(err, {

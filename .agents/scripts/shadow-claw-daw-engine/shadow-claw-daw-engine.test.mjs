@@ -12,6 +12,67 @@ import { FakeScriptProcessorAudioContext } from "../../../test/helpers/engine-te
 import { LoudOfflineAudioContext } from "../../../test/helpers/engine-test-helpers.mjs";
 import { buildPcmWav } from "../../../test/helpers/engine-test-helpers.mjs";
 
+test("engine: shared AudioHost supplies the context and DAW output bus", async () => {
+  const ctx = new FakeAudioContext();
+  const dawOutput = ctx.createGain();
+  const hostState = new Set();
+  let resumed = 0;
+  const host = {
+    getContext: () => ctx,
+    getBus: (name) => ({
+      getInputNode: () => dawOutput,
+      getOutputNode: () => dawOutput,
+      name,
+    }),
+    resume: async () => {
+      resumed += 1;
+      await ctx.resume();
+    },
+    subscribe: (listener) => {
+      hostState.add(listener);
+      return () => hostState.delete(listener);
+    },
+  };
+
+  const engine = new DawEngine({ audioHost: host });
+
+  assert.equal(engine.ctx, ctx);
+  assert.equal(engine.graph.masterAnalyser.outputs[0], dawOutput);
+  assert.equal(engine.getAudioInputNode("vm"), dawOutput);
+  await engine.unlockAudio();
+  assert.equal(resumed, 1);
+  assert.equal(engine.getState().audio, "running");
+});
+
+test("engine: VM recording uses the optional VM bus input", async () => {
+  const ctx = new FakeAudioContext();
+  const vmOutput = ctx.createGain();
+  const host = {
+    getContext: () => ctx,
+    getBus: (name) => ({
+      getInputNode: () => (name === "daw" ? ctx.createGain() : vmOutput),
+      getOutputNode: () => (name === "daw" ? ctx.createGain() : vmOutput),
+    }),
+    resume: async () => ctx.resume(),
+    subscribe: () => () => {},
+  };
+  const project = createProject("VM Recording");
+  const engine = new DawEngine({ audioHost: host, project });
+  try {
+    const added = await engine.sendCommand("add_track", {
+      kind: "audio",
+      name: "VM Input",
+    });
+    const result = await engine.startRecording(added.trackId, { input: "vm" });
+
+    assert.ok(result.ok);
+    assert.equal(engine._recorder._audioInputNode, vmOutput);
+    await engine.stopRecording();
+  } finally {
+    await engine.stop();
+  }
+});
+
 test("engine: localStorage restore/persist, AudioContext init variants, Worker clock, errors, and track graph", async () => {
   const savedProj = createProject("basic-beat");
   savedProj.bpm = 133;

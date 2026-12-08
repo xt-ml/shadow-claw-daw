@@ -420,7 +420,7 @@
         {
           "name": "scdaw",
           "url": "../../.agents/scripts/shadow-claw-daw-engine/scdaw.js",
-          "digest": "sha256:13e53a6d41aa9fa73d8d8a9ea52ce89c10e4b4b2436eab5ff497fe44eb0fe744"
+          "digest": "sha256:59b76c89e3fe3d15b089668cf8f52fbea147b60537eab9b039f0cece1acb313e"
         }
       ]
     },
@@ -456,7 +456,7 @@
         {
           "name": "scdaw",
           "url": "../../.agents/scripts/shadow-claw-daw-engine/scdaw.js",
-          "digest": "sha256:13e53a6d41aa9fa73d8d8a9ea52ce89c10e4b4b2436eab5ff497fe44eb0fe744"
+          "digest": "sha256:59b76c89e3fe3d15b089668cf8f52fbea147b60537eab9b039f0cece1acb313e"
         }
       ]
     },
@@ -482,7 +482,7 @@
         {
           "name": "scdaw",
           "url": "../../.agents/scripts/shadow-claw-daw-engine/scdaw.js",
-          "digest": "sha256:13e53a6d41aa9fa73d8d8a9ea52ce89c10e4b4b2436eab5ff497fe44eb0fe744"
+          "digest": "sha256:59b76c89e3fe3d15b089668cf8f52fbea147b60537eab9b039f0cece1acb313e"
         }
       ]
     },
@@ -528,7 +528,7 @@
         {
           "name": "scdaw",
           "url": "../../.agents/scripts/shadow-claw-daw-engine/scdaw.js",
-          "digest": "sha256:13e53a6d41aa9fa73d8d8a9ea52ce89c10e4b4b2436eab5ff497fe44eb0fe744"
+          "digest": "sha256:59b76c89e3fe3d15b089668cf8f52fbea147b60537eab9b039f0cece1acb313e"
         }
       ]
     },
@@ -554,7 +554,7 @@
         {
           "name": "scdaw",
           "url": "../../.agents/scripts/shadow-claw-daw-engine/scdaw.js",
-          "digest": "sha256:13e53a6d41aa9fa73d8d8a9ea52ce89c10e4b4b2436eab5ff497fe44eb0fe744"
+          "digest": "sha256:59b76c89e3fe3d15b089668cf8f52fbea147b60537eab9b039f0cece1acb313e"
         }
       ]
     },
@@ -1538,7 +1538,7 @@
       "name": "shadow-claw-daw-transport",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-transport.",
       "url": "../../.agents/scripts/components/shadow-claw-daw-transport/shadow-claw-daw-transport.js",
-      "digest": "sha256:903bff1f3de4285dc5cd5f57491e4867aba781e34c2b9ff04af2c57107e4b57c"
+      "digest": "sha256:f23202912abce33e2981392844560ffa838d2148fbdadca3fab4224d71ad5645"
     },
     {
       "name": "should-prompt-record-options",
@@ -2168,7 +2168,7 @@
       "name": "scdaw",
       "description": "Portable ESM engine logic and tool execution handler for scdaw.",
       "url": "../../.agents/scripts/shadow-claw-daw-engine/scdaw.js",
-      "digest": "sha256:13e53a6d41aa9fa73d8d8a9ea52ce89c10e4b4b2436eab5ff497fe44eb0fe744"
+      "digest": "sha256:59b76c89e3fe3d15b089668cf8f52fbea147b60537eab9b039f0cece1acb313e"
     },
     {
       "name": "schedule-clip-gain-automation",
@@ -2180,7 +2180,7 @@
       "name": "shadow-claw-daw-engine",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-engine.",
       "url": "../../.agents/scripts/shadow-claw-daw-engine/shadow-claw-daw-engine.js",
-      "digest": "sha256:029ef5d08129519647c85c9469066d483aef6c640430c934d024a650eed700c6"
+      "digest": "sha256:4796a9ca54a77fdc69f4049583ed8c13d9edb1f428c27fad733cd2f19941c06b"
     },
     {
       "name": "classify-file",
@@ -2546,7 +2546,7 @@
       "name": "shadow-claw-daw-recorder",
       "description": "Portable ESM engine logic and tool execution handler for shadow-claw-daw-recorder.",
       "url": "../../.agents/scripts/shadow-claw-daw-recorder/shadow-claw-daw-recorder.js",
-      "digest": "sha256:7f8d2b6dc93956891a5e96f47988ea49098f43d422b1b77ef2a53d722edb3922"
+      "digest": "sha256:2d112c4994236d9ea2a96aca2652cc845950baa1b93fb0f8978cb7ee7c1e505e"
     },
     {
       "name": "automatable-params",
