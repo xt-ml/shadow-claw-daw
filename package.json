@@ -41,7 +41,7 @@
   "devDependencies": {
     "@types/node": "^26.6.11",
     "prettier": "^3.9.10",
-    "shadow-claw": "^1.82.0",
+    "shadow-claw": "^1.82.1",
     "typescript": "^7.0.2"
   },
   "overrides": {
